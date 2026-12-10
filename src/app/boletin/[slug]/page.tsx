@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, Calendar } from "lucide-react";
+import { ArrowLeft, Calendar, User } from "lucide-react";
+import { BoletinAudioPlayer } from "@/components/BoletinAudioPlayer";
 import { getAllBoletinPosts, getBoletinPostBySlug } from "@/lib/boletin";
 import { formatBoletinDate } from "@/types/boletin";
 
@@ -64,9 +65,17 @@ export default async function BoletinDetailPage({ params }: PageProps) {
 
         <p className="mt-3 text-base text-slate-600">{post.excerpt}</p>
 
-        <div className="mt-5 flex items-center gap-2 text-xs font-medium text-slate-500">
-          <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
-          <time dateTime={post.date}>{formatBoletinDate(post.date)}</time>
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500">
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
+            <time dateTime={post.date}>{formatBoletinDate(post.date)}</time>
+          </span>
+          {post.author && (
+            <span className="inline-flex items-center gap-1.5">
+              <User className="h-3.5 w-3.5 text-[#0B1B3B]" />
+              Por {post.author}
+            </span>
+          )}
         </div>
       </header>
 
@@ -79,6 +88,10 @@ export default async function BoletinDetailPage({ params }: PageProps) {
             className="aspect-video w-full object-cover"
           />
         </div>
+      )}
+
+      {post.audioUrl && (
+        <BoletinAudioPlayer url={post.audioUrl} title={post.audioTitle} />
       )}
 
       {/* Cuerpo Markdown seguro (react-markdown omite HTML crudo por defecto) */}
@@ -132,6 +145,14 @@ export default async function BoletinDetailPage({ params }: PageProps) {
               <pre className="overflow-x-auto rounded-xl bg-[#0F172A] p-4 font-mono text-sm text-slate-100">
                 {children}
               </pre>
+            ),
+            img: ({ src, alt }) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={src ?? ""}
+                alt={alt ?? ""}
+                className="my-6 w-full rounded-2xl border border-slate-200 object-cover"
+              />
             ),
           }}
         >

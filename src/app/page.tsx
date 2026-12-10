@@ -12,8 +12,9 @@ import {
   Users,
 } from "lucide-react";
 import { getLatestBoletinPosts } from "@/lib/boletin";
+import { getNextEvent } from "@/lib/eventos";
 import { formatBoletinDate } from "@/types/boletin";
-import { CLUB_EVENTS } from "@/data/eventos";
+import { formatEventDateRangeEs, formatEventTimeRange } from "@/types/eventos";
 
 const BENEFITS = [
   {
@@ -73,7 +74,7 @@ const LANGUAGES = ["C++ (Principal)", "C", "Python", "Java"];
 
 export default function HomePage() {
   const latestPosts = getLatestBoletinPosts(3);
-  const nextEvent = CLUB_EVENTS[0];
+  const nextEvent = getNextEvent();
 
   return (
     <div>
@@ -351,6 +352,11 @@ export default function HomePage() {
                     <p className="mt-1.5 text-sm text-slate-600">
                       {post.excerpt}
                     </p>
+                    {post.author && (
+                      <p className="mt-2 text-xs font-medium text-slate-500">
+                        Por {post.author}
+                      </p>
+                    )}
                   </div>
                 </Link>
               ))}
@@ -365,21 +371,32 @@ export default function HomePage() {
                   <Calendar className="h-3.5 w-3.5" />
                   Eventos
                 </span>
-                {nextEvent.isSample && (
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                    Ejemplo
+                {nextEvent && (
+                  <span className="rounded-full bg-[#0B1B3B]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#0B1B3B]">
+                    {nextEvent.types.join(" / ")} · {nextEvent.modality}
                   </span>
                 )}
               </div>
-              <h3 className="mt-3 text-lg font-bold text-[#0B1B3B]">
-                {nextEvent.title}
-              </h3>
-              <p className="mt-2 text-xs font-medium text-slate-500">
-                {nextEvent.dateLabel} · {nextEvent.timeLabel}
-              </p>
-              <p className="mt-3 text-sm text-slate-600">
-                {nextEvent.description}
-              </p>
+
+              {nextEvent ? (
+                <>
+                  <h3 className="mt-3 text-lg font-bold text-[#0B1B3B]">
+                    {nextEvent.title}
+                  </h3>
+                  <p className="mt-2 text-xs font-medium text-slate-500">
+                    {formatEventDateRangeEs(nextEvent.date, nextEvent.endDate)} ·{" "}
+                    {formatEventTimeRange(nextEvent.startTime, nextEvent.endTime)}
+                  </p>
+                  <p className="mt-3 line-clamp-4 whitespace-pre-line text-sm text-slate-600">
+                    {nextEvent.description}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-3 text-sm text-slate-600">
+                  No hay eventos próximos registrados por el momento.
+                </p>
+              )}
+
               <Link
                 href="/eventos"
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1B3B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#152D5E]"

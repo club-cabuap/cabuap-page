@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   Search,
   Tag,
+  User,
 } from "lucide-react";
 import {
   BOLETIN_TAGS,
@@ -187,14 +188,22 @@ export function BoletinFeed({ posts }: BoletinFeedProps) {
                   {post.excerpt}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
-                  <time
-                    dateTime={post.date}
-                    className="inline-flex items-center gap-1.5 font-medium text-slate-500"
-                  >
-                    <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
-                    {formatBoletinDate(post.date)}
-                  </time>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500">
+                    <time
+                      dateTime={post.date}
+                      className="inline-flex items-center gap-1.5 font-medium"
+                    >
+                      <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
+                      {formatBoletinDate(post.date)}
+                    </time>
+                    {post.author && (
+                      <span className="inline-flex items-center gap-1 font-medium">
+                        <User className="h-3.5 w-3.5 text-slate-400" />
+                        {post.author}
+                      </span>
+                    )}
+                  </div>
                   <Link
                     href={`/boletin/${post.slug}`}
                     className="inline-flex items-center gap-1 font-bold text-[#0B1B3B] hover:text-[#C61E24]"

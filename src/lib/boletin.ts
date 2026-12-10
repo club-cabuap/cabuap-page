@@ -58,6 +58,22 @@ function parseThumbnail(rawThumbnail: unknown, fileName: string): string | undef
   return trimmed;
 }
 
+function parseAudioUrl(rawAudio: unknown, fileName: string): string | undefined {
+  if (rawAudio === undefined || rawAudio === null || rawAudio === "") {
+    return undefined;
+  }
+  if (typeof rawAudio !== "string") {
+    throw new Error(`[Boletín] "audioUrl" en "${fileName}" debe ser un string.`);
+  }
+  const trimmed = rawAudio.trim();
+  if (!trimmed.startsWith("https://") && !trimmed.startsWith("/audio/")) {
+    throw new Error(
+      `[Boletín] "audioUrl" en "${fileName}" debe iniciar con "https://" o "/audio/".`
+    );
+  }
+  return trimmed;
+}
+
 function parseMarkdownFile(fileName: string): BoletinPost {
   const fullPath = path.join(BOLETIN_DIR, fileName);
   const raw = fs.readFileSync(fullPath, "utf-8");
@@ -79,14 +95,26 @@ function parseMarkdownFile(fileName: string): BoletinPost {
 
   const tags = parseTags(data.tags, fileName);
   const thumbnail = parseThumbnail(data.thumbnail, fileName);
+  const audioUrl = parseAudioUrl(data.audioUrl, fileName);
+  const audioTitle =
+    typeof data.audioTitle === "string" && data.audioTitle.trim()
+      ? data.audioTitle.trim()
+      : undefined;
+  const author =
+    typeof data.author === "string" && data.author.trim()
+      ? data.author.trim()
+      : undefined;
 
   return {
     slug,
     title: data.title.trim(),
     date: data.date.trim(),
+    ...(author ? { author } : {}),
     excerpt: data.excerpt.trim(),
     tags,
     ...(thumbnail ? { thumbnail } : {}),
+    ...(audioUrl ? { audioUrl } : {}),
+    ...(audioTitle ? { audioTitle } : {}),
     content: content.trim(),
   };
 }

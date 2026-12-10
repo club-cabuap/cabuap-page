@@ -1,13 +1,4 @@
-export interface CalendarEventInput {
-  id: string;
-  title: string;
-  description: string;
-  location: string;
-  /** Formato ISO con zona horaria, ej. "2026-08-29T10:00:00-06:00" */
-  startIso: string;
-  /** Formato ISO con zona horaria, ej. "2026-08-29T15:00:00-06:00" */
-  endIso: string;
-}
+import { toEventIsoRange, type ClubEvent } from "@/types/eventos";
 
 function toUtcCompact(iso: string): string {
   const date = new Date(iso);
@@ -25,15 +16,23 @@ function escapeIcsText(value: string): string {
     .replace(/;/g, "\\;");
 }
 
+function buildCalendarDetails(event: ClubEvent): string {
+  const meta = `Tipo: ${event.types.join(" / ")} · Modalidad: ${event.modality}`;
+  const reg = event.registrationUrl ? `\nRegistro: ${event.registrationUrl}` : "";
+  return `${event.description}\n\n${meta}${reg}`;
+}
+
 /**
- * Genera el enlace directo para agregar un evento a Google Calendar.
+ * Genera el enlace directo para agregar un evento a Google Calendar
+ * a partir de las propiedades de ClubEvent.
  */
-export function buildGoogleCalendarUrl(event: CalendarEventInput): string {
+export function buildGoogleCalendarUrl(event: ClubEvent): string {
+  const { startIso, endIso } = toEventIsoRange(event);
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: event.title,
-    dates: `${toUtcCompact(event.startIso)}/${toUtcCompact(event.endIso)}`,
-    details: event.description,
+    dates: `${toUtcCompact(startIso)}/${toUtcCompact(endIso)}`,
+    details: buildCalendarDetails(event),
     location: event.location,
     ctz: "America/Mexico_City",
   });
@@ -45,7 +44,8 @@ export function buildGoogleCalendarUrl(event: CalendarEventInput): string {
  * Construye el contenido de un archivo .ics (RFC 5545) compatible con
  * Google Calendar, Apple Calendar, Outlook y Thunderbird.
  */
-export function buildIcsContent(event: CalendarEventInput): string {
+export function buildIcsContent(event: ClubEvent): string {
+  const { startIso, endIso } = toEventIsoRange(event);
   const nowStamp = toUtcCompact(new Date().toISOString());
   const lines = [
     "BEGIN:VCALENDAR",
@@ -56,10 +56,10 @@ export function buildIcsContent(event: CalendarEventInput): string {
     "BEGIN:VEVENT",
     `UID:${event.id}@cabuap.buap.mx`,
     `DTSTAMP:${nowStamp}`,
-    `DTSTART:${toUtcCompact(event.startIso)}`,
-    `DTEND:${toUtcCompact(event.endIso)}`,
+    `DTSTART:${toUtcCompact(startIso)}`,
+    `DTEND:${toUtcCompact(endIso)}`,
     `SUMMARY:${escapeIcsText(event.title)}`,
-    `DESCRIPTION:${escapeIcsText(event.description)}`,
+    `DESCRIPTION:${escapeIcsText(buildCalendarDetails(event))}`,
     `LOCATION:${escapeIcsText(event.location)}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -71,7 +71,7 @@ export function buildIcsContent(event: CalendarEventInput): string {
 /**
  * Dispara la descarga directa del archivo .ics en el navegador.
  */
-export function downloadIcsFile(event: CalendarEventInput): void {
+export function downloadIcsFile(event: ClubEvent): void {
   const ics = buildIcsContent(event);
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);

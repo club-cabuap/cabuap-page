@@ -63,6 +63,7 @@ Al inicio del archivo coloca los metadatos obligatorios:
 ---
 title: "Título de la publicación"
 date: "2026-09-15"
+author: "Nombre del autor"                 # Opcional
 excerpt: "Resumen corto de 1 o 2 líneas para la tarjeta del boletín y SEO."
 tags:
   - Competencias
@@ -100,9 +101,45 @@ El proyecto valida cada entrada al cargar/compilar. Si algo no cumple, el build 
 
 ---
 
+## Cómo añadir un evento
+
+Los eventos se definen en `src/data/eventos.ts` siguiendo el contrato estricto `ClubEvent` (`src/types/eventos.ts`). A partir de estas propiedades se generan automáticamente las tarjetas en `/eventos`, el resumen en **Inicio**, los enlaces de **Google Calendar** y la descarga de archivos **`.ics`**.
+
+### Estructura de un evento
+
+```ts
+{
+  id: "posada-navidena-de-clubes-2026",
+  types: ["Comunidad", "Concurso"],
+  modality: "Presencial",
+  title: "Posada Navideña de Clubes 2026",
+  location: "Campus Central UPAEP — 21 Sur No. 1103, Puebla, Pue.",
+  date: "2026-12-04",
+  endDate: "2026-12-04",             // Opcional (para eventos de varios días)
+  startTime: "12:00",
+  endTime: "19:00",                  // Opcional (si se omite, el calendario usa 1 h)
+  description: "Descripción breve de qué se hará en el evento.",
+  thumbnail: "/images/eventos/posada.webp", // Opcional
+  registrationUrl: "https://forms.gle/...", // Opcional (habilita botón de registro)
+  registrationLabel: "Registrarse",         // Opcional
+}
+```
+
+### Reglas y validaciones automáticas (`src/lib/eventos.ts`)
+
+1. **`id`:** identificador único en minúsculas con guiones (se usa también como nombre del archivo `.ics`).
+2. **`types` (lista cerrada, 1 o más):** arreglo con valores de `"Concurso"`, `"Sesión"`, `"Taller"` o `"Comunidad"`.
+3. **`modality` (lista cerrada):** solo acepta `"Presencial"`, `"En línea"` o `"Híbrido"`.
+4. **`date` y `endDate` (opcional):** formato ISO obligatorio `YYYY-MM-DD`. Si se indica `endDate`, debe ser igual o posterior a `date`.
+5. **`startTime` y `endTime` (opcional):** formato 24 horas `HH:MM` (hora de Puebla, `-06:00`). Si el evento termina el mismo día, `endTime` debe ser posterior a `startTime`.
+6. **`location` y `description`:** ubicación física o plataforma en línea, y descripción (admite saltos de línea `\n`).
+7. **`thumbnail` (opcional):** ruta local en `/images/eventos/*.{webp,jpg,jpeg,png,avif}` (guardando el archivo en `public/images/eventos/`) o URL `https://`.
+8. **`registrationUrl` (opcional):** URL `https://` para mostrar un botón extra de registro junto a los botones de calendario.
+
+---
+
 ## Cómo actualizar otras secciones
 
 - **Redes sociales y datos institucionales:** `src/data/site.ts`
 - **Problemset oficial:** `src/data/problemset.ts`
 - **Clases en YouTube, diapositivas y bibliografía:** `src/data/recursos.ts`
-- **Eventos (con exportación a Google Calendar y `.ics`):** `src/data/eventos.ts`

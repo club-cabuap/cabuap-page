@@ -1,6 +1,7 @@
 ---
 title: "Título de la nota del boletín"
 date: "2026-01-15"
+author: "Nombre del autor" # Opcional
 excerpt: "Resumen breve de 1 o 2 líneas para la tarjeta del boletín y SEO."
 tags:
   - Noticias

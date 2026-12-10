@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Calendar, Info } from "lucide-react";
-import { CLUB_EVENTS } from "@/data/eventos";
+import { Calendar } from "lucide-react";
 import { EventCard } from "@/components/EventCard";
+import { getAllEvents } from "@/lib/eventos";
 
 export const metadata: Metadata = {
   title: "Eventos",
@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function EventosPage() {
+  const events = getAllEvents();
+
   return (
     <div>
       {/* Header */}
@@ -34,27 +36,18 @@ export default function EventosPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="mb-8 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-sm text-amber-950">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-          <div>
-            <p className="font-bold">Todavía no hay eventos oficiales agendados.</p>
-            <p className="mt-0.5 text-xs text-amber-900/80">
-              Los eventos mostrados abajo son de prueba para que verifiques la
-              integración con Google Calendar y la descarga de archivos <code>.ics</code>.
-              Puedes editarlos o reemplazarlos fácilmente en{" "}
-              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">
-                src/data/eventos.ts
-              </code>
-              .
-            </p>
+        {events.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
+            No hay eventos programados por el momento. Mantente atento a nuestras
+            redes y al Boletín CABUAP.
           </div>
-        </div>
-
-        <div className="space-y-6">
-          {CLUB_EVENTS.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
+        ) : (
+          <div className="space-y-6">
+            {events.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
