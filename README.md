@@ -103,5 +103,6 @@ El proyecto valida cada entrada al cargar/compilar. Si algo no cumple, el build 
 ## Cómo actualizar otras secciones
 
 - **Redes sociales y datos institucionales:** `src/data/site.ts`
-- **Problemset, clases en YouTube, diapositivas y bibliografía:** `src/data/recursos.ts`
+- **Problemset oficial:** `src/data/problemset.ts`
+- **Clases en YouTube, diapositivas y bibliografía:** `src/data/recursos.ts`
 - **Eventos (con exportación a Google Calendar y `.ics`):** `src/data/eventos.ts`

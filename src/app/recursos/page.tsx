@@ -6,10 +6,15 @@ import {
   Globe,
   PlayCircle,
   Presentation,
+  Trophy,
 } from "lucide-react";
 import { ProblemsetTable } from "@/components/ProblemsetTable";
+import { RecursosSubnav } from "@/components/RecursosSubnav";
+import { SlidesSection } from "@/components/SlidesSection";
+import { VideosCarousel } from "@/components/VideosCarousel";
 import {
   BIBLIOGRAPHY,
+  COMPETITIONS_ECOSYSTEM,
   PLATFORMS,
   SLIDES_RESOURCES,
   YOUTUBE_CLASSES,
@@ -36,45 +41,20 @@ export default function RecursosPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
             Todo lo que necesitas para empezar y mejorar en programación competitiva:
-            lista interactiva de problemas, clases grabadas en YouTube, diapositivas,
+            lista interactiva de problemas, clases en YouTube, diapositivas,
             bibliografía y jueces en línea.
           </p>
-
-          {/* Atajos internos */}
-          <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-            <a
-              href="#problemset"
-              className="rounded-lg bg-white/10 px-3 py-1.5 text-white transition hover:bg-white/20"
-            >
-              Problemset
-            </a>
-            <a
-              href="#clases"
-              className="rounded-lg bg-white/10 px-3 py-1.5 text-white transition hover:bg-white/20"
-            >
-              Clases en YouTube
-            </a>
-            <a
-              href="#diapositivas"
-              className="rounded-lg bg-white/10 px-3 py-1.5 text-white transition hover:bg-white/20"
-            >
-              Diapositivas
-            </a>
-            <a
-              href="#bibliografia"
-              className="rounded-lg bg-white/10 px-3 py-1.5 text-white transition hover:bg-white/20"
-            >
-              Bibliografía y Plataformas
-            </a>
-          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6">
+      {/* Barra sticky de navegación interna solo para Recursos */}
+      <RecursosSubnav />
+
+      <div className="mx-auto max-w-6xl divide-y divide-slate-200/80 px-4 sm:px-6">
         {/* 1. Problemset */}
-        <section id="problemset" className="scroll-mt-24">
-          <div className="mb-5 flex items-center gap-2.5">
-            <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
+        <section id="problemset" className="scroll-mt-32 pt-10 pb-14">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
@@ -82,8 +62,8 @@ export default function RecursosPage() {
                 Hoja de Problemas
               </h2>
               <p className="text-sm text-slate-600">
-                Organizada por tema, plataforma y dificultad. Lista para crecer con el
-                problemset completo del club.
+                Organizada por semana, tema y plataforma. Marca tu avance conforme
+                resuelvas cada problema.
               </p>
             </div>
           </div>
@@ -92,9 +72,9 @@ export default function RecursosPage() {
         </section>
 
         {/* 2. Clases en YouTube */}
-        <section id="clases" className="scroll-mt-24">
-          <div className="mb-5 flex items-center gap-2.5">
-            <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#C61E24] text-white">
+        <section id="clases" className="scroll-mt-32 py-14">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C61E24] text-white">
               <PlayCircle className="h-5 w-5" />
             </div>
             <div>
@@ -102,7 +82,7 @@ export default function RecursosPage() {
                 Clases en YouTube
               </h2>
               <p className="text-sm text-slate-600">
-                Sesiones grabadas del canal oficial{" "}
+                Selección de sesiones clave del canal oficial{" "}
                 <a
                   href="https://www.youtube.com/@CABUAP"
                   target="_blank"
@@ -116,70 +96,13 @@ export default function RecursosPage() {
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            {YOUTUBE_CLASSES.map((cls) => (
-              <div
-                key={cls.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
-              >
-                {cls.youtubeId ? (
-                  <div className="aspect-video w-full bg-slate-900">
-                    <iframe
-                      className="h-full w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${cls.youtubeId}`}
-                      title={cls.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : (
-                  <div className="bg-tech-grid flex aspect-video w-full flex-col items-center justify-center bg-[#0B1B3B] p-6 text-center text-white">
-                    <PlayCircle className="h-10 w-10 text-[#F5A623]" />
-                    <p className="mt-3 font-mono text-xs uppercase tracking-wider text-amber-200">
-                      Próximamente
-                    </p>
-                    <p className="mt-1 max-w-xs text-sm text-slate-300">
-                      Las nuevas grabaciones se publicarán aquí conforme inicie el periodo.
-                    </p>
-                  </div>
-                )}
-
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                        cls.status === "Disponible"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {cls.status}
-                    </span>
-                    <span className="text-slate-500">{cls.duration}</span>
-                  </div>
-                  <h3 className="mt-2.5 text-lg font-bold text-[#0B1B3B]">{cls.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-600">{cls.description}</p>
-                  {cls.url && (
-                    <a
-                      href={cls.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#C61E24] hover:underline"
-                    >
-                      Abrir en YouTube
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          <VideosCarousel videos={YOUTUBE_CLASSES} />
         </section>
 
         {/* 3. Diapositivas */}
-        <section id="diapositivas" className="scroll-mt-24">
-          <div className="mb-5 flex items-center gap-2.5">
-            <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5A623] text-[#0B1B3B]">
+        <section id="diapositivas" className="scroll-mt-32 py-14">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5A623] text-[#0B1B3B]">
               <Presentation className="h-5 w-5" />
             </div>
             <div>
@@ -190,136 +113,142 @@ export default function RecursosPage() {
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {SLIDES_RESOURCES.map((slide) => (
-              <div
-                key={slide.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
-              >
-                <div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
-                    PDF / Presentación
-                  </span>
-                  <h3 className="mt-3 text-lg font-bold text-[#0B1B3B]">{slide.title}</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {slide.topics.map((topic) => (
-                      <li
-                        key={topic}
-                        className="rounded-lg bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
-                      >
-                        {topic}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          <SlidesSection slides={SLIDES_RESOURCES} />
+        </section>
 
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  {slide.fileUrl ? (
-                    <a
-                      href={slide.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1B3B] hover:text-[#C61E24]"
-                    >
-                      Descargar PDF
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  ) : (
-                    <p className="text-xs text-slate-500">
-                      Archivo pendiente de publicarse en{" "}
-                      <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px]">
-                        /public/slides/
-                      </code>
-                    </p>
-                  )}
-                </div>
-              </div>
+        {/* 4. Bibliografía */}
+        <section id="bibliografia" className="scroll-mt-32 py-14">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1B3B] text-white">
+              <BookOpen className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
+                Bibliografía y Guías Recomendadas
+              </h2>
+              <p className="text-sm text-slate-600">
+                Libros gratuitos, guías interactivas y referencias clásicas usadas en el
+                club.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {BIBLIOGRAPHY.map((book) => (
+              <a
+                key={book.title}
+                href={book.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
+              >
+                <span className="w-fit rounded-full bg-[#F5A623]/15 px-2.5 py-0.5 text-xs font-bold text-[#9a6308]">
+                  {book.type}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
+                  {book.title}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-slate-500">{book.author}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  {book.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0B1B3B]">
+                  Abrir recurso
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </span>
+              </a>
             ))}
           </div>
         </section>
 
-        {/* 4. Bibliografía y Plataformas */}
-        <section id="bibliografia" className="scroll-mt-24 space-y-10">
-          <div>
-            <div className="mb-5 flex items-center gap-2.5">
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1B3B] text-white">
-                <BookOpen className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                  Bibliografía y Guías Recomendadas
-                </h2>
-                <p className="text-sm text-slate-600">
-                  Libros gratuitos, guías interactivas y referencias clásicas usadas en el
-                  club.
-                </p>
-              </div>
+        {/* 5. Plataformas */}
+        <section id="plataformas" className="scroll-mt-32 py-14">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-[#F5A623]">
+              <Globe className="h-5 w-5" />
             </div>
-
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {BIBLIOGRAPHY.map((book) => (
-                <a
-                  key={book.title}
-                  href={book.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
-                >
-                  <span className="w-fit rounded-full bg-[#F5A623]/15 px-2.5 py-0.5 text-xs font-bold text-[#9a6308]">
-                    {book.type}
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
-                    {book.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium text-slate-500">{book.author}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                    {book.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0B1B3B]">
-                    Abrir recurso
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </span>
-                </a>
-              ))}
+            <div>
+              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
+                Plataformas de Entrenamiento
+              </h2>
+              <p className="text-sm text-slate-600">
+                Jueces automáticos recomendados para crear cuenta y subir soluciones.
+              </p>
             </div>
           </div>
 
-          <div>
-            <div className="mb-5 flex items-center gap-2.5">
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-[#F5A623]">
-                <Globe className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                  Plataformas de Entrenamiento
-                </h2>
-                <p className="text-sm text-slate-600">
-                  Jueces automáticos recomendados para crear cuenta y subir soluciones.
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PLATFORMS.map((platform) => (
+              <a
+                key={platform.name}
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#0B1B3B]/40 hover:shadow-sm"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
+                    {platform.name}
+                  </h3>
+                  <ExternalLink className="h-4 w-4 text-slate-400 group-hover:text-[#0B1B3B]" />
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  {platform.description}
                 </p>
-              </div>
-            </div>
+              </a>
+            ))}
+          </div>
+        </section>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PLATFORMS.map((platform) => (
-                <a
-                  key={platform.name}
-                  href={platform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#0B1B3B]/40 hover:shadow-sm"
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
-                      {platform.name}
-                    </h3>
-                    <ExternalLink className="h-4 w-4 text-slate-400 group-hover:text-[#0B1B3B]" />
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    {platform.description}
-                  </p>
-                </a>
-              ))}
+        {/* 6. Competencias en general */}
+        <section id="competencias" className="scroll-mt-32 pt-14 pb-16">
+          <div className="mb-6 flex items-start gap-3">
+            <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
+              <Trophy className="h-5 w-5" />
             </div>
+            <div className="max-w-3xl">
+              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
+                Competencias en general
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Más allá de los torneos universitarios, puedes competir cada
+                semana contra programadores de todo el planeta en Codeforces
+                (Div. 1–4), AtCoder (ABC/ARC/AGC) y CodeChef. También existen
+                competencias globales organizadas por empresas como Meta
+                Hacker Cup, donde destacar es una excelente carta de
+                presentación técnica.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            {COMPETITIONS_ECOSYSTEM.map((comp) => (
+              <div
+                key={comp.title}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+              >
+                <span className="w-fit rounded-full bg-[#0B1B3B]/8 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0B1B3B]">
+                  {comp.tag}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-[#0B1B3B]">
+                  {comp.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  {comp.description}
+                </p>
+                {comp.url && (
+                  <a
+                    href={comp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-[#0B1B3B] hover:text-[#C61E24]"
+                  >
+                    {comp.linkLabel ?? "Abrir enlace"}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
         </section>
       </div>

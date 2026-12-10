@@ -1,33 +1,16 @@
-export type Difficulty = "Inicial" | "Básico" | "Intermedio" | "Avanzado";
-export type Platform = "Codeforces" | "CSES" | "omegaUp" | "LeetCode";
-
-export interface ProblemItem {
-  id: string;
-  tema: string;
-  nombre: string;
-  plataforma: Platform;
-  dificultad: Difficulty;
-  url: string;
-  notas?: string;
-}
-
 export interface YoutubeClass {
   id: string;
   title: string;
   description: string;
-  youtubeId?: string;
-  url?: string;
-  duration: string;
-  status: "Disponible" | "Próximamente";
+  youtubeId: string;
+  url: string;
 }
 
 export interface SlideResource {
   id: string;
   title: string;
   topics: string[];
-  /** Coloca tus PDFs en /public/slides/ y actualiza esta ruta */
-  fileUrl?: string;
-  status: "Listo para enlazar" | "Disponible";
+  fileUrl: string;
 }
 
 export interface BookResource {
@@ -38,165 +21,108 @@ export interface BookResource {
   url: string;
 }
 
-/**
- * Problemset estructurado listo para alimentarse desde tu Excel / CSV.
- * Puedes exportar tu hoja de cálculo a JSON con estas mismas columnas
- * (id, tema, nombre, plataforma, dificultad, url, notas) y reemplazar este arreglo.
- */
-export const PROBLEMSET: ProblemItem[] = [
-  {
-    id: "prob-01",
-    tema: "Entrada / Salida",
-    nombre: "A + B (Envío de soluciones)",
-    plataforma: "omegaUp",
-    dificultad: "Inicial",
-    url: "https://omegaup.com/arena/problem/A-mas-B/",
-    notas: "Primer contacto con jueces automáticos y veredictos (AC, WA, TLE, CE).",
-  },
-  {
-    id: "prob-02",
-    tema: "Implementación",
-    nombre: "Weird Algorithm",
-    plataforma: "CSES",
-    dificultad: "Inicial",
-    url: "https://cses.fi/problemset/task/1068",
-    notas: "Visto en la Clase 1. Cuidado con desbordamiento de int (usa long long).",
-  },
-  {
-    id: "prob-03",
-    tema: "Matemáticas básicas",
-    nombre: "Missing Number",
-    plataforma: "CSES",
-    dificultad: "Inicial",
-    url: "https://cses.fi/problemset/task/1083",
-    notas: "Suma de Gauss o XOR en O(n).",
-  },
-  {
-    id: "prob-04",
-    tema: "Implementación",
-    nombre: "Watermelon",
-    plataforma: "Codeforces",
-    dificultad: "Inicial",
-    url: "https://codeforces.com/problemset/problem/4/A",
-    notas: "Clásico de paridad y casos borde.",
-  },
-  {
-    id: "prob-05",
-    tema: "STL y Ordenamientos",
-    nombre: "Distinct Numbers",
-    plataforma: "CSES",
-    dificultad: "Básico",
-    url: "https://cses.fi/problemset/task/1621",
-    notas: "Ideal para practicar std::sort o std::set en C++.",
-  },
-  {
-    id: "prob-06",
-    tema: "Prefix Sums / Kadane",
-    nombre: "Maximum Subarray Sum",
-    plataforma: "CSES",
-    dificultad: "Básico",
-    url: "https://cses.fi/problemset/task/1643",
-    notas: "Algoritmo de Kadane en O(n).",
-  },
-  {
-    id: "prob-07",
-    tema: "Prefix Sums / Queries",
-    nombre: "Static Range Sum Queries",
-    plataforma: "CSES",
-    dificultad: "Básico",
-    url: "https://cses.fi/problemset/task/1646",
-    notas: "Arreglo de sumas de prefijos para responder consultas en O(1).",
-  },
-  {
-    id: "prob-08",
-    tema: "Two Pointers",
-    nombre: "Sum of Two Values",
-    plataforma: "CSES",
-    dificultad: "Básico",
-    url: "https://cses.fi/problemset/task/1640",
-    notas: "Dos punteros después de ordenar o uso de std::map.",
-  },
-  {
-    id: "prob-09",
-    tema: "Binary Search",
-    nombre: "Binary Search",
-    plataforma: "LeetCode",
-    dificultad: "Básico",
-    url: "https://leetcode.com/problems/binary-search/",
-    notas: "Búsqueda binaria exacta en O(log n).",
-  },
-  {
-    id: "prob-10",
-    tema: "Binary Search the Answer",
-    nombre: "Factory Machines",
-    plataforma: "CSES",
-    dificultad: "Intermedio",
-    url: "https://cses.fi/problemset/task/1620",
-    notas: "Búsqueda binaria sobre la respuesta con función monótona.",
-  },
-  {
-    id: "prob-11",
-    tema: "Recursión y Backtracking",
-    nombre: "Creating Strings",
-    plataforma: "CSES",
-    dificultad: "Intermedio",
-    url: "https://cses.fi/problemset/task/1622",
-    notas: "Generación de permutaciones únicas / backtracking.",
-  },
-  {
-    id: "prob-12",
-    tema: "Teoría de Números",
-    nombre: "Counting Divisors",
-    plataforma: "CSES",
-    dificultad: "Intermedio",
-    url: "https://cses.fi/problemset/task/1713",
-    notas: "Divisibilidad en O(sqrt(N)) o precomputación tipo Criba de Eratóstenes.",
-  },
-];
-
 export const YOUTUBE_CLASSES: YoutubeClass[] = [
   {
-    id: "clase-1",
+    id: "clase-1-intro",
     title: "Clase 1: Introducción a la Programación Competitiva",
     description:
-      "Qué es la programación competitiva, estructura del ICPC, beneficios para entrevistas e internships, jueces automáticos (AC, WA, TLE, CE) y primeros problemas.",
+      "Qué es la programación competitiva, cómo funciona el ICPC, beneficios para entrevistas e internships y plataformas que usamos en CABUAP.",
     youtubeId: "T-JxMbqz-QQ",
     url: "https://youtu.be/T-JxMbqz-QQ",
-    duration: "Sesión completa",
-    status: "Disponible",
   },
   {
-    id: "clase-2",
-    title: "Introducción a C++ y Estructuras STL",
+    id: "subir-problemas-evaluador",
+    title: "¿Cómo subir problemas al evaluador?",
     description:
-      "Lectura/impresión rápida, vectores, mapas, sets, pilas, colas y complejidad temporal.",
-    duration: "Próximo periodo",
-    status: "Próximamente",
+      "Guía práctica para hacer tus primeros envíos en jueces automáticos y entender cómo evalúan tu solución.",
+    youtubeId: "G9Wq7QG_glQ",
+    url: "https://youtu.be/G9Wq7QG_glQ",
+  },
+  {
+    id: "instalar-cpp-windows",
+    title: "Configurar C/C++ en Windows",
+    description:
+      "Paso a paso para instalar el compilador y dejar listo tu entorno de C/C++ en Windows para empezar a practicar.",
+    youtubeId: "1R86bc1qMaI",
+    url: "https://youtu.be/1R86bc1qMaI",
+  },
+  {
+    id: "complejidad-huronos",
+    title: "Análisis de complejidad y HuronOS",
+    description:
+      "Introducción a notación Big-O, estimación de tiempo de ejecución y primeros pasos con el entorno HuronOS.",
+    youtubeId: "hhMQ3dzoir0",
+    url: "https://youtu.be/hhMQ3dzoir0",
   },
 ];
 
 export const SLIDES_RESOURCES: SlideResource[] = [
   {
-    id: "slides-intro",
-    title: "Introducción a la Programación Competitiva (Clase 1)",
+    id: "slides-intro-general",
+    title: "Introducción a la Programación Competitiva (General)",
     topics: [
       "¿Qué es el ICPC?",
-      "Lenguajes (C++, C, Java, Python)",
+      "Lenguajes",
       "Evaluadores y banderas",
       "Temario y bibliografía",
     ],
-    status: "Listo para enlazar",
+    fileUrl: "/diapositivas/Introducción1_organized.pdf",
   },
   {
-    id: "slides-temario",
-    title: "Temario base del curso CABUAP",
+    id: "slides-clase-1",
+    title: "Clase 1: Introducción a la Programación Competitiva",
     topics: [
-      "STL y ordenamientos",
-      "Prefix Sums & Sliding Window",
-      "Two Pointers & Binary Search",
-      "Euclides y Criba de Eratóstenes",
+      "Propósito e internships",
+      "Torneos CABUAP",
+      "Plataformas",
+      "Ruta de aprendizaje",
     ],
-    status: "Listo para enlazar",
+    fileUrl: "/diapositivas/Clase 1.pdf",
+  },
+  {
+    id: "slides-clase-2",
+    title: "Clase 2: Introducción a C++",
+    topics: [
+      "Tipos de datos y overflow",
+      "Fast I/O",
+      "Operadores y bits",
+      "Condicionales y loops",
+    ],
+    fileUrl: "/diapositivas/Clase 2.pdf",
+  },
+  {
+    id: "slides-stl-vectores",
+    title: "STL: Documentación y Vectores",
+    topics: [
+      "cplusplus / cppreference",
+      "<vector>",
+      "Constructores y métodos",
+      "push_back, size, iteradores",
+    ],
+    fileUrl: "/diapositivas/1_Documentacion_Y_Vectores.pdf",
+  },
+  {
+    id: "slides-stl-stack",
+    title: "Estructuras STL: Stack",
+    topics: ["LIFO", "<stack>", "push, pop, top", "Simulación con vector"],
+    fileUrl: "/diapositivas/2_Stack.pdf",
+  },
+  {
+    id: "slides-stl-queue",
+    title: "Estructuras STL: Queue y Priority Queue",
+    topics: ["FIFO", "<queue>", "<priority_queue>", "Complejidad O(log N)"],
+    fileUrl: "/diapositivas/3_Queue.pdf",
+  },
+  {
+    id: "slides-stl-map-set",
+    title: "STL: Mapas, Set y Range-Based For",
+    topics: [
+      "<map> y <unordered_map>",
+      "<set>",
+      "count, insert, erase",
+      "Range-based for loop",
+    ],
+    fileUrl: "/diapositivas/Mapas_Ordenamientos_Y_2_Punteros.pdf",
   },
 ];
 
@@ -243,6 +169,41 @@ export const BIBLIOGRAPHY: BookResource[] = [
   },
 ];
 
+export interface CompetitionHighlight {
+  title: string;
+  tag: string;
+  description: string;
+  url?: string;
+  linkLabel?: string;
+}
+
+export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
+  {
+    title: "Codeforces (Rating Elo y Divisiones)",
+    tag: "Ranking · Div. 1–4",
+    description:
+      "Es la plataforma de concursos semanales más activa del mundo. Te clasifica mediante un sistema de rating tipo Elo y rangos (Newbie, Pupil, Specialist, Expert, etc.) ampliamente usado como referencia de nivel en scoreboards, comunidades y procesos selectivos (por ejemplo, en el PES —proceso de selección de México para la IOI— el rating de Codeforces se ha llegado a tomar como parámetro).",
+    url: "https://codeforces.com/contests",
+    linkLabel: "Ver próximos concursos en Codeforces",
+  },
+  {
+    title: "Red de Programación Competitiva (RPC)",
+    tag: "Formato ICPC · BOCA",
+    description:
+      "Comunidad que impulsa habilidades algorítmicas junto con valores de respeto, tolerancia, honestidad y trabajo en equipo. Organizan concursos periódicos con formato muy parecido al del ICPC sobre la plataforma BOCA —la misma usada habitualmente en el ICPC y en la sede BUAP—, siendo un entrenamiento clave para equipos universitarios.",
+    url: "https://www.facebook.com/RedProgramacionCompetitiva",
+    linkLabel: "Seguir a RPC en Facebook",
+  },
+  {
+    title: "Olimpiadas preuniversitarias (OMI / IOI)",
+    tag: "Ecosistema · Referencia",
+    description:
+      "La Olimpiada Mexicana de Informática (OMI) y la International Olympiad in Informatics (IOI) están dirigidas a nivel preparatoria, pero tienen enorme repercusión en el ecosistema. Sus problemas —muchos disponibles en omegaUp— son un recurso excelente para entrenar lógica y algoritmos en cualquier etapa.",
+    url: "https://www.olimpiadadeinformatica.org.mx/",
+    linkLabel: "Conocer la OMI",
+  },
+];
+
 export const PLATFORMS = [
   {
     name: "Codeforces",
@@ -253,6 +214,16 @@ export const PLATFORMS = [
     name: "CSES Problem Set",
     description: "Colección curada de problemas clásicos para dominar cada algoritmo.",
     url: "https://cses.fi/problemset/",
+  },
+  {
+    name: "AtCoder",
+    description: "Concursos semanales muy bien diseñados (ABC, ARC, AGC) ideales para mejorar lógica y matemáticas.",
+    url: "https://atcoder.jp/",
+  },
+  {
+    name: "CodeChef",
+    description: "Competencias regulares (Starters) y rutas guiadas de práctica por nivel.",
+    url: "https://www.codechef.com/",
   },
   {
     name: "omegaUp",
