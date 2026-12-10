@@ -11,71 +11,78 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
-import { BOLETIN_POSTS } from "@/data/boletin";
+import { getLatestBoletinPosts } from "@/lib/boletin";
+import { formatBoletinDate } from "@/types/boletin";
 import { CLUB_EVENTS } from "@/data/eventos";
 
-const PILLARS = [
+const BENEFITS = [
   {
     icon: Trophy,
-    title: "Competencias ICPC y Torneos",
+    title: "Acceso a torneos",
     description:
-      "Entrenamos para el Gran Premio de México del ICPC, Code Rush, torneos universitarios y encuentros interclubes.",
+      "Gracias al club puedes participar y ser invitado a concursos presenciales y en línea como el ICPC, Code Rush, el Concurso de Programación ANIEI, además de encuentros interclubes.",
   },
   {
     icon: Briefcase,
     title: "Entrevistas e Internships",
     description:
-      "Dominar estructuras de datos y algoritmos (DSA) te prepara para pruebas técnicas en empresas de tecnología.",
+      "Dominar estructuras de datos y algoritmos (DSA) te prepara para pruebas técnicas en empresas de tecnología en México y el extranjero.",
   },
   {
     icon: Cpu,
-    title: "Lógica, Matemáticas y Eficiencia",
+    title: "Creatividad y rigor técnico",
     description:
-      "Aplica matemáticas discretas, teoría de números y diseño de algoritmos a problemas con límites estrictos de tiempo y memoria.",
+      "Lleva al límite tu lógica y aplica matemáticas discretas y diseño de algoritmos a problemas con límites reales de tiempo y memoria.",
   },
   {
     icon: Users,
-    title: "Comunidad abierta a toda la BUAP",
+    title: "Comunidad y networking BUAP",
     description:
-      "Sin importar tu semestre o facultad, aquí encuentras compañeros de equipo, mentoría y un ambiente colaborativo.",
+      "Encuentra compañeros de equipo, mentoría y una comunidad colaborativa abierta a estudiantes de cualquier semestre y facultad.",
   },
 ];
 
-const MILESTONES = [
+const TIMELINE = [
   {
-    metric: "2023",
-    label: "Fundación de CABUAP",
-    detail: "Nace la comunidad de programación competitiva en la BUAP.",
+    year: "2023",
+    title: "Lorem ipsum dolor sit amet",
+    description:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
   },
   {
-    metric: "10 años",
-    label: "Regreso al ICPC Mexico Finals",
-    detail: "Clasificación nacional en 2024 (tras ausencia desde 2014) y continuidad en 2025.",
+    year: "2024",
+    title: "Consectetur adipiscing elit",
+    description:
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
   },
   {
-    metric: "Sede BUAP",
-    label: "Gran Premio de México ICPC",
-    detail: "Sede oficial en la Facultad de Ciencias de la Computación desde 2024.",
+    year: "2025",
+    title: "Sed do eiusmod tempor",
+    description:
+      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
   },
   {
-    metric: "4 → 10",
-    label: "Equipos en Code Rush",
-    detail: "Más del doble de equipos participantes entre 2024 y 2025, más 1er lugar en FEPRO 2024.",
+    year: "2026",
+    title: "Incididunt ut labore et dolore",
+    description:
+      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
   },
 ];
 
 const LANGUAGES = ["C++ (Principal)", "C", "Python", "Java"];
 
 export default function HomePage() {
-  const latestPosts = BOLETIN_POSTS.slice(0, 3);
+  const latestPosts = getLatestBoletinPosts(3);
   const nextEvent = CLUB_EVENTS[0];
 
   return (
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#0B1B3B] text-white">
-        <div className="bg-tech-grid absolute inset-0 opacity-60" aria-hidden="true" />
+        <div
+          className="bg-tech-grid absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
         <div
           className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#F5A623]/15 blur-3xl"
           aria-hidden="true"
@@ -88,23 +95,23 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-amber-200 backdrop-blur-xs">
-                <span className="h-2 w-2 rounded-full bg-[#F5A623]" />
-                {SITE_CONFIG.classesStatus}
-              </div>
-
-              <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-                Club de Algoritmia{" "}
-                <span className="text-[#F5A623]">BUAP</span>
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+                Club de Algoritmia <span className="text-[#F5A623]">BUAP</span>
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Comunidad estudiantil enfocada en la{" "}
-                <strong className="font-semibold text-white">programación competitiva</strong>,
-                el diseño de algoritmos y las estructuras de datos. Entrenamos juntos para
-                representar a la BUAP en el{" "}
-                <strong className="font-semibold text-white">ICPC</strong> y destacar en
-                entrevistas técnicas.
+                Asociación estudiantil de la{" "}
+                <strong className="font-semibold text-white">FCC-BUAP</strong>{" "}
+                centrada en el aprendizaje y especialización de técnicas y
+                algoritmos para la{" "}
+                <strong className="font-semibold text-white">
+                  programación competitiva
+                </strong>
+                . Principalmente nos preparamos para el{" "}
+                <strong className="font-semibold text-white">
+                  International Collegiate Programming Contest (ICPC)
+                </strong>
+                .
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -153,24 +160,38 @@ export default function HomePage() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#F5A623]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                   </div>
-                  <span className="font-mono text-xs text-slate-400">cabuap.cpp</span>
+                  <span className="font-mono text-xs text-slate-400">
+                    cabuap.cpp
+                  </span>
                 </div>
                 <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-slate-200 sm:text-[13px]">
                   <code>
                     <span className="text-sky-400">#include</span>{" "}
-                    <span className="text-amber-300">&lt;bits/stdc++.h&gt;</span>
+                    <span className="text-amber-300">
+                      &lt;bits/stdc++.h&gt;
+                    </span>
                     {"\n"}
-                    <span className="text-purple-400">using namespace</span> std;{"\n\n"}
+                    <span className="text-purple-400">
+                      using namespace
+                    </span>{" "}
+                    std;{"\n\n"}
                     <span className="text-purple-400">int</span>{" "}
                     <span className="text-emerald-400">main</span>() {"{\n"}
-                    {"  "}ios::sync_with_stdio(<span className="text-amber-300">false</span>);
+                    {"  "}ios::sync_with_stdio(
+                    <span className="text-amber-300">false</span>);
                     {"\n"}
-                    {"  "}cin.tie(<span className="text-amber-300">nullptr</span>);{"\n\n"}
+                    {"  "}cin.tie(
+                    <span className="text-amber-300">nullptr</span>);{"\n\n"}
                     {"  "}
-                    <span className="text-slate-400">{"// 3 integrantes · 1 computadora · 5 horas"}</span>
+                    <span className="text-slate-400">
+                      {"// 3 integrantes · 1 computadora · 5 horas"}
+                    </span>
                     {"\n"}
-                    {"  "}cout &lt;&lt; <span className="text-amber-300">&quot;Bienvenido a CABUAP\\n&quot;</span>;
-                    {"\n"}
+                    {"  "}cout &lt;&lt;{" "}
+                    <span className="text-amber-300">
+                      &quot;Bienvenido a CABUAP\\n&quot;
+                    </span>
+                    ;{"\n"}
                     {"  "}
                     <span className="text-purple-400">return</span>{" "}
                     <span className="text-amber-300">0</span>;{"\n"}
@@ -178,7 +199,9 @@ export default function HomePage() {
                   </code>
                 </pre>
                 <div className="flex items-center justify-between border-t border-white/10 bg-emerald-500/10 px-4 py-2.5 font-mono text-xs">
-                  <span className="font-semibold text-emerald-400">Verdict: AC (Accepted)</span>
+                  <span className="font-semibold text-emerald-400">
+                    Verdict: AC (Accepted)
+                  </span>
                   <span className="text-slate-400">FCC · BUAP</span>
                 </div>
               </div>
@@ -187,24 +210,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ¿Qué hacemos / Beneficios? */}
+      {/* ¿Qué es y qué beneficios ofrece? */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C61E24]">
-            {"// Propósito"}
+            {"// Programación Competitiva y Beneficios"}
           </span>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B1B3B] sm:text-3xl">
-            ¿Qué es la programación competitiva y por qué unirte?
+            ¿Qué es la programación competitiva y qué te ofrece CABUAP?
           </h2>
-          <p className="mt-3 text-slate-600">
-            Es un &ldquo;deporte mental&rdquo; donde resuelves problemas de lógica,
-            algoritmos y matemáticas bajo límites de tiempo y memoria. En CABUAP
-            entrenamos desde cero hasta nivel competitivo.
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
+            Es una disciplina competitiva —un deporte mental— que combina
+            codificación, diseño de algoritmos, estructuras de datos y
+            matemáticas en retos que llevan tu creatividad y resolución de
+            problemas al límite. Entrenar con nosotros te brinda beneficios
+            clave para tu formación universitaria y profesional:
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((item) => {
+          {BENEFITS.map((item) => {
             const Icon = item.icon;
             return (
               <div
@@ -214,7 +239,9 @@ export default function HomePage() {
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#0B1B3B]">{item.title}</h3>
+                <h3 className="mt-4 text-base font-bold text-[#0B1B3B]">
+                  {item.title}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {item.description}
                 </p>
@@ -224,39 +251,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trayectoria y Logros */}
+      {/* Línea del tiempo */}
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F5A623]">
-                {"// Trayectoria"}
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B1B3B] sm:text-3xl">
-                Logros recientes del club
-              </h2>
-            </div>
-            <Link
-              href="/boletin?tag=Logros"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1B3B] hover:text-[#C61E24]"
-            >
-              Ver más en el boletín
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F5A623]">
+              {"// Historia"}
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B1B3B] sm:text-3xl">
+              Nuestra línea del tiempo
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {MILESTONES.map((m) => (
-              <div
-                key={m.label}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-6"
-              >
-                <p className="font-mono text-2xl font-extrabold text-[#C61E24]">{m.metric}</p>
-                <p className="mt-1 text-sm font-bold text-[#0B1B3B]">{m.label}</p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{m.detail}</p>
-              </div>
+          <ol className="relative mt-10 ml-3 border-l-2 border-slate-200 space-y-8">
+            {TIMELINE.map((item, idx) => (
+              <li key={item.year} className="relative pl-8">
+                <span
+                  className={`absolute -left-[9px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-white ${
+                    idx % 2 === 0 ? "bg-[#0B1B3B]" : "bg-[#F5A623]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+                  <span className="inline-block rounded-md bg-[#0B1B3B] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F5A623]">
+                    {item.year}
+                  </span>
+                  <h3 className="mt-2.5 text-lg font-bold text-[#0B1B3B]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -266,7 +299,9 @@ export default function HomePage() {
           {/* Boletín preview */}
           <div className="lg:col-span-8">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">Boletín CABUAP</h2>
+              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
+                Boletín CABUAP
+              </h2>
               <Link
                 href="/boletin"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-[#0B1B3B] hover:text-[#C61E24]"
@@ -281,21 +316,42 @@ export default function HomePage() {
                 <Link
                   key={post.slug}
                   href={`/boletin/${post.slug}`}
-                  className="block rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#0B1B3B]/40 hover:shadow-sm"
+                  className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#0B1B3B]/40 hover:shadow-sm sm:flex-row sm:items-center"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-[#0B1B3B]/10 px-2.5 py-0.5 font-semibold text-[#0B1B3B]"
+                  {post.thumbnail && (
+                    <div className="aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:w-40">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={post.thumbnail}
+                        alt={post.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      {post.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-[#0B1B3B]/10 px-2.5 py-0.5 font-semibold text-[#0B1B3B]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      <time
+                        dateTime={post.date}
+                        className="ml-auto text-slate-500"
                       >
-                        {tag}
-                      </span>
-                    ))}
-                    <span className="ml-auto text-slate-500">{post.date}</span>
+                        {formatBoletinDate(post.date)}
+                      </time>
+                    </div>
+                    <h3 className="mt-2.5 text-lg font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
+                      {post.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      {post.excerpt}
+                    </p>
                   </div>
-                  <h3 className="mt-2.5 text-lg font-bold text-[#0B1B3B]">{post.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-600">{post.excerpt}</p>
                 </Link>
               ))}
             </div>
@@ -315,11 +371,15 @@ export default function HomePage() {
                   </span>
                 )}
               </div>
-              <h3 className="mt-3 text-lg font-bold text-[#0B1B3B]">{nextEvent.title}</h3>
+              <h3 className="mt-3 text-lg font-bold text-[#0B1B3B]">
+                {nextEvent.title}
+              </h3>
               <p className="mt-2 text-xs font-medium text-slate-500">
                 {nextEvent.dateLabel} · {nextEvent.timeLabel}
               </p>
-              <p className="mt-3 text-sm text-slate-600">{nextEvent.description}</p>
+              <p className="mt-3 text-sm text-slate-600">
+                {nextEvent.description}
+              </p>
               <Link
                 href="/eventos"
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1B3B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#152D5E]"
@@ -362,8 +422,8 @@ export default function HomePage() {
               ¿Quieres enterarte cuando abran las próximas clases?
             </h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">
-              Síguenos en Instagram, Facebook y YouTube para conocer convocatorias,
-              horarios del semestre y torneos universitarios.
+              Síguenos en Instagram, Facebook y YouTube para conocer
+              convocatorias, horarios del semestre y torneos universitarios.
             </p>
           </div>
           <a

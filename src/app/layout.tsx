@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.shortName}`,
   },
   description: SITE_CONFIG.tagline,
+  icons: {
+    icon: "/images/branding/logo-cabuap-sin-fondo.png",
+    apple: "/images/branding/logo-cabuap-con-fondo.jpeg",
+  },
   keywords: [
     "CABUAP",
     "Club de Algoritmia BUAP",

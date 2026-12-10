@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Newspaper } from "lucide-react";
 import { BoletinFeed } from "@/components/BoletinFeed";
+import { getAllBoletinSummaries } from "@/lib/boletin";
 
 export const metadata: Metadata = {
   title: "Boletín CABUAP",
   description:
-    "Anuncios de internships, participaciones destacadas en el ICPC y noticias oficiales del Club de Algoritmia BUAP.",
+    "Anuncios de internships, participaciones destacadas en competencias, encuentros y noticias del Club de Algoritmia BUAP.",
 };
 
 export default function BoletinPage() {
+  const posts = getAllBoletinSummaries();
+
   return (
     <div>
       {/* Encabezado editorial */}
@@ -24,7 +27,7 @@ export default function BoletinPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
             Anuncios de internships, participaciones destacadas en competencias,
-            convocatorias y noticias relevantes del Club de Algoritmia BUAP.
+            encuentros y noticias relevantes del Club de Algoritmia BUAP.
           </p>
         </div>
       </section>
@@ -37,7 +40,7 @@ export default function BoletinPage() {
             </div>
           }
         >
-          <BoletinFeed />
+          <BoletinFeed posts={posts} />
         </Suspense>
       </section>
     </div>

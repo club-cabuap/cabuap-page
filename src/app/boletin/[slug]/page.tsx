@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
-import { BOLETIN_POSTS } from "@/data/boletin";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { ArrowLeft, Calendar } from "lucide-react";
+import { getAllBoletinPosts, getBoletinPostBySlug } from "@/lib/boletin";
+import { formatBoletinDate } from "@/types/boletin";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return BOLETIN_POSTS.map((post) => ({ slug: post.slug }));
+  return getAllBoletinPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = BOLETIN_POSTS.find((p) => p.slug === slug);
+  const post = getBoletinPostBySlug(slug);
   if (!post) {
     return { title: "Publicación no encontrada" };
   }
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BoletinDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = BOLETIN_POSTS.find((p) => p.slug === slug);
+  const post = getBoletinPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -61,22 +64,79 @@ export default async function BoletinDetailPage({ params }: PageProps) {
 
         <p className="mt-3 text-base text-slate-600">{post.excerpt}</p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
-            {post.date}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-[#F5A623]" />
-            Lectura aproximada: {post.readTime}
-          </span>
+        <div className="mt-5 flex items-center gap-2 text-xs font-medium text-slate-500">
+          <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
+          <time dateTime={post.date}>{formatBoletinDate(post.date)}</time>
         </div>
       </header>
 
+      {post.thumbnail && (
+        <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.thumbnail}
+            alt={post.title}
+            className="aspect-video w-full object-cover"
+          />
+        </div>
+      )}
+
+      {/* Cuerpo Markdown seguro (react-markdown omite HTML crudo por defecto) */}
       <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-700">
-        {post.content.map((paragraph, idx) => (
-          <p key={idx}>{paragraph}</p>
-        ))}
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            h1: ({ children }) => (
+              <h2 className="mt-8 text-2xl font-extrabold text-[#0B1B3B]">
+                {children}
+              </h2>
+            ),
+            h2: ({ children }) => (
+              <h2 className="mt-8 text-2xl font-extrabold text-[#0B1B3B]">
+                {children}
+              </h2>
+            ),
+            h3: ({ children }) => (
+              <h3 className="mt-6 text-xl font-bold text-[#0B1B3B]">
+                {children}
+              </h3>
+            ),
+            p: ({ children }) => <p className="leading-relaxed">{children}</p>,
+            ul: ({ children }) => (
+              <ul className="list-disc space-y-2 pl-6">{children}</ul>
+            ),
+            ol: ({ children }) => (
+              <ol className="list-decimal space-y-2 pl-6">{children}</ol>
+            ),
+            blockquote: ({ children }) => (
+              <blockquote className="border-l-4 border-[#F5A623] bg-slate-50 py-2 pr-4 pl-4 italic text-slate-700">
+                {children}
+              </blockquote>
+            ),
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#0B1B3B] underline decoration-[#F5A623] underline-offset-2 hover:text-[#C61E24]"
+              >
+                {children}
+              </a>
+            ),
+            code: ({ children }) => (
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-[#0B1B3B]">
+                {children}
+              </code>
+            ),
+            pre: ({ children }) => (
+              <pre className="overflow-x-auto rounded-xl bg-[#0F172A] p-4 font-mono text-sm text-slate-100">
+                {children}
+              </pre>
+            ),
+          }}
+        >
+          {post.content}
+        </ReactMarkdown>
       </div>
 
       <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">

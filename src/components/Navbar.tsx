@@ -14,9 +14,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-end gap-3.5" onClick={() => setOpen(false)}>
           <CabuapLogo variant="dark" size="md" />
-          <span className="hidden border-l border-slate-300 pl-3 text-xs font-medium text-slate-600 sm:inline">
+          <span className="hidden border-l-2 border-[#F5A623] pl-3 pb-0.5 text-sm font-bold tracking-tight text-[#0B1B3B] sm:inline lg:text-base">
             Club de Algoritmia BUAP
           </span>
         </Link>

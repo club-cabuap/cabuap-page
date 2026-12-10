@@ -9,10 +9,12 @@ export interface SocialLink {
 export const SITE_CONFIG = {
   shortName: "CABUAP",
   fullName: "Club de Algoritmia BUAP",
-  tagline: "Programación competitiva, algoritmos y estructuras de datos en la BUAP.",
+  tagline:
+    "Asociación estudiantil de la FCC centrada en el aprendizaje y especialización de técnicas y algoritmos para la programación competitiva.",
   university: "Benemérita Universidad Autónoma de Puebla",
-  faculty: "Facultad de Ciencias de la Computación",
-  address: "Av. San Claudio y 14 Sur, Ciudad Universitaria, C.P. 72570, Puebla, Pue., México",
+  faculty: "FCC - Facultad de Ciencias de la Computación BUAP",
+  address:
+    "Avenida San Claudio y 14 Sur, Colonia San Manuel, Edificio CCO4-211, Ciudad Universitaria, C.P. 72570, Puebla, Puebla. México.",
   classesStatus: "Próximo periodo de clases por confirmar — síguenos en redes para el anuncio oficial.",
   socials: [
     {
@@ -26,6 +28,11 @@ export const SITE_CONFIG = {
       handle: "Club de Algoritmia BUAP",
     },
     {
+      name: "Discord",
+      href: "https://discord.gg/6CqnkJkjnA",
+      handle: "Servidor oficial de Discord",
+    },
+    {
       name: "YouTube",
       href: "https://www.youtube.com/@CABUAP",
       handle: "@CABUAP",
@@ -36,15 +43,9 @@ export const SITE_CONFIG = {
       handle: "club-cabuap",
     },
     {
-      name: "Discord",
-      href: "#discord-pendiente",
-      handle: "Servidor oficial (enlace por agregar)",
-      pending: true,
-    },
-    {
       name: "WhatsApp",
       href: "#whatsapp-pendiente",
-      handle: "Comunidad (enlace por agregar)",
+      handle: "Comunidad (próximamente)",
       pending: true,
     },
   ] satisfies SocialLink[],

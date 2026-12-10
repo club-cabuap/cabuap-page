@@ -3,28 +3,29 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Search, Tag } from "lucide-react";
 import {
-  BOLETIN_POSTS,
+  ArrowRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Image as ImageIcon,
+  Search,
+  Tag,
+} from "lucide-react";
+import {
   BOLETIN_TAGS,
-  type BoletinPost,
+  formatBoletinDate,
+  type BoletinPostSummary,
   type BoletinTag,
-} from "@/data/boletin";
+} from "@/types/boletin";
 
 const ITEMS_PER_PAGE = 4;
 
-function accentBannerClass(accent: BoletinPost["accent"]) {
-  switch (accent) {
-    case "gold":
-      return "from-[#0B1B3B] via-[#152D5E] to-[#9a6308]";
-    case "red":
-      return "from-[#0B1B3B] via-[#3a1220] to-[#9b161b]";
-    default:
-      return "from-[#0B1B3B] via-[#102652] to-[#1e3a73]";
-  }
+interface BoletinFeedProps {
+  posts: BoletinPostSummary[];
 }
 
-export function BoletinFeed() {
+export function BoletinFeed({ posts }: BoletinFeedProps) {
   const searchParams = useSearchParams();
   const initialTagParam = searchParams.get("tag");
   const validInitialTag = BOLETIN_TAGS.includes(initialTagParam as BoletinTag)
@@ -37,7 +38,7 @@ export function BoletinFeed() {
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BOLETIN_POSTS.filter((post) => {
+    return posts.filter((post) => {
       const matchesTag =
         selectedTag === "Todas" || post.tags.includes(selectedTag);
       const matchesQuery =
@@ -47,7 +48,7 @@ export function BoletinFeed() {
         post.tags.some((t) => t.toLowerCase().includes(q));
       return matchesTag && matchesQuery;
     });
-  }, [selectedTag, query]);
+  }, [posts, selectedTag, query]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -66,7 +67,7 @@ export function BoletinFeed() {
 
   return (
     <div>
-      {/* Barra de filtros editorial tipo Boletín BUAP */}
+      {/* Barra de filtros editorial */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
@@ -83,10 +84,10 @@ export function BoletinFeed() {
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
-              Todas ({BOLETIN_POSTS.length})
+              Todas ({posts.length})
             </button>
             {BOLETIN_TAGS.map((tag) => {
-              const count = BOLETIN_POSTS.filter((p) => p.tags.includes(tag)).length;
+              const count = posts.filter((p) => p.tags.includes(tag)).length;
               const active = selectedTag === tag;
               return (
                 <button
@@ -118,7 +119,7 @@ export function BoletinFeed() {
         </div>
       </div>
 
-      {/* Resultados */}
+      {/* Grid de tarjetas alimentadas 100% desde BoletinPostSummary */}
       {pagePosts.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <p className="text-base font-semibold text-[#0B1B3B]">
@@ -142,21 +143,30 @@ export function BoletinFeed() {
               key={post.slug}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/35 hover:shadow-md"
             >
-              {/* Encabezado visual (reemplazable por foto en /public/images/boletin/) */}
-              <div
-                className={`relative flex h-40 items-end bg-gradient-to-br p-5 text-white ${accentBannerClass(post.accent)}`}
+              {/* Miniatura (thumbnail opcional con fallback consistente) */}
+              <Link
+                href={`/boletin/${post.slug}`}
+                className="relative block aspect-video w-full overflow-hidden bg-[#0B1B3B]"
               >
-                <div className="bg-tech-grid absolute inset-0 opacity-40" aria-hidden="true" />
-                <div className="relative flex w-full items-center justify-between">
-                  <span className="rounded-md bg-white/15 px-2.5 py-1 font-mono text-xs font-semibold backdrop-blur-xs">
-                    {post.coverLabel}
-                  </span>
-                  <span className="text-xs text-slate-200">{post.date}</span>
-                </div>
-              </div>
+                {post.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={post.thumbnail}
+                    alt={post.title}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="bg-tech-grid flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B1B3B] via-[#122752] to-[#1a366d] p-6 text-center text-white">
+                    <ImageIcon className="h-7 w-7 text-[#F5A623]/70" />
+                    <span className="mt-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      {post.tags[0]}
+                    </span>
+                  </div>
+                )}
+              </Link>
 
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {post.tags.map((tag) => (
                     <button
                       key={tag}
@@ -178,7 +188,13 @@ export function BoletinFeed() {
                 </p>
 
                 <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
-                  <span className="text-slate-500">Lectura: {post.readTime}</span>
+                  <time
+                    dateTime={post.date}
+                    className="inline-flex items-center gap-1.5 font-medium text-slate-500"
+                  >
+                    <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
+                    {formatBoletinDate(post.date)}
+                  </time>
                   <Link
                     href={`/boletin/${post.slug}`}
                     className="inline-flex items-center gap-1 font-bold text-[#0B1B3B] hover:text-[#C61E24]"
