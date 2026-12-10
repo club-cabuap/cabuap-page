@@ -184,7 +184,7 @@ export default function RecursosPage() {
                 href={platform.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#0B1B3B]/40 hover:shadow-sm"
+                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
@@ -223,31 +223,29 @@ export default function RecursosPage() {
 
           <div className="grid gap-5 lg:grid-cols-3">
             {COMPETITIONS_ECOSYSTEM.map((comp) => (
-              <div
+              <a
                 key={comp.title}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+                href={comp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
               >
                 <span className="w-fit rounded-full bg-[#0B1B3B]/8 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0B1B3B]">
                   {comp.tag}
                 </span>
-                <h3 className="mt-3 text-base font-bold text-[#0B1B3B]">
+                <h3 className="mt-3 text-base font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
                   {comp.title}
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
                   {comp.description}
                 </p>
                 {comp.url && (
-                  <a
-                    href={comp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-[#0B1B3B] hover:text-[#C61E24]"
-                  >
+                  <span className="mt-4 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-[#0B1B3B]">
                     {comp.linkLabel ?? "Abrir enlace"}
                     <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  </span>
                 )}
-              </div>
+              </a>
             ))}
           </div>
         </section>
