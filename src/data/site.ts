@@ -1,0 +1,58 @@
+export interface SocialLink {
+  name: "Facebook" | "Instagram" | "Discord" | "YouTube" | "WhatsApp" | "GitHub";
+  href: string;
+  handle: string;
+  /** Marca si el enlace aún está pendiente de colocarse */
+  pending?: boolean;
+}
+
+export const SITE_CONFIG = {
+  shortName: "CABUAP",
+  fullName: "Club de Algoritmia BUAP",
+  tagline:
+    "Asociación estudiantil de la FCC centrada en el aprendizaje y especialización de técnicas y algoritmos para la programación competitiva.",
+  university: "Benemérita Universidad Autónoma de Puebla",
+  faculty: "FCC - Facultad de Ciencias de la Computación BUAP",
+  address:
+    "Avenida San Claudio y 14 Sur, Colonia San Manuel, Edificio CCO4-211, Ciudad Universitaria, C.P. 72570, Puebla, Puebla. México.",
+  classesStatus: "Próximo periodo de clases por confirmar — síguenos en redes para el anuncio oficial.",
+  socials: [
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com/cabuap.ig/",
+      handle: "@cabuap.ig",
+    },
+    {
+      name: "Facebook",
+      href: "https://www.facebook.com/profile.php?id=61558223310114",
+      handle: "Club de Algoritmia BUAP",
+    },
+    {
+      name: "Discord",
+      href: "https://discord.gg/6CqnkJkjnA",
+      handle: "Servidor oficial de Discord",
+    },
+    {
+      name: "YouTube",
+      href: "https://www.youtube.com/@CABUAP",
+      handle: "@CABUAP",
+    },
+    {
+      name: "GitHub",
+      href: "https://github.com/club-cabuap/cabuap-page",
+      handle: "club-cabuap",
+    },
+    {
+      name: "WhatsApp",
+      href: "#whatsapp-pendiente",
+      handle: "Comunidad (próximamente)",
+      pending: true,
+    },
+  ] satisfies SocialLink[],
+  navLinks: [
+    { label: "Inicio", href: "/" },
+    { label: "Boletín", href: "/boletin" },
+    { label: "Recursos", href: "/recursos" },
+    { label: "Eventos", href: "/eventos" },
+  ],
+} as const;
