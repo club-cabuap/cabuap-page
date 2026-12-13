@@ -182,7 +182,7 @@ export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
     title: "Codeforces (Rating Elo y Divisiones)",
     tag: "Ranking · Div. 1–4",
     description:
-      "Es la plataforma de concursos semanales más activa del mundo. Te clasifica mediante un sistema de rating tipo Elo y rangos (Newbie, Pupil, Specialist, Expert, etc.) ampliamente usado como referencia de nivel en scoreboards, comunidades y procesos selectivos (por ejemplo, en el PES —proceso de selección de México para la IOI— el rating de Codeforces se ha llegado a tomar como parámetro).",
+      "La plataforma de concursos semanales más activa del mundo. Su rating tipo Elo y sus rangos (Newbie, Pupil, Specialist, Expert…) son la referencia de nivel en scoreboards y procesos selectivos, como el PES de México para la IOI.",
     url: "https://codeforces.com/contests",
     linkLabel: "Ver próximos concursos en Codeforces",
   },
@@ -190,7 +190,7 @@ export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
     title: "Red de Programación Competitiva (RPC)",
     tag: "Formato ICPC · BOCA",
     description:
-      "Comunidad que impulsa habilidades algorítmicas junto con valores de respeto, tolerancia, honestidad y trabajo en equipo. Organizan concursos periódicos con formato muy parecido al del ICPC sobre la plataforma BOCA —la misma usada habitualmente en el ICPC y en la sede BUAP—, siendo un entrenamiento clave para equipos universitarios.",
+      "Comunidad que organiza concursos periódicos con el formato del ICPC sobre BOCA, la misma plataforma del ICPC y de la sede BUAP: un entrenamiento clave para equipos universitarios.",
     url: "https://www.facebook.com/RedProgramacionCompetitiva",
     linkLabel: "Seguir a RPC en Facebook",
   },
@@ -198,7 +198,7 @@ export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
     title: "Olimpiadas preuniversitarias (OMI / IOI)",
     tag: "Ecosistema · Referencia",
     description:
-      "La Olimpiada Mexicana de Informática (OMI) y la International Olympiad in Informatics (IOI) están dirigidas a nivel preparatoria, pero tienen enorme repercusión en el ecosistema. Sus problemas —muchos disponibles en omegaUp— son un recurso excelente para entrenar lógica y algoritmos en cualquier etapa.",
+      "La Olimpiada Mexicana de Informática y la internacional (IOI) son de nivel preparatoria, pero sus problemas, muchos en omegaUp, sirven para entrenar lógica y algoritmos en cualquier etapa.",
     url: "https://www.olimpiadadeinformatica.org.mx/",
     linkLabel: "Conocer la OMI",
   },

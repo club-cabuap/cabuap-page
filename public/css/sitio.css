@@ -201,3 +201,208 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
   .player { flex-wrap: wrap; align-items: flex-start; padding: var(--s-4); }
   .player__vol { width: 100%; }
 }
+
+/* ---- Recursos ---- */
+/* el héroe: la miniatura de la Clase 1 entera sobre el mismo fondo oscuro de la diapositiva, con un
+   botón de reproducir; todo el marco es el enlace a YouTube */
+.rec-video { display: block; background: #11111b; color: inherit; }
+.hero__media.rec-video > img { object-fit: contain; }
+.rec-video__play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; display: grid; place-items: center;
+  width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 999px;
+  background: var(--action); color: var(--action-ink, #fff); transition: transform var(--dur) var(--ease);
+}
+.rec-video__play svg { width: 26px; height: 26px; margin-left: 3px; fill: currentColor; }
+.rec-video:hover .rec-video__play { transform: scale(1.06); }
+.rec-video:active .rec-video__play { transform: scale(0.98); }
+/* en teléfono el marco es bajo: el botón va a la esquina para no quedar bajo la tarjeta */
+@media (max-width: 639px) {
+  .rec-video__play { left: auto; top: var(--s-4); right: var(--s-4); width: 56px; height: 56px; margin: 0; }
+  .rec-video__play svg { width: 22px; height: 22px; }
+}
+/* un enlace dentro de una oración: subrayado, sin la flecha de .link */
+.rec-inline { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* el problemset: una ventana (como la de la portada) que llena lo que deja el título; la lista corre
+   por dentro */
+.rec-pset { display: flex; align-items: stretch; min-height: 0; margin-top: var(--s-6); padding: var(--s-5); }
+.rec-pset > .pset { align-self: stretch; }
+@media (max-width: 639px) { .rec-pset { padding: var(--s-3); } }
+.pset {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+.pset__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) var(--s-5); background: color-mix(in oklab, var(--ink) 4%, var(--card)); font-size: var(--t-small);
+}
+.pset__bar .ui-dots { display: flex; gap: 6px; }
+.pset__bar .ui-dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 14%, var(--card)); }
+.pset__crumb { color: var(--muted); }
+.pset__crumb i { font-style: normal; margin: 0 2px; }
+.pset__crumb b { color: var(--ink); font-weight: 500; }
+.pset__spacer { flex: 1; }
+.pset__progress { display: inline-flex; align-items: center; gap: var(--s-3); }
+.pset__count { font-variant-numeric: tabular-nums; }
+.pset__meter { width: 120px; height: 6px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 10%, var(--card)); overflow: hidden; }
+.pset__meter i { display: block; height: 100%; border-radius: inherit; background: var(--action); transition: width 400ms var(--ease); }
+/* reiniciar, la hoja y Resolver son el botón secundario del kit (una sola familia de botones) */
+.pset .btn--secondary { font-size: var(--t-small); white-space: nowrap; }
+
+.pset__tools {
+  display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--s-3);
+  padding: var(--s-4) var(--s-5) var(--s-3);
+}
+.pset__field { display: grid; gap: 4px; min-width: 0; font-size: var(--t-small); color: var(--muted); }
+.pset__field :is(input, select) {
+  width: 100%; min-width: 0; height: 40px; padding: 0 var(--s-3); border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 15px;
+}
+.pset__field :is(input, select):focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+
+.pset__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pset__list:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+.pset__topic {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; gap: var(--s-3);
+  padding: var(--s-2) var(--s-5); background: color-mix(in oklab, var(--ink) 6%, var(--card));
+  font-size: var(--t-small); font-weight: 500;
+}
+.pset__tally { flex: none; color: var(--ink); font: 13px/1.6 var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+.pset__rows { list-style: none; padding: 0; margin: 0; }
+.pset__row {
+  display: grid; grid-template-columns: 44px 36px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3);
+  padding: var(--s-2) var(--s-5) var(--s-2) var(--s-3); border-bottom: 1px solid var(--line);
+}
+.pset__check {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: inherit;
+}
+.pset__check svg {
+  width: 22px; height: 22px; padding: 3px; border-radius: 6px; border: 1.5px solid var(--line-strong);
+  fill: none; stroke: transparent; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.pset__check:hover svg { border-color: var(--ink); }
+.pset__row.is-done .pset__check svg { background: var(--action); border-color: var(--action); stroke: var(--action-ink, #fff); }
+.pset__judge {
+  display: grid; place-items: center; width: 36px; height: 28px; border-radius: 6px;
+  background: color-mix(in oklab, var(--ink) 7%, var(--card)); color: var(--muted);
+  font: 500 12px/1 var(--font-mono, ui-monospace, monospace);
+}
+.pset__name { display: grid; gap: 2px; min-width: 0; }
+.pset__title { font-weight: 500; overflow-wrap: anywhere; }
+.pset__row.is-done .pset__title { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--muted) 60%, transparent); }
+.pset__meta { font-size: var(--t-small); color: var(--muted); }
+.pset__note { font-size: var(--t-small); color: var(--ink); max-width: 70ch; }
+.pset__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pset__empty { display: grid; justify-items: start; gap: var(--s-4); padding: var(--s-7) var(--s-5); }
+@media (max-width: 1023px) {
+  .pset__tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pset__field--search { grid-column: 1 / -1; }
+  .pset .btn--secondary { min-height: 44px; }
+}
+@media (max-width: 639px) {
+  .pset__bar { padding: var(--s-3) var(--s-4); }
+  .pset__bar .ui-dots, .pset__spacer { display: none; }
+  .pset__progress { flex: 1 1 100%; }
+  .pset__meter { flex: 1; }
+  .pset__tools { padding: var(--s-3) var(--s-4); gap: var(--s-2); }
+  .pset__field :is(input, select) { height: 44px; }
+  .pset__row { grid-template-columns: 44px minmax(0, 1fr) auto; padding-right: var(--s-4); gap: var(--s-2); }
+  .pset__judge { display: none; }
+  .pset__topic { padding-inline: var(--s-4); }
+}
+
+/* clases: dos en fila a la izquierda (sus palabras y, a su derecha, la miniatura) y la primera grande a
+   la derecha. Bajo 1024 las tres van en fila, la grande primero; en teléfono sin la descripción, así
+   las tres caben en una pantalla */
+.rec-class { --tile-ratio: 16 / 9; }
+.rec-class__title { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.rec-class > p:not(.rec-class__title) { max-width: 52ch; }
+.rec-classes__more { display: grid; gap: var(--s-6); align-content: start; }
+.rec-class--row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-5); align-items: start; align-content: start; }
+.rec-class--row > .tile__media { grid-column: 2; grid-row: 1 / span 2; }
+.rec-class--row > :not(.tile__media) { grid-column: 1; }
+@media (max-width: 1023px) {
+  #clases .rec-class--big { order: -1; grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-5); align-items: start; align-content: start; }
+  #clases .rec-class--big > .tile__media { grid-column: 2; grid-row: 1 / span 2; }
+  #clases .rec-class--big > :not(.tile__media) { grid-column: 1; }
+}
+@media (max-width: 639px) {
+  .rec-class > p:not(.rec-class__title) { display: none; }
+  .rec-class__title { font-size: 17px; }
+  /* en teléfono la grande va arriba a todo lo ancho (su miniatura encima de su título) */
+  #clases .rec-class--big { grid-template-columns: minmax(0, 1fr); }
+  #clases .rec-class--big > .tile__media, #clases .rec-class--big > :not(.tile__media) { grid-column: 1; grid-row: auto; }
+}
+
+/* diapositivas: la lista de presentaciones como pestañas del kit y la elegida en un marco */
+.rec-decks { align-items: stretch; }
+.rec-decks__list { display: grid; gap: var(--s-2); }
+.rec-deck {
+  display: grid; gap: 2px; width: 100%; min-height: 44px; padding: var(--s-3) var(--s-4); text-align: left;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: none; color: var(--ink); font: inherit; cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.rec-deck:hover { border-color: var(--line-strong); }
+.rec-deck[aria-selected="true"] { background: var(--card); border-color: var(--ink); box-shadow: inset 3px 0 0 var(--action); }
+.rec-deck__title { font-weight: 500; }
+.rec-deck__topics { font-size: var(--t-small); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-decks__view { display: flex; flex-direction: column; min-height: 0; }
+.rec-deck__panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--s-5); }
+.rec-deck__panel[hidden] { display: none; }
+.rec-deck__page { flex: 1; min-height: 280px; background: color-mix(in oklab, var(--p-ink) 9%, var(--p-surface)); }
+.rec-deck__page .frame__img { object-fit: contain; }
+/* en una tableta la lista y la presentación siguen lado a lado (apiladas pasarían de la pantalla);
+   de 640 a 1279 cada presentación muestra solo su título */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rec-decks > .span-5 { grid-column: 1 / span 6; }
+  .rec-decks > .rec-decks__view { grid-column: 7 / -1; }
+}
+@media (min-width: 640px) and (max-width: 1279px) { .rec-deck__topics { display: none; } }
+@media (max-width: 639px) {
+  .rec-decks { display: flex; flex-direction: column; gap: var(--s-6); }
+  #diapositivas .wrap > .rec-decks.fill { flex: 1 0 auto; }
+  .rec-decks__view { flex: 1 1 auto; }
+  .rec-deck__page { flex: 1 1 auto; min-height: 240px; }
+  .rec-deck__topics { white-space: normal; }
+}
+
+/* bibliografía: la lista de libros y, a su lado, la diapositiva de la Clase 1 que los presenta */
+.rec-books__list { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.rec-book { display: grid; gap: 2px; }
+.rec-book__title { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; }
+.rec-book__title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur) var(--ease); }
+.rec-book__title a:hover { text-decoration-color: currentColor; }
+.rec-book__title a { background-image: none; }   /* el subrayado lo pone el hover, no el del kit para enlaces en párrafos */
+.rec-book__desc { color: var(--ink); font-size: var(--t-small); max-width: 60ch; }
+.rec-books__slide { background: #11111b; }
+.rec-books__slide .frame__img { object-fit: contain; }
+@media (max-width: 1023px) { .rec-books__slide { --ratio: 56.25%; } }
+/* en teléfono el marco llena lo que queda de sus dos pantallas: la diapositiva lo cubre por su lado
+   izquierdo, el de las portadas de los libros */
+@media (max-width: 639px) { .rec-books__slide .frame__img { object-fit: cover; object-position: 0% 50%; } }
+/* en pantallas bajas o angostas (640 a 1279) la lista va sin la descripción de cada libro; en una
+   tableta, en dos columnas sobre la diapositiva, para que todo quepa en su pantalla */
+@media (min-width: 640px) and (max-width: 1279px) { .rec-book__desc { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rec-books__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+}
+
+/* jueces y concursos: una lista (la marca real o las iniciales, el nombre como enlace y una línea)
+   junto a su visual: el diagrama de los jueces del problemset o la foto del club en un concurso */
+.rec-list { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.rec-item { display: grid; gap: 2px; }
+.rec-item > p { font-size: var(--t-small); max-width: 60ch; }
+.rec-item__title { display: inline-flex; align-items: center; gap: var(--s-2); justify-self: start; font-weight: 500; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur) var(--ease); }
+.rec-item__title:hover { text-decoration-color: currentColor; }
+.rec-mark--img { width: 24px; height: auto; }
+.rec-badge {
+  display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px;
+  border-radius: 4px; background: color-mix(in oklab, var(--ink) 8%, var(--card)); color: var(--ink);
+  font: 500 11px/1 var(--font-mono, ui-monospace, monospace);
+}
+/* en tableta y teléfono cada enlace de las listas mide 44px para el dedo */
+@media (max-width: 1023px) { .rec-item__title, .rec-book__title a { min-height: 44px; } .rec-book__title a { display: inline-flex; align-items: center; } }
+.rec-split__visual { display: grid; place-items: center; }
+.rec-split__visual > .dg { width: 100%; }
+@media (min-width: 640px) and (max-width: 1279px) { .rec-item > p { display: none; } }

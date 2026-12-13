@@ -95,7 +95,7 @@ export function Footer() {
           </div>
           <div className="footer__legal">
             <span>&copy; {new Date().getFullYear()} {SITE_CONFIG.fullName}</span>
-            <span>Codeforces, LeetCode y HackerRank son marcas de sus dueños</span>
+            <span>Codeforces, LeetCode, HackerRank, CodeChef y la RPC son marcas de sus dueños</span>
           </div>
         </div>
       </div>

@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import "../globals.css";
+import type { CSSProperties } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import {
-  BookOpen,
-  ExternalLink,
-  FileSpreadsheet,
-  Globe,
-  PlayCircle,
-  Presentation,
-  Trophy,
-} from "lucide-react";
 import { ProblemsetTable } from "@/components/ProblemsetTable";
-import { RecursosSubnav } from "@/components/RecursosSubnav";
-import { SlidesSection } from "@/components/SlidesSection";
-import { VideosCarousel } from "@/components/VideosCarousel";
+import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 import {
   BIBLIOGRAPHY,
   COMPETITIONS_ECOSYSTEM,
@@ -22,241 +11,365 @@ import {
   SLIDES_RESOURCES,
   YOUTUBE_CLASSES,
 } from "@/data/recursos";
+import { sizeAttrs } from "@/lib/image-size";
 
 export const metadata: Metadata = {
   title: "Recursos",
   description:
-    "Problemset interactivo, clases en YouTube, diapositivas, bibliografía y plataformas para entrenar programación competitiva en CABUAP.",
+    "Problemset interactivo, clases en YouTube, diapositivas, bibliografía y jueces en línea para entrenar programación competitiva en CABUAP.",
 };
 
+const css = (vars: Record<string, string>) => vars as CSSProperties;
+
+const CHANNEL_URL = "https://www.youtube.com/@CABUAP";
+
+/* la miniatura de cada clase (descargada del canal del club) y la página de cada presentación que
+   mejor la muestra (sacada de su PDF; no siempre la portada, que en varias se repite) */
+const VIDEO_IMAGE: Record<string, string> = {
+  "clase-1-intro": "/images/recursos/video-clase-1.webp",
+  "subir-problemas-evaluador": "/images/recursos/video-subir-problemas.webp",
+  "instalar-cpp-windows": "/images/recursos/video-cpp-windows.webp",
+  "complejidad-huronos": "/images/recursos/video-complejidad.webp",
+};
+const SLIDE_IMAGE: Record<string, string> = {
+  "slides-intro-general": "/images/recursos/diapositiva-intro-general.webp",
+  "slides-clase-1": "/images/recursos/diapositiva-clase-1.webp",
+  "slides-clase-2": "/images/recursos/diapositiva-clase-2.webp",
+  "slides-stl-vectores": "/images/recursos/diapositiva-stl-vectores.webp",
+  "slides-stl-stack": "/images/recursos/diapositiva-stl-stack.webp",
+  "slides-stl-queue": "/images/recursos/diapositiva-stl-queue.webp",
+  "slides-stl-map-set": "/images/recursos/diapositiva-stl-map-set.webp",
+};
+
+/* el ícono real de cada juez cuando existe (assets/icons, de icons.mjs); si no, sus iniciales, como
+   en la ventana del problemset: nunca un dibujo parecido a su logo */
+const PLATFORM_MARK: Record<string, { icon?: string; initials: string }> = {
+  Codeforces: { icon: "/assets/icons/codeforces.svg", initials: "CF" },
+  "CSES Problem Set": { initials: "CS" },
+  AtCoder: { initials: "AC" },
+  CodeChef: { icon: "/assets/icons/codechef.svg", initials: "CC" },
+  omegaUp: { initials: "OU" },
+  LeetCode: { icon: "/assets/icons/leetcode.svg", initials: "LC" },
+};
+const COMPETITION_MARK = [
+  { icon: "/assets/icons/codeforces.svg", initials: "CF" },
+  { img: "/images/recursos/logo-rpc.webp", initials: "RPC" },
+  { initials: "OMI" },
+];
+
+/* la marca va junto al nombre escrito: es decorativa (alt vacío) */
+function Mark({ icon, img, initials }: { icon?: string; img?: string; initials: string }) {
+  if (icon) return <img className="ic ic-24 rec-mark" src={icon} alt="" height={24} />;
+  if (img) return <img className="rec-mark rec-mark--img" src={img} alt="" {...sizeAttrs(img)} />;
+  return (
+    <span className="rec-badge" aria-hidden="true">
+      {initials}
+    </span>
+  );
+}
+
+/* una clase del canal: su miniatura, su título y de qué trata; todo el mosaico abre el video */
+function ClassTile({ video, className }: { video: (typeof YOUTUBE_CLASSES)[number]; className: string }) {
+  return (
+    <a className={`tile rec-class ${className}`} href={video.url} target="_blank" rel="noopener noreferrer">
+      <div className="tile__media">
+        <img
+          src={VIDEO_IMAGE[video.id]}
+          alt=""
+          {...sizeAttrs(VIDEO_IMAGE[video.id])}
+          loading="lazy"
+          data-source="client"
+          data-subject={video.title}
+        />
+      </div>
+      <p className="rec-class__title">{video.title}</p>
+      <p>{video.description}</p>
+    </a>
+  );
+}
+
 export default function RecursosPage() {
+  const [firstClass, bigClass, ...rowClasses] = YOUTUBE_CLASSES;
+  const problems = OFFICIAL_PROBLEMSET.length;
+  const judgeCount = (j: string) => OFFICIAL_PROBLEMSET.filter((p) => p.plataforma === j).length;
+  const judges = [...new Set(OFFICIAL_PROBLEMSET.map((p) => p.plataforma))].sort((a, b) => judgeCount(b) - judgeCount(a));
+  const SI: Record<string, string> = { Codeforces: "si:codeforces", HackerRank: "si:hackerrank", LeetCode: "si:leetcode" };
+  const judgesDiagram = JSON.stringify({
+    layout: "hub",
+    alt: `De dónde vienen los ${problems} problemas del problemset: ${judges.map((j) => `${judgeCount(j)} de ${j}`).join(", ")}.`,
+    center: { label: "Problemset" },
+    spokes: judges.map((j) => ({ label: j, ...(SI[j] ? { icon: SI[j] } : {}), meta: `${judgeCount(j)}` })),
+  });
+  const topics = new Set(OFFICIAL_PROBLEMSET.map((p) => p.tema)).size;
+
   return (
     <>
       <Navbar current="recursos" />
-      <main id="top" className="pt-[72px]">
-    <div>
-      {/* Header */}
-      <section className="border-b border-slate-200 bg-[#0B1B3B] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#F5A623]">
-            <BookOpen className="h-3.5 w-3.5" />
-            Material de entrenamiento
-          </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Recursos CABUAP
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Todo lo que necesitas para empezar y mejorar en programación competitiva:
-            lista interactiva de problemas, clases en YouTube, diapositivas,
-            bibliografía y jueces en línea.
-          </p>
-        </div>
-      </section>
-
-      {/* Barra sticky de navegación interna solo para Recursos */}
-      <RecursosSubnav />
-
-      <div className="mx-auto max-w-6xl divide-y divide-slate-200/80 px-4 sm:px-6">
-        {/* 1. Problemset */}
-        <section id="problemset" className="scroll-mt-32 pt-10 pb-14">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
-              <FileSpreadsheet className="h-5 w-5" />
+      <main id="top">
+        {/* HÉROE: la Clase 1 es por donde empieza quien llega; las demás van en #clases */}
+        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text grid hero__grid">
+              <div className="hero__text span-5">
+                <h1 id="hero-h">Recursos del club de programación competitiva</h1>
+                <p className="hero__lead">
+                  {problems} problemas por semana y tema, {YOUTUBE_CLASSES.length} clases en YouTube,{" "}
+                  {SLIDES_RESOURCES.length} presentaciones en PDF y los libros que usa el club. Tu avance
+                  en el problemset se guarda en este navegador.
+                </p>
+                <div className="btn-row">
+                  <a className="btn btn--primary" href="#problemset">
+                    Abrir el problemset
+                  </a>
+                  <a className="btn btn--secondary" href="#clases">
+                    Ver las clases del club
+                  </a>
+                </div>
+              </div>
+              <a
+                className="hero__media span-6 start-7 rec-video"
+                href={firstClass.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver en YouTube: ${firstClass.title}`}
+              >
+                <img
+                  src={VIDEO_IMAGE[firstClass.id]}
+                  alt=""
+                  {...sizeAttrs(VIDEO_IMAGE[firstClass.id])}
+                  fetchPriority="high"
+                  data-source="client"
+                  data-subject={firstClass.title}
+                />
+                <span className="rec-video__play" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path d="M6.5 4.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L7.4 3.7a.6.6 0 0 0-.9.5Z" />
+                  </svg>
+                </span>
+                <span className="ly-float">
+                  <span className="ly-float__row">
+                    <span className="ly-live">YouTube</span>
+                    <span>@CABUAP</span>
+                  </span>
+                  <span className="ly-float__title">{firstClass.title}</span>
+                </span>
+              </a>
             </div>
-            <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                Hoja de Problemas
-              </h2>
-              <p className="text-sm text-slate-600">
-                Organizada por semana, tema y plataforma. Marca tu avance conforme
-                resuelvas cada problema.
-              </p>
-            </div>
           </div>
-
-          <ProblemsetTable />
         </section>
 
-        {/* 2. Clases en YouTube */}
-        <section id="clases" className="scroll-mt-32 py-14">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C61E24] text-white">
-              <PlayCircle className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                Clases en YouTube
+        {/* EL PROBLEMSET: la ventana de la portada, ahora interactiva, sobre su fondo (.frame, como los
+            fragmentos del kit); llena lo que deja el título */}
+        <section className="section" id="problemset" aria-labelledby="problemset-h" style={css({ "--hm": "2" })}>
+          <div className="wrap">
+            <div className="grid">
+              <h2 id="problemset-h" className="span-5">
+                El problemset del club, {topics} temas
               </h2>
-              <p className="text-sm text-slate-600">
-                Selección de sesiones clave del canal oficial{" "}
-                <a
-                  href="https://www.youtube.com/@CABUAP"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#0B1B3B] underline hover:text-[#C61E24]"
-                >
+              <p className="span-6 start-7">
+                Marca cada problema que resuelvas: tu avance se queda en este navegador, sin cuenta. El
+                botón Resolver abre el enunciado en su juez.
+              </p>
+            </div>
+            <div className="fill frame rec-pset">
+              <ProblemsetTable />
+            </div>
+          </div>
+        </section>
+
+        {/* CLASES: las otras tres clases del canal, como mosaicos abiertos */}
+        <section className="section" id="clases" aria-labelledby="clases-h">
+          <div className="wrap stack-6">
+            <div className="grid">
+              <h2 id="clases-h" className="span-5">
+                Más clases del club en YouTube
+              </h2>
+              <p className="span-6 start-7">
+                Sesiones del canal{" "}
+                <a className="rec-inline" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
                   @CABUAP
                 </a>
-                .
+                : tus primeros envíos, C++ en Windows y complejidad.
               </p>
             </div>
-          </div>
-
-          <VideosCarousel videos={YOUTUBE_CLASSES} />
-        </section>
-
-        {/* 3. Diapositivas */}
-        <section id="diapositivas" className="scroll-mt-32 py-14">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5A623] text-[#0B1B3B]">
-              <Presentation className="h-5 w-5" />
+            {/* dos clases en fila a la izquierda (sus palabras primero) y la primera, grande, a la derecha */}
+            <div className="grid fill rec-classes">
+              <div className="span-6 rec-classes__more">
+                {rowClasses.map((video) => (
+                  <ClassTile video={video} className="rec-class--row" key={video.id} />
+                ))}
+              </div>
+              {bigClass && <ClassTile video={bigClass} className="span-6 start-7 rec-class--big" />}
             </div>
-            <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">Diapositivas</h2>
-              <p className="text-sm text-slate-600">
-                Presentaciones de apoyo utilizadas en las sesiones del club.
-              </p>
-            </div>
-          </div>
-
-          <SlidesSection slides={SLIDES_RESOURCES} />
-        </section>
-
-        {/* 4. Bibliografía */}
-        <section id="bibliografia" className="scroll-mt-32 py-14">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1B3B] text-white">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                Bibliografía y Guías Recomendadas
-              </h2>
-              <p className="text-sm text-slate-600">
-                Libros gratuitos, guías interactivas y referencias clásicas usadas en el
-                club.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {BIBLIOGRAPHY.map((book) => (
-              <a
-                key={book.title}
-                href={book.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
-              >
-                <span className="w-fit rounded-full bg-[#F5A623]/15 px-2.5 py-0.5 text-xs font-bold text-[#9a6308]">
-                  {book.type}
-                </span>
-                <h3 className="mt-3 text-base font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
-                  {book.title}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-slate-500">{book.author}</p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                  {book.description}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0B1B3B]">
-                  Abrir recurso
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </span>
-              </a>
-            ))}
           </div>
         </section>
 
-        {/* 5. Plataformas */}
-        <section id="plataformas" className="scroll-mt-32 py-14">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-[#F5A623]">
-              <Globe className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                Plataformas de Entrenamiento
-              </h2>
-              <p className="text-sm text-slate-600">
-                Jueces automáticos recomendados para crear cuenta y subir soluciones.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PLATFORMS.map((platform) => (
-              <a
-                key={platform.name}
-                href={platform.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
-                    {platform.name}
-                  </h3>
-                  <ExternalLink className="h-4 w-4 text-slate-400 group-hover:text-[#0B1B3B]" />
+        {/* DIAPOSITIVAS: la lista a la izquierda (pestañas del kit: system.js) y la presentación
+            elegida a la derecha, con su PDF para verlo o descargarlo */}
+        <section className="section" id="diapositivas" aria-labelledby="diapositivas-h" style={css({ "--hm": "2" })}>
+          <div className="wrap">
+            <div className="grid fill rec-decks">
+              <div className="span-5 stack-5">
+                <h2 id="diapositivas-h">Diapositivas de las clases del club</h2>
+                <div className="rec-decks__list" role="tablist" aria-orientation="vertical" aria-label="Presentaciones">
+                  {SLIDES_RESOURCES.map((slide, i) => (
+                    <button
+                      type="button"
+                      className="rec-deck"
+                      role="tab"
+                      id={`tab-${slide.id}`}
+                      aria-controls={`panel-${slide.id}`}
+                      aria-selected={i === 0}
+                      key={slide.id}
+                    >
+                      <span className="rec-deck__title">{slide.title}</span>
+                      <span className="rec-deck__topics">{slide.topics.join(" · ")}</span>
+                    </button>
+                  ))}
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  {platform.description}
-                </p>
-              </a>
-            ))}
+              </div>
+              <div className="span-6 start-7 rec-decks__view">
+                {SLIDES_RESOURCES.map((slide, i) => {
+                  const file = encodeURI(slide.fileUrl);
+                  return (
+                    <div
+                      className="rec-deck__panel"
+                      role="tabpanel"
+                      id={`panel-${slide.id}`}
+                      aria-labelledby={`tab-${slide.id}`}
+                      hidden={i !== 0}
+                      key={slide.id}
+                    >
+                      <div className="frame frame--photo rec-deck__page">
+                        <img
+                          className="frame__img"
+                          src={SLIDE_IMAGE[slide.id]}
+                          alt={`Una página de «${slide.title}»`}
+                          {...sizeAttrs(SLIDE_IMAGE[slide.id])}
+                          loading="lazy"
+                          data-source="client"
+                          data-subject={slide.title}
+                        />
+                      </div>
+                      <div className="btn-row">
+                        <a className="btn btn--primary" href={file} target="_blank" rel="noopener noreferrer">
+                          Ver el PDF
+                        </a>
+                        <a className="btn btn--secondary" href={file} download>
+                          Descargar el PDF
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 6. Competencias en general */}
-        <section id="competencias" className="scroll-mt-32 pt-14 pb-16">
-          <div className="mb-6 flex items-start gap-3">
-            <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
-              <Trophy className="h-5 w-5" />
+        {/* BIBLIOGRAFÍA: los libros a la izquierda; a la derecha, la diapositiva del club que los presenta */}
+        <section className="section" id="bibliografia" aria-labelledby="bibliografia-h" style={css({ "--hm": "2" })}>
+          <div className="wrap">
+            <div className="grid fill rec-books">
+              <div className="span-6 stack-5">
+                <h2 id="bibliografia-h">Bibliografía del club de programación</h2>
+                <ul className="rec-books__list">
+                  {BIBLIOGRAPHY.map((book) => (
+                    <li className="rec-book" key={book.title}>
+                      <p className="t-label">
+                        {book.type} · {book.author}
+                      </p>
+                      <p className="rec-book__title">
+                        <a href={book.url} target="_blank" rel="noopener noreferrer">
+                          {book.title}
+                        </a>
+                      </p>
+                      <p className="rec-book__desc">{book.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="frame frame--photo frame--fill span-6 start-7 rec-books__slide">
+                <img
+                  className="frame__img"
+                  src="/images/recursos/diapositiva-bibliografia.webp"
+                  alt="La diapositiva de bibliografía de la Clase 1, con las portadas de los libros"
+                  {...sizeAttrs("/images/recursos/diapositiva-bibliografia.webp")}
+                  loading="lazy"
+                  data-source="client"
+                  data-subject="Bibliografía de la Clase 1"
+                />
+              </div>
             </div>
-            <div className="max-w-3xl">
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                Competencias en general
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                Más allá de los torneos universitarios, puedes competir cada
-                semana contra programadores de todo el planeta en Codeforces
-                (Div. 1–4), AtCoder (ABC/ARC/AGC) y CodeChef. También existen
-                competencias globales organizadas por empresas como Meta
-                Hacker Cup, donde destacar es una excelente carta de
-                presentación técnica.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-5 lg:grid-cols-3">
-            {COMPETITIONS_ECOSYSTEM.map((comp) => (
-              <a
-                key={comp.title}
-                href={comp.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/40 hover:shadow-md"
-              >
-                <span className="w-fit rounded-full bg-[#0B1B3B]/8 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0B1B3B]">
-                  {comp.tag}
-                </span>
-                <h3 className="mt-3 text-base font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
-                  {comp.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                  {comp.description}
-                </p>
-                {comp.url && (
-                  <span className="mt-4 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-[#0B1B3B]">
-                    {comp.linkLabel ?? "Abrir enlace"}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </span>
-                )}
-              </a>
-            ))}
           </div>
         </section>
-      </div>
-    </div>
+
+        {/* PLATAFORMAS: los jueces a la izquierda; a la derecha, de qué juez vienen los problemas del
+            problemset (diagrama del kit, quieto, con las cuentas reales) */}
+        <section className="section" id="plataformas" aria-labelledby="plataformas-h" style={css({ "--hm": "2" })}>
+          <div className="wrap">
+            <div className="grid fill rec-split">
+              <div className="span-6 stack-5">
+                <h2 id="plataformas-h">Jueces en línea para entrenar</h2>
+                <p>Crea tu cuenta en estos jueces: ahí están los problemas del problemset y los concursos de cada semana.</p>
+                <ul className="rec-list">
+                  {PLATFORMS.map((platform) => {
+                    const mark = PLATFORM_MARK[platform.name] ?? { initials: platform.name.slice(0, 2) };
+                    return (
+                      <li className="rec-item" key={platform.name}>
+                        <a className="rec-item__title" href={platform.url} target="_blank" rel="noopener noreferrer">
+                          <Mark icon={mark.icon} initials={mark.initials} />
+                          {platform.name}
+                        </a>
+                        <p>{platform.description}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <div className="frame frame--fill span-6 start-7 rec-split__visual">
+                <div className="dg" data-diagram={judgesDiagram} data-dg-still="" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* COMPETENCIAS: dónde competir fuera del club, junto a la foto de los equipos del club en el
+            15° Concurso de Programación ANIEI */}
+        <section className="section" id="competencias" aria-labelledby="competencias-h" style={css({ "--hm": "2" })}>
+          <div className="wrap">
+            <div className="grid fill rec-split">
+              <div className="span-6 stack-5">
+                <h2 id="competencias-h">Concursos fuera del club</h2>
+                <p>Además del ICPC, puedes competir cada semana contra programadores de todo el mundo.</p>
+                <ul className="rec-list">
+                  {COMPETITIONS_ECOSYSTEM.map((comp, i) => (
+                    <li className="rec-item" key={comp.title}>
+                      <span className="t-label">{comp.tag}</span>
+                      <a className="rec-item__title" href={comp.url} target="_blank" rel="noopener noreferrer">
+                        <Mark {...COMPETITION_MARK[i]} />
+                        {comp.title}
+                      </a>
+                      <p>{comp.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="frame frame--photo frame--fill span-6 start-7">
+                <img
+                  className="frame__img"
+                  src="/images/boletin/aniei-2026.webp"
+                  alt="Los equipos de CABUAP en el 15° Concurso de Programación ANIEI 2026"
+                  {...sizeAttrs("/images/boletin/aniei-2026.webp")}
+                  style={css({ objectPosition: "50% 40%" })}
+                  loading="lazy"
+                  data-source="client"
+                  data-subject="Equipos de CABUAP en el concurso ANIEI 2026"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
