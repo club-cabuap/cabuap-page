@@ -26,7 +26,7 @@ export function Footer() {
   const socials = SITE_CONFIG.socials.filter((s) => !("pending" in s && s.pending) && s.name !== "Discord");
 
   return (
-    <footer className="footer closing g2m" id="contact" aria-labelledby="close-h">
+    <footer className="footer closing" id="contact" aria-labelledby="close-h">
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
