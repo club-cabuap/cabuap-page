@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /*
  * La foto del inicio como carrusel: una foto por nota del boletín, de la más reciente a la más
- * antigua, con su tarjeta (etiqueta, fecha y título) enlazada a la nota. Cambia cada 6 s con un
- * fundido; se detiene con el puntero o el foco encima y con el botón de pausa, y con «reducir
+ * antigua, con su tarjeta (etiqueta, fecha y título) enlazada a la nota. La foto activa va al
+ * centro y la anterior y la siguiente asoman a los lados, chicas y borrosas; cada 6 s todas
+ * rotan a la izquierda; se detiene con el puntero o el foco encima y con el botón de pausa, y con «reducir
  * movimiento» no avanza solo (los puntos siguen funcionando).
  */
 
@@ -32,6 +33,26 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   }, []);
 
   const running = auto && !paused && !hold && slides.length > 1;
+
+  /* posición de cada foto respecto a la activa: 0 al centro, 1 a la derecha, n-1 a la izquierda.
+     La que pasa de la izquierda a la derecha (da la vuelta) entra por la derecha con un fundido
+     en vez de cruzar por detrás de la del centro. */
+  const n = slides.length;
+  const prevCurrent = useRef(current);
+  const wrapped = new Set<number>();
+  slides.forEach((_, k) => {
+    const before = (k - prevCurrent.current + n) % n;
+    const now = (k - current + n) % n;
+    if (before === n - 1 && now !== 0 && now !== n - 1 && n > 2) wrapped.add(k);
+  });
+  useEffect(() => {
+    prevCurrent.current = current;
+  }, [current]);
+  const place = (k: number) => {
+    const rel = (k - current + n) % n;
+    const pos = rel === 0 ? "is-on" : rel === 1 ? "is-next" : rel === n - 1 ? "is-prev" : "is-off";
+    return wrapped.has(k) ? `${pos} is-wrap` : pos;
+  };
 
   useEffect(() => {
     if (!running) return;
@@ -60,7 +81,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         <img
           key={slide.img.src}
           {...slide.img}
-          className={k === current ? "is-on" : undefined}
+          className={place(k)}
           alt={k === current ? slide.alt : ""}
           aria-hidden={k === current ? undefined : true}
           style={{ "--ly-pos": slide.pos } as CSSProperties}

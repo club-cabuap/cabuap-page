@@ -512,12 +512,27 @@ html[data-theme="dark"] .brand-yellow { color: #f8a820; }
 html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
 
 /* ---- inicio: el carrusel de fotos del boletín en el héroe ---- */
-/* fundido entre fotos y un acercamiento lento a la que está al frente */
-.hero-carousel > img { opacity: 0; transform: scale(1); transition: opacity 900ms var(--ease), transform 7s linear; }
-.hero-carousel > img.is-on { opacity: 1; transform: scale(1.04); }
-.hero-carousel:not(.is-running) > img.is-on { transform: scale(1.02); }
+/* coverflow: la activa al centro (72% del marco), la anterior y la siguiente asoman a los lados,
+   chicas, borrosas y apagadas; al cambiar, todas rotan a la izquierda */
+.hero-carousel { background: transparent; --cf-w: 72%; --cf-side: 66%; }
+.hero-carousel > img {
+  left: calc((100% - var(--cf-w)) / 2); right: auto; width: var(--cf-w); border-radius: var(--r-lg);
+  transition: transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1), filter 800ms var(--ease), opacity 800ms var(--ease);
+  will-change: transform;
+}
+.hero-carousel > img.is-on { z-index: 1; transform: none; filter: none; opacity: 1; }
+.hero-carousel > img.is-prev { z-index: 0; transform: translateX(calc(var(--cf-side) * -1)) scale(0.84); filter: blur(5px) saturate(0.8); opacity: 0.55; }
+.hero-carousel > img.is-next { z-index: 0; transform: translateX(var(--cf-side)) scale(0.84); filter: blur(5px) saturate(0.8); opacity: 0.55; }
+.hero-carousel > img.is-off { z-index: 0; transform: translateX(calc(var(--cf-side) * 1.6)) scale(0.7); filter: blur(8px); opacity: 0; }
+/* la que da la vuelta entra por la derecha con un fundido, sin cruzar por detrás de la del centro */
+.hero-carousel > img.is-wrap { transition: none; animation: cf-wrap-in 800ms var(--ease) both; }
+@keyframes cf-wrap-in { from { opacity: 0; transform: translateX(calc(var(--cf-side) * 1.5)) scale(0.75); } }
+/* la tarjeta y los controles van sobre la foto del centro */
+.hero-carousel .ly-float { left: calc((100% - var(--cf-w)) / 2 + var(--s-4)); bottom: var(--s-4); z-index: 2; }
+.hero-carousel .hero-carousel__controls { right: calc((100% - var(--cf-w)) / 2 + var(--s-3)); top: var(--s-3); }
+@media (max-width: 639px) { .hero-carousel { --cf-w: 76%; --cf-side: 64%; } .hero-carousel .ly-float { left: calc((100% - var(--cf-w)) / 2 + var(--s-2)); right: calc((100% - var(--cf-w)) / 2 + var(--s-2)); bottom: var(--s-2); max-width: none; } }
 /* la tarjeta es el enlace a la nota; entra con un fundido al cambiar de foto */
-.hero-carousel__card { color: inherit; text-decoration: none; max-width: min(380px, calc(100% - 2 * var(--s-5))); animation: carousel-card 500ms var(--ease) both; transition: transform var(--dur) var(--ease); }
+.hero-carousel__card { color: inherit; text-decoration: none; max-width: min(360px, calc(var(--cf-w) - 2 * var(--s-4))); animation: carousel-card 500ms var(--ease) both; transition: transform var(--dur) var(--ease); }
 .hero-carousel__card:hover { transform: translateY(-2px); }
 .hero-carousel__card .ly-float__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes carousel-card { from { opacity: 0; transform: translateY(6px); } }
@@ -539,6 +554,7 @@ html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
 @keyframes carousel-fill { from { transform: scaleX(0); } }
 .hero-carousel__dot:focus-visible, .hero-carousel__pause:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-carousel > img { transition: none; transform: none !important; }
+  .hero-carousel > img { transition: none; }
+  .hero-carousel > img.is-wrap { animation: none; }
   .hero-carousel__card { animation: none; }
 }
