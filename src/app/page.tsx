@@ -107,9 +107,9 @@ export default function HomePage() {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
-                {/* el nombre en los colores del logo: Club en rojo, algoritmos en amarillo, BUAP en azul */}
+                {/* el nombre en los colores del logo: Club en rojo, Algoritmia en amarillo, BUAP en azul */}
                 <h1 id="hero-h">
-                  <span className="brand-red">Club</span> de <span className="brand-yellow">algoritmos</span> de la{" "}
+                  <span className="brand-red">Club</span> de <span className="brand-yellow">Algoritmia</span> de la{" "}
                   <span className="brand-blue">BUAP</span>
                 </h1>
                 <p className="hero__lead">

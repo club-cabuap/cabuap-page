@@ -503,6 +503,10 @@ html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
 
 /* ---- portada: el nombre del club en los colores de su logo, sin cortar palabras con guion ---- */
 #hero-h { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+/* el título del inicio a escala con su texto: 56 px en computadora (el kit da 72) y el texto de abajo
+   un poco más grande, para que no se vea un título enorme sobre un párrafo chico */
+#hero-h { font-size: clamp(36px, 2vw + 27px, 56px); line-height: 1.06; letter-spacing: -0.025em; }
+#hero-h + .hero__lead { font-size: clamp(17px, 0.3vw + 14px, 19px); line-height: 1.55; }
 .brand-red { color: #c81018; }
 /* el amarillo del logo (#f8a820) no se lee sobre el fondo claro: el mismo tono, más oscuro (3:1) */
 .brand-yellow { color: #ad6f00; }
@@ -558,3 +562,5 @@ html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
   .hero-carousel > img.is-wrap { animation: none; }
   .hero-carousel__card { animation: none; }
 }
+/* en computadora el bloque del título se centra a la altura de la foto */
+@media (min-width: 1024px) { .hero__text:has(> #hero-h) { align-self: center; } }
