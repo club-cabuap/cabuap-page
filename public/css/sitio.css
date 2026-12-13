@@ -149,7 +149,23 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 .note__tags .pill { text-decoration: none; transition: border-color var(--dur) var(--ease); }
 .note__tags .pill:hover { border-color: var(--line-strong); }
 @media (max-width: 1023px) { .note__tags .pill { height: 44px; padding: 0 var(--s-4); } }
-.note__body { display: grid; gap: var(--s-7); }
+.note__body { display: grid; gap: var(--s-7); align-content: start; }
+/* la nota en dos columnas: el texto (8 de 12) y, a la derecha, su índice fijo mientras se lee */
+.note__aside { position: sticky; top: calc(72px + var(--s-7)); align-self: start; display: grid; gap: var(--s-7); }
+.note__toc { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-1); border-left: 1px solid var(--line); }
+.note__toc a {
+  display: block; padding: var(--s-1) 0 var(--s-1) var(--s-4); margin-left: -1px; border-left: 1px solid transparent;
+  color: var(--muted); font-size: var(--t-small); line-height: 1.4; text-decoration: none;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.note__toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+.prose :is(h2, h3) { scroll-margin-top: calc(72px + var(--s-6)); }
+@media (max-width: 1023px) { .note__aside { display: none; } }
+/* en computadora el texto llena sus 8 columnas, en letra de 19px (unos 75 caracteres por línea) */
+@media (min-width: 1024px) {
+  .note .prose { max-width: none; font-size: 19px; }
+  .note .note__audio { max-width: none; }
+}
 .note__audio { max-width: 68ch; }
 .note__end { margin-top: var(--s-10); }
 .note__end h2 { font-size: var(--t-h3, 32px); }
