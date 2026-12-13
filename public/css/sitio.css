@@ -8,6 +8,15 @@
    amarillo, porque el azul marino de la versión a color se pierde sobre el fondo oscuro. */
 .nav__logo .nav__brand { height: 28px; width: auto; display: block; }
 .footer .nav__logo .nav__brand { height: 36px; }
+/* redes del club: su ícono real, cada uno en un blanco de 44px para el dedo */
+.footer .footer__col .footer__socials { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-1); margin-left: -10px; }
+.footer__social {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm, 8px);
+  transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.footer__social:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); transform: translateY(-2px); }
+.footer__social:active { transform: translateY(0) scale(0.96); }
+html[data-theme="dark"] .footer__social .ic-ink { filter: invert(1); }
 .nav__logo .nav__brand--dark { display: none; }
 html[data-theme="dark"] .nav__logo .nav__brand--light { display: none; }
 html[data-theme="dark"] .nav__logo .nav__brand--dark { display: block; }

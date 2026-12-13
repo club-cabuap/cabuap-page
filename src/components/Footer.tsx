@@ -15,6 +15,14 @@ const Arrow = () => (
 */
 export function Footer() {
   const [latest] = getLatestBoletinPosts(1);
+  /* ícono de cada red; YouTube es apaisado y GitHub es negro (se invierte en modo noche) */
+  const SOCIAL_ICON: Record<string, { src: string; h?: number; cls?: string }> = {
+    Instagram: { src: "/assets/icons/instagram.svg" },
+    Facebook: { src: "/assets/icons/facebook.svg" },
+    YouTube: { src: "/assets/icons/youtube.svg", h: 17, cls: "ic-land" },
+    GitHub: { src: "/assets/icons/github.svg", cls: "ic-ink" },
+    WhatsApp: { src: "/assets/icons/whatsapp.svg" },
+  };
   const socials = SITE_CONFIG.socials.filter((s) => !("pending" in s && s.pending) && s.name !== "Discord");
 
   return (
@@ -84,18 +92,28 @@ export function Footer() {
             </div>
             <div className="span-2 footer__col">
               <h3>Comunidad</h3>
-              <ul>
-                {socials.map((s) => (
-                  <li key={s.name}>
-                    <a href={s.href} rel="noopener noreferrer">{s.name}</a>
-                  </li>
-                ))}
+              {/* el ícono real de cada red (archivos de Simple Icons en /assets/icons), con su nombre para lectores de pantalla */}
+              <ul className="footer__socials">
+                {socials.map((s) => {
+                  const icon = SOCIAL_ICON[s.name];
+                  return (
+                    <li key={s.name}>
+                      <a className="footer__social" href={s.href} rel="noopener noreferrer" aria-label={s.name} title={s.name}>
+                        {icon ? (
+                          <img className={`ic ic-24 ${icon.cls ?? ""}`} src={icon.src} alt="" width={24} height={icon.h ?? 24} loading="lazy" />
+                        ) : (
+                          s.name
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
           <div className="footer__legal">
             <span>&copy; {new Date().getFullYear()} {SITE_CONFIG.fullName}</span>
-            <span>Codeforces, LeetCode, HackerRank, CodeChef y la RPC son marcas de sus dueños</span>
+            <span>Los logos de jueces, concursos y redes son marcas de sus dueños</span>
           </div>
         </div>
       </div>
