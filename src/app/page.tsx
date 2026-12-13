@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Navbar } from "@/components/Navbar";
+import { CodeTyping } from "@/components/CodeTyping";
 import { Footer } from "@/components/Footer";
 import { DISCORD_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
@@ -158,12 +159,20 @@ export default function HomePage() {
         {/* MOMENT word-highlight: una sola declaración, palabra por palabra */}
         <section className="section statement" id="icpc" data-moment="word-highlight" aria-label="El ICPC">
           <div className="wrap">
-            <p className="t-label">ICPC</p>
-            <p className="mo-wh__text">
-              El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de reloj.
-              Todo lo que hace el club apunta a ese concurso: las clases, el problemset y los{" "}
-              <strong>interclubes</strong>.
-            </p>
+            {/* la frase arriba a la izquierda y, abajo a la derecha, una solución que se termina de escribir */}
+            <div className="grid fill icpc__grid">
+              <div className="span-7 icpc__text">
+                <p className="t-label">ICPC</p>
+                <p className="mo-wh__text">
+                  El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de reloj.
+                  Todo lo que hace el club apunta a ese concurso: las clases, el problemset y los{" "}
+                  <strong>interclubes</strong>.
+                </p>
+              </div>
+              <div className="span-5 start-8 icpc__code">
+                <CodeTyping />
+              </div>
+            </div>
           </div>
         </section>
 

@@ -436,3 +436,67 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 .rec-split__visual { display: grid; place-items: center; }
 .rec-split__visual > .dg { width: 100%; }
 @media (min-width: 640px) and (max-width: 1279px) { .rec-item > p { display: none; } }
+
+/* ---- ICPC: la frase y la solución que se termina de escribir ---- */
+@media (min-width: 1024px) {
+  #icpc .icpc__grid { grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
+  #icpc .code-typing__code { font-size: 14.5px; }
+}
+.icpc__text { align-self: start; }
+.icpc__code { align-self: end; }
+@media (max-width: 1023px) { .icpc__code { margin-top: var(--s-7); } }
+
+.code-typing {
+  --tk-kw: var(--accent); --tk-ty: #0f7b6c; --tk-str: #a8500f; --tk-num: #a8500f; --tk-com: var(--muted); --tk-pre: var(--accent);
+  margin: 0; border: 1px solid var(--line); border-radius: var(--r-lg, 14px); background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.25); overflow: hidden;
+}
+html[data-theme="dark"] .code-typing { --tk-ty: #4fd1b5; --tk-str: #f0a868; --tk-num: #f0a868; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.02), 0 18px 40px -24px rgb(0 0 0 / 0.6); }
+.code-typing__bar {
+  display: flex; align-items: center; gap: var(--s-3); min-height: 44px; padding: 0 var(--s-2) 0 var(--s-4);
+  background: color-mix(in oklab, var(--ink) 4%, var(--card)); font-size: var(--t-small);
+}
+.code-typing__dots { display: inline-flex; gap: 6px; }
+.code-typing__dots i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 18%, var(--card)); }
+.code-typing__file { font-weight: 500; }
+.code-typing__clock { margin-left: auto; font: 500 12px/1 var(--font-mono, ui-monospace, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
+.code-typing__pause {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink); cursor: pointer; transition: background-color var(--dur) var(--ease);
+}
+.code-typing__pause:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.code-typing__code {
+  margin: 0; padding: var(--s-4) 0; font: 13.5px/1.65 var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  color: var(--ink); overflow: hidden; white-space: pre;
+}
+.code-typing__line { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding-right: var(--s-4); }
+.code-typing__line.is-here { background: color-mix(in oklab, var(--accent) 9%, transparent); }
+.code-typing__n { padding-right: var(--s-3); text-align: right; color: color-mix(in oklab, var(--muted) 70%, transparent); user-select: none; }
+.code-typing__src { min-height: 1.65em; }
+.tk-kw { color: var(--tk-kw); font-weight: 600; }
+.tk-ty { color: var(--tk-ty); }
+.tk-str { color: var(--tk-str); }
+.tk-num { color: var(--tk-num); }
+.tk-com { color: var(--tk-com); font-style: italic; }
+.tk-pre { color: var(--tk-pre); }
+.code-typing__caret {
+  display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: text-bottom;
+  background: var(--accent); animation: code-caret 1s steps(1) infinite;
+}
+.code-typing.is-paused .code-typing__caret { animation-play-state: paused; }
+@keyframes code-caret { 50% { opacity: 0; } }
+.code-typing__status {
+  display: flex; align-items: center; gap: var(--s-2); min-height: 44px; margin: 0; padding: 0 var(--s-4);
+  border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted);
+}
+.code-typing__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.code-typing__status.is-typing::before { background: var(--accent); }
+.code-typing__status.is-judging::before { background: #d99a1e; animation: code-caret 0.8s steps(1) infinite; }
+.code-typing__status.is-accepted::before { background: var(--ok, #2f9e5b); }
+.code-typing__status b { padding: 2px 8px; border-radius: 999px; background: color-mix(in oklab, var(--ok, #2f9e5b) 16%, transparent); color: var(--ok, #2f9e5b); font-weight: 600; }
+html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
+@media (max-width: 639px) {
+  .code-typing__code { font-size: 11.5px; }
+  .code-typing__line { grid-template-columns: 32px minmax(0, 1fr); padding-right: var(--s-2); }
+}
+@media (prefers-reduced-motion: reduce) { .code-typing__caret { animation: none; } }
