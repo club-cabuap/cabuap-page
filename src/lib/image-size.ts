@@ -58,3 +58,7 @@ export function sizeAttrs(publicPath: string): { width?: number; height?: number
   const size = imageSize(publicPath);
   return size ? { width: size.width, height: size.height } : {};
 }
+
+/* Un marco de foto mide hasta 724 px de ancho (tablet, apilado). Una foto de menos de 560 px se
+   vería estirada más de 1,3 veces: la página la muestra completa (contain) o elige otra. */
+export const isNarrowPhoto = (src: string) => (imageSize(src)?.width ?? Infinity) < 560;

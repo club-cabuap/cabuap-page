@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { DISCORD_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 import { YOUTUBE_CLASSES } from "@/data/recursos";
-import { imageSize, sizeAttrs } from "@/lib/image-size";
+import { isNarrowPhoto, sizeAttrs } from "@/lib/image-size";
 import { getLatestBoletinPosts } from "@/lib/boletin";
 import {
   CONTEST_NOTIFY,
@@ -58,10 +58,6 @@ export default function HomePage() {
 
   const posts = getLatestBoletinPosts(3);
 
-  /* El marco del boletín mide hasta 724 px de ancho (tablet, apilado). Una foto de menos
-     de 560 px se vería estirada más de 1,3 veces: se muestra completa, sin recortar ni
-     ampliar (p. ej. la foto de equipo de MOJ, 450 x 1000, la única que existe). */
-  const isNarrow = (src: string) => (imageSize(src)?.width ?? Infinity) < 560;
 
   const judgesDiagram = JSON.stringify({
     layout: "hub",
@@ -362,7 +358,7 @@ export default function HomePage() {
                 {posts.map((post, i) =>
                   post.thumbnail ? (
                     <img
-                      className={isNarrow(post.thumbnail) ? "frame__img frame__img--whole" : "frame__img"}
+                      className={isNarrowPhoto(post.thumbnail) ? "frame__img frame__img--whole" : "frame__img"}
                       data-peek-for={post.slug}
                       src={post.thumbnail}
                       alt={post.title}

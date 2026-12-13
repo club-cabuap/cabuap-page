@@ -106,3 +106,101 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 @media (max-width: 639px) { .event .panel { --p-h: 520px; } }
 /* las reglas del evento: cada una empieza en la línea de la columna, con un guion de texto */
 .event__rules { display: grid; gap: var(--s-1); padding-left: 0; list-style: none; }
+
+/* ---- Boletín: listado ---- */
+/* las etiquetas y la paginación son .tab del kit; aquí se marcan con aria-pressed (son filtros, no pestañas) */
+.tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tab[aria-pressed="true"] .feed__count { color: inherit; opacity: .72; }
+.tab:disabled { opacity: .4; cursor: not-allowed; }
+.feed__count { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+/* la barra va en la retícula: las etiquetas en ocho columnas y la búsqueda en las cuatro de la
+   tercera nota, así su borde izquierdo cae en el de esa columna */
+.feed__bar { align-items: end; }
+.feed__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* las notas: mosaicos abiertos del kit, tres por fila; en un teléfono uno por fila (dos a lo ancho
+   dejarían títulos largos en columnas de 170px) */
+.feed__tiles { --tile-ratio: 3 / 2; }
+@media (max-width: 639px) { #notas .feed__tiles > .tile.span-4 { grid-column: 1 / -1; } }
+/* en una tableta siguen tres por fila (el kit pondría dos y la tercera a todo lo ancho, y la sección
+   pasaría de su pantalla). El resumen no cabe en la pantalla de un teléfono ni en la de 1024 a 1279
+   (una pantalla apaisada y baja): ahí se queda el título con su fecha */
+@media (min-width: 640px) and (max-width: 1023px) { #notas .feed__tiles > .tile.span-4 { grid-column: auto / span 4; } }
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) { .feed__tiles .tile__excerpt { display: none; } }
+.feed__pager { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* en teléfono cada control mide al menos 44 px (tap-size) */
+@media (max-width: 1023px) { .feed .tab { min-height: 44px; } }
+
+/* ---- Boletín: una nota ---- */
+/* el article va directo en main, fuera de la regla de pantallas; su ritmo lo dan estos márgenes */
+/* la portada de la nota: el título de una noticia es largo, así que su h1 va más chico que el de
+   una portada de sección; una foto angosta va entera sobre un fondo neutro */
+.note-hero h1 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -0.02em; }
+.note-hero .hero__text { display: flex; flex-direction: column; gap: var(--s-5); }
+.note-hero .hero__text > h1 { margin: 0; }
+/* en un teléfono la portada cabe en su pantalla: sin el enlace de regreso (el menú y el final de la
+   nota llevan al boletín) y con el título y la entrada un poco más chicos */
+@media (max-width: 639px) {
+  .note-hero__back { display: none; }
+  .note-hero h1 { font-size: 28px; }
+  .note-hero .hero__lead { font-size: 16px; }
+  .note-hero .hero__text { gap: var(--s-4); }
+}
+.note-hero__whole { background: color-mix(in oklab, var(--p-ink) 9%, var(--p-surface)); }
+.note-hero__whole > img { object-fit: contain; }
+.note { padding-block: var(--s-9) var(--section, 128px); }
+.note__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; }
+.note__tags .pill { text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.note__tags .pill:hover { border-color: var(--line-strong); }
+@media (max-width: 1023px) { .note__tags .pill { height: 44px; padding: 0 var(--s-4); } }
+.note__body { display: grid; gap: var(--s-7); }
+.note__audio { max-width: 68ch; }
+.note__end { margin-top: var(--s-10); }
+.note__end h2 { font-size: var(--t-h3, 32px); }
+
+/* la prosa de la nota (Markdown) */
+.prose { max-width: 68ch; display: grid; gap: var(--s-5); font-size: var(--t-body); line-height: 1.7; }
+.prose :is(h2, h3) { margin-top: var(--s-6); line-height: 1.2; }
+.prose h2 { font-size: clamp(26px, 2.4vw, 32px); }
+.prose h3 { font-size: 22px; }
+.prose :is(ul, ol) { display: grid; gap: var(--s-2); padding-left: 1.3em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--muted); }
+.prose a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.prose a:hover { text-decoration-thickness: 2.5px; }
+.prose blockquote { padding: var(--s-2) 0 var(--s-2) var(--s-5); border-left: 3px solid var(--accent); color: var(--ink); }
+.prose :not(pre) > code { padding: 2px 6px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); font: 0.9em/1.4 var(--font-mono, ui-monospace, monospace); }
+.prose pre { overflow-x: auto; padding: var(--s-5); border-radius: var(--r-md); background: #0d1117; color: #e6edf3; font: 14px/1.6 var(--font-mono, ui-monospace, monospace); }
+.prose img { width: 100%; height: auto; border-radius: var(--r-lg); }
+/* un renglón de lista que es solo un enlace es un control, no texto corrido: 44px para el dedo */
+.prose li.prose__link > a { display: inline-flex; align-items: center; min-height: 44px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+.prose :is(th, td) { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); text-align: left; }
+
+/* el reproductor de audio de la nota, con los tokens del sitio (claro y noche) */
+.player { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
+.player__play { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px;
+  border: 0; background: var(--action); color: var(--action-ink, #fff); cursor: pointer;
+  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.player__play svg { width: 20px; height: 20px; }
+.player__play:hover { transform: translateY(-1px); }
+.player__play:active { transform: translateY(1px); }
+.player__play:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.player__main { flex: 1; min-width: 0; display: grid; gap: 0; }
+.player__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s-3); }
+.player__title { min-width: 0; font-weight: 500; }
+.player__time { flex: none; font: 13px/1 var(--font-mono, ui-monospace, monospace); color: var(--muted); font-variant-numeric: tabular-nums; }
+.player__error { color: var(--muted); font-size: var(--t-small); }
+/* las barras miden 44px de alto para el dedo; la pista se dibuja al centro */
+.player :is(.player__seek, .player__volume) { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--action); cursor: pointer; }
+.player__vol { flex: none; display: flex; align-items: flex-end; gap: var(--s-2); width: 168px; }
+.player__field { flex: 1; min-width: 0; display: grid; }
+.player__field > label { font-size: var(--t-small); color: var(--muted); }
+.player__mute { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: var(--r-sm); }
+.player__mute:hover { color: var(--ink); }
+.player__mute svg { width: 18px; height: 18px; }
+@media (max-width: 639px) {
+  .player { flex-wrap: wrap; align-items: flex-start; padding: var(--s-4); }
+  .player__vol { width: 100%; }
+}

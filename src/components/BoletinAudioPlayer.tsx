@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Music, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 
 interface BoletinAudioPlayerProps {
   url: string;
@@ -17,6 +16,9 @@ function formatSeconds(sec: number): string {
 
 export function BoletinAudioPlayer({ url, title }: BoletinAudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  /* cada control deslizante lleva su nombre a la vista: el título del audio nombra la barra de avance */
+  const seekId = useId();
+  const volumeId = useId();
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -67,8 +69,10 @@ export function BoletinAudioPlayer({ url, title }: BoletinAudioPlayerProps) {
     setMuted((prev) => !prev);
   };
 
+  const silent = muted || volume === 0;
+
   return (
-    <div className="mt-6 rounded-2xl border border-slate-200 bg-[#0B1B3B] p-4 text-white shadow-xs sm:p-5">
+    <div className="player">
       <audio
         ref={audioRef}
         src={url}
@@ -82,106 +86,77 @@ export function BoletinAudioPlayer({ url, title }: BoletinAudioPlayerProps) {
         }}
       />
 
-      <div className="flex items-center gap-3">
+      <button
+        type="button"
+        className="player__play"
+        onClick={togglePlay}
+        disabled={hasError}
+        aria-label={isPlaying ? "Pausar audio" : "Reproducir audio"}
+      >
+        {isPlaying ? <PauseIcon /> : <PlayIcon />}
+      </button>
+
+      <div className="player__main">
+        <div className="player__top">
+          <label className="player__title" htmlFor={seekId}>
+            {title ?? "Audio de la nota"}
+          </label>
+          <span className="player__time">
+            {formatSeconds(currentTime)} / {formatSeconds(duration)}
+          </span>
+        </div>
+        {hasError ? (
+          <p className="player__error">No se pudo cargar el audio en este momento.</p>
+        ) : (
+          <input
+            id={seekId}
+            type="range"
+            className="player__seek"
+            min={0}
+            max={duration || 0}
+            step={0.1}
+            value={currentTime}
+            onChange={(e) => handleSeek(Number(e.target.value))}
+          />
+        )}
+      </div>
+
+      <div className="player__vol">
         <button
           type="button"
-          onClick={togglePlay}
-          disabled={hasError}
-          aria-label={isPlaying ? "Pausar audio" : "Reproducir audio"}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5A623] text-[#0B1B3B] shadow-xs transition hover:bg-[#e59716] disabled:cursor-not-allowed disabled:opacity-50"
+          className="player__mute"
+          onClick={toggleMute}
+          aria-label={silent ? "Activar sonido" : "Silenciar"}
         >
-          {isPlaying ? (
-            <Pause className="h-5 w-5 fill-current" />
-          ) : (
-            <Play className="ml-0.5 h-5 w-5 fill-current" />
-          )}
+          {silent ? <MuteIcon /> : <VolumeIcon />}
         </button>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            {title ? (
-              <p className="inline-flex min-w-0 items-center gap-1.5 truncate text-sm font-bold text-white">
-                <Music className="h-3.5 w-3.5 shrink-0 text-[#F5A623]" />
-                <span className="truncate">{title}</span>
-              </p>
-            ) : (
-              <span />
-            )}
-            <span className="shrink-0 font-mono text-xs text-slate-300">
-              {formatSeconds(currentTime)} / {formatSeconds(duration)}
-            </span>
-          </div>
-
-          {hasError ? (
-            <p className="mt-1.5 text-xs text-amber-300">
-              No se pudo cargar el audio en este momento.
-            </p>
-          ) : (
-            <input
-              type="range"
-              min={0}
-              max={duration || 0}
-              step={0.1}
-              value={currentTime}
-              onChange={(e) => handleSeek(Number(e.target.value))}
-              aria-label="Progreso del audio"
-              className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-[#F5A623]"
-            />
-          )}
-        </div>
-
-        {/* Control de volumen */}
-        <div className="hidden items-center gap-2 border-l border-white/15 pl-3 sm:flex">
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={muted || volume === 0 ? "Activar sonido" : "Silenciar"}
-            className="text-slate-300 transition hover:text-[#F5A623]"
-          >
-            {muted || volume === 0 ? (
-              <VolumeX className="h-4 w-4" />
-            ) : (
-              <Volume2 className="h-4 w-4" />
-            )}
-          </button>
+        <div className="player__field">
+          <label htmlFor={volumeId}>Volumen</label>
           <input
+            id={volumeId}
             type="range"
+            className="player__volume"
             min={0}
             max={1}
             step={0.05}
             value={muted ? 0 : volume}
             onChange={(e) => handleVolumeChange(Number(e.target.value))}
-            aria-label="Volumen"
-            className="h-1.5 w-20 cursor-pointer appearance-none rounded-full bg-white/20 accent-[#F5A623]"
           />
         </div>
-      </div>
-
-      {/* Control de volumen compacto en móvil */}
-      <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3 sm:hidden">
-        <button
-          type="button"
-          onClick={toggleMute}
-          aria-label={muted || volume === 0 ? "Activar sonido" : "Silenciar"}
-          className="text-slate-300 transition hover:text-[#F5A623]"
-        >
-          {muted || volume === 0 ? (
-            <VolumeX className="h-4 w-4" />
-          ) : (
-            <Volume2 className="h-4 w-4" />
-          )}
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.05}
-          value={muted ? 0 : volume}
-          onChange={(e) => handleVolumeChange(Number(e.target.value))}
-          aria-label="Volumen"
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-white/20 accent-[#F5A623]"
-        />
       </div>
     </div>
   );
 }
+
+const PlayIcon = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L7.4 3.7a.6.6 0 0 0-.9.5Z" fill="currentColor" /></svg>
+);
+const PauseIcon = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor" /><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor" /></svg>
+);
+const VolumeIcon = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3Z" /><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6" /></svg>
+);
+const MuteIcon = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3Z" /><path d="m13.5 8 4 4m0-4-4 4" /></svg>
+);
