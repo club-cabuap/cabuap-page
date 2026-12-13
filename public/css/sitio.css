@@ -99,3 +99,10 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
   #faq .faq > .faq__item { padding-block: 40px; gap: var(--s-3); }
   #faq .faq > .faq__item:first-child { padding-top: 0; }
 }
+
+/* ---- Eventos ---- */
+/* el mes entero sobre el panel (calendar-frame): 440 x 452 más su margen, sin cortar filas */
+.event .panel { --p-h: 540px; }
+@media (max-width: 639px) { .event .panel { --p-h: 520px; } }
+/* las reglas del evento: cada una empieza en la línea de la columna, con un guion de texto */
+.event__rules { display: grid; gap: var(--s-1); padding-left: 0; list-style: none; }

@@ -111,6 +111,13 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/icons/icon.css" />
         <style dangerouslySetInnerHTML={{ __html: PALETTE }} />
         <link rel="stylesheet" href="/assets/ui/base.css" />
+        {/* el CSS de cada fragmento que usa el sitio, en el head: sin él se vería sin estilo hasta que ui.js lo enlaza */}
+        <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/doc/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/notify/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/checklist/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/calendar/fragment.css" />
         <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
         <link rel="stylesheet" href="/css/sitio.css" />
         <script dangerouslySetInnerHTML={{ __html: ENTER }} />

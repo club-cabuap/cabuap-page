@@ -137,3 +137,76 @@ export function syllabusChecklist(topics: string[], done: number) {
   </ul>
 </div>`;
 }
+
+/* ---- calendar: el mes real de un evento (semana de lunes a domingo), su rango de días y hasta tres
+   filas fechadas debajo (el evento y las notas del boletín de ese mes) ---- */
+const MONTH_NAMES = [
+  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+];
+const MONTH_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+export interface CalendarRow {
+  day: number;
+  title: string;
+  sub: string;
+}
+
+/** year y month (1-12) del mes; start y end, días del rango; rows, máximo tres (ordenadas por día). */
+export function monthCalendar(opts: {
+  year: number;
+  month: number;
+  start: number;
+  end: number;
+  mark?: number;
+  rows: CalendarRow[];
+}): string {
+  const { year, month, start, end, mark, rows } = opts;
+  const short = MONTH_SHORT[month - 1];
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const prevDays = new Date(Date.UTC(year, month - 1, 0)).getUTCDate();
+  const lead = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7; // lunes = 0
+
+  const cells: string[] = [];
+  for (let i = lead; i > 0; i--) cells.push(`<span class="ui-cal__d is-out"><b>${prevDays - i + 1}</b></span>`);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cls = ["ui-cal__d"];
+    if (d === start) cls.push("is-start");
+    if (d === end) cls.push("is-end");
+    if (d > start && d < end) cls.push("is-in");
+    if (mark === d) cls.push("is-mark");
+    cells.push(`<span class="${cls.join(" ")}" data-d="${d}"><b>${d}</b></span>`);
+  }
+  for (let d = 1; cells.length % 7 !== 0; d++) cells.push(`<span class="ui-cal__d is-out"><b>${d}</b></span>`);
+  const weeks: string[] = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push("      " + cells.slice(i, i + 7).join(""));
+
+  const range = start === end ? `${start} ${short}` : `${start} – ${end} ${short}`;
+  const evs = rows
+    .slice(0, 3)
+    .sort((a, b) => a.day - b.day)
+    .map(
+      (r) => `    <div class="ui-cal__ev" data-ev="${r.day}">
+      <span class="ui-cal__date"><b>${r.day}</b><i>${short}</i></span>
+      <span class="ui-cal__evtext"><span class="ui-cal__evtitle">${esc(r.title)}</span><span class="ui-cal__evsub">${esc(r.sub)}</span></span>
+    </div>`
+    )
+    .join("\n");
+
+  return `<div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="${start}" data-end="${end}" data-month="${short}">
+  <div class="ui-cal__head">
+    <div class="ui-cal__month">${MONTH_NAMES[month - 1]} <span>${year}</span></div>
+    <span class="ui-spacer"></span>
+    <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>${range}</span>
+    <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
+    <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
+  </div>
+  <div class="ui-cal__dow" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+  <div class="ui-cal__days">
+${weeks.join("\n")}
+  </div>
+  <div class="ui-cal__events">
+${evs}
+  </div>
+</div>`;
+}
