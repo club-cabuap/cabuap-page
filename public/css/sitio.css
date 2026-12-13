@@ -500,3 +500,13 @@ html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
   .code-typing__line { grid-template-columns: 32px minmax(0, 1fr); padding-right: var(--s-2); }
 }
 @media (prefers-reduced-motion: reduce) { .code-typing__caret { animation: none; } }
+
+/* ---- portada: el nombre del club en los colores de su logo, sin cortar palabras con guion ---- */
+#hero-h { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+.brand-red { color: #c81018; }
+/* el amarillo del logo (#f8a820) no se lee sobre el fondo claro: el mismo tono, más oscuro (3:1) */
+.brand-yellow { color: #ad6f00; }
+.brand-blue { color: #102848; }
+html[data-theme="dark"] .brand-red { color: #ef4a4f; }
+html[data-theme="dark"] .brand-yellow { color: #f8a820; }
+html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
