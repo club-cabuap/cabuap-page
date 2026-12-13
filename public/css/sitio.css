@@ -88,6 +88,14 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 /* en teléfono la foto va bajo la lista con proporción fija (no se estira a lo que sobra) y se ven
    las dos notas más recientes: la sección cabe en una pantalla; la tercera sigue en /boletin */
 @media (max-width: 639px) {
+  #boletin .wrap > .grid.fill { flex: 0 0 auto; }   /* crece con la lista y la foto (a 320x640 no cabe en una pantalla) */
   #boletin .grid.fill > .frame--fill { flex: none; height: auto; min-height: 0; --ratio: 62%; }
   #boletin [data-peek-to]:nth-child(n+3) { display: none; }
+}
+
+/* FAQ en pantallas anchas: cinco respuestas de una línea dejan media pantalla vacía; más aire
+   entre filas para que la sección llene su pantalla como las demás */
+@media (min-width: 1280px) {
+  #faq .faq > .faq__item { padding-block: 40px; gap: var(--s-3); }
+  #faq .faq > .faq__item:first-child { padding-top: 0; }
 }

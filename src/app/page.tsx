@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { DISCORD_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 import { YOUTUBE_CLASSES } from "@/data/recursos";
-import { imageSize } from "@/lib/image-size";
+import { imageSize, sizeAttrs } from "@/lib/image-size";
 import { getLatestBoletinPosts } from "@/lib/boletin";
 import {
   CONTEST_NOTIFY,
@@ -245,6 +245,8 @@ export default function HomePage() {
                     src="/images/boletin/visita-google-mexico-2026-equipo.webp"
                     alt="Integrantes de CABUAP frente al logo de Google en las oficinas de Google México"
                     style={css({ objectPosition: "50% 38%" })}
+                    width={720}
+                    height={1280}
                     loading="lazy"
                     data-source="client"
                     data-subject="Visita a Google México, noviembre de 2026"
@@ -299,7 +301,6 @@ export default function HomePage() {
             <div className="grid">
               <div className="span-5 stack-4">
                 <h2 id="faq-h">Preguntas sobre el club</h2>
-                <p className="muted">Antes de entrar al club.</p>
                 <p>
                   <a className="link" href={DISCORD_URL} rel="noopener noreferrer">
                     Otra duda: escríbenos en Discord
@@ -309,23 +310,23 @@ export default function HomePage() {
               <div className="faq span-6 start-7">
                 <div className="faq__item">
                   <h3>¿El club pide saber programar?</h3>
-                  <p>No. El temario empieza desde A+B.</p>
+                  <p>No. La Semana 1 empieza con A+B y la Clase 2 es una introducción a C++.</p>
                 </div>
                 <div className="faq__item">
                   <h3>¿El club es solo para la FCC?</h3>
-                  <p>No. Entra cualquier estudiante de la BUAP.</p>
+                  <p>No. Está abierto a estudiantes de la BUAP de cualquier semestre y facultad.</p>
                 </div>
                 <div className="faq__item">
                   <h3>¿Qué lenguaje usa el club?</h3>
-                  <p>C++. En los jueces vale C, Python o Java.</p>
+                  <p>Las clases son en C++. En los jueces también puedes enviar en C, Python o Java.</p>
                 </div>
                 <div className="faq__item">
                   <h3>¿Cuándo hay clases del club?</h3>
-                  <p>Por confirmar; lo anunciamos en Discord.</p>
+                  <p>El próximo periodo está por confirmar. Lo anunciamos en Discord y en Instagram.</p>
                 </div>
                 <div className="faq__item">
                   <h3>¿Dónde se reúne el club?</h3>
-                  <p>En el edificio CCO4 de la FCC, en CU.</p>
+                  <p>En el edificio CCO4 de la Facultad de Ciencias de la Computación, en Ciudad Universitaria.</p>
                 </div>
               </div>
             </div>
@@ -366,6 +367,8 @@ export default function HomePage() {
                       src={post.thumbnail}
                       alt={post.title}
                       hidden={i > 0}
+                      loading="lazy"
+                      {...sizeAttrs(post.thumbnail)}
                       key={post.slug}
                       data-source="client"
                       data-subject={post.title}

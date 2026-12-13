@@ -36,10 +36,10 @@ export function Footer() {
               <a className="nav__logo" href="/">
                 <img
                   className="nav__brand"
-                  src="/images/branding/logo-cabuap-400.webp"
+                  src="/images/branding/logo-cabuap-300.webp"
                   alt="CABUAP"
-                  width={400}
-                  height={123}
+                  width={300}
+                  height={92}
                   loading="lazy"
                 />
               </a>

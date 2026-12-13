@@ -2,6 +2,7 @@ import { getLatestBoletinPosts } from "@/lib/boletin";
 import { formatBoletinDate } from "@/types/boletin";
 import { DISCORD_URL } from "@/data/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { sizeAttrs } from "@/lib/image-size";
 
 export type NavSection = "inicio" | "recursos" | "boletin" | "eventos";
 
@@ -34,10 +35,10 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
         <a className="nav__logo" href="/">
           <img
             className="nav__brand"
-            src="/images/branding/logo-cabuap-400.webp"
+            src="/images/branding/logo-cabuap-300.webp"
             alt="CABUAP"
-            width={400}
-            height={123}
+            width={300}
+            height={92}
           />
         </a>
         <nav className="nav__links" aria-label="Principal">
@@ -52,7 +53,7 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
                     {posts.map((post) => (
                       <a className="menu-card span-4" href={`/boletin/${post.slug}`} key={post.slug}>
                         <div className="panel">
-                          <img className="frame__img" src={post.thumbnail} alt="" loading="lazy" data-source="client" data-subject={post.title} />
+                          <img className="frame__img" src={post.thumbnail} alt="" loading="lazy" {...sizeAttrs(post.thumbnail ?? "")} data-source="client" data-subject={post.title} />
                         </div>
                         <span className="t-card">{post.title}</span>
                         <span className="t-small muted">{formatBoletinDate(post.date)}</span>

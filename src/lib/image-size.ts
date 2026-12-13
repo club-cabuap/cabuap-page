@@ -52,3 +52,9 @@ export function imageSize(publicPath: string): { width: number; height: number }
   }
   return null;
 }
+
+/* width y height para un <img>: reservan su proporción antes de que cargue la imagen */
+export function sizeAttrs(publicPath: string): { width?: number; height?: number } {
+  const size = imageSize(publicPath);
+  return size ? { width: size.width, height: size.height } : {};
+}
