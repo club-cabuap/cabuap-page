@@ -4,19 +4,16 @@
   altura de panel por grupo de tarjetas y el encuadre de las fotos.
 */
 
-/* ---- el logo del club: su archivo, nunca redibujado. En modo noche las letras azul marino se
-   pierden sobre el fondo oscuro, así que el logo descansa sobre una pastilla clara. */
+/* ---- el logo del club: sus archivos, nunca redibujados. A color en modo claro; en modo noche el
+   amarillo, porque el azul marino de la versión a color se pierde sobre el fondo oscuro. */
 .nav__logo .nav__brand { height: 28px; width: auto; display: block; }
 .footer .nav__logo .nav__brand { height: 36px; }
-html[data-theme="dark"] .nav__logo .nav__brand {
-  box-sizing: content-box; padding: 6px 10px; border-radius: var(--r-sm); background: #e9edf3;
-}
+.nav__logo .nav__brand--dark { display: none; }
+html[data-theme="dark"] .nav__logo .nav__brand--light { display: none; }
+html[data-theme="dark"] .nav__logo .nav__brand--dark { display: block; }
 @media (max-width: 639px) { .nav__logo .nav__brand { height: 22px; } }
 /* 320 a 359: el logo, el botón principal y el de menú caben en una línea */
-@media (max-width: 359px) {
-  .nav__logo .nav__brand { height: 16px; }
-  html[data-theme="dark"] .nav__logo .nav__brand { padding: 4px 6px; }
-}
+@media (max-width: 359px) { .nav__logo .nav__brand { height: 18px; } }
 
 /* ---- modo claro / noche: el mismo aspecto que el botón de menú (system.css .nav__toggle) */
 .theme-toggle {

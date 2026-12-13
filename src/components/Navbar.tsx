@@ -33,12 +33,21 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
           Saltar al contenido
         </a>
         <a className="nav__logo" href="/">
+          {/* el logo a color en modo claro y el amarillo en modo noche (archivos del club, sin redibujar) */}
           <img
-            className="nav__brand"
-            src="/images/branding/logo-cabuap-300.webp"
+            className="nav__brand nav__brand--light"
+            src="/images/branding/logo-cabuap-color-300.webp"
             alt="CABUAP"
             width={300}
-            height={92}
+            height={89}
+          />
+          <img
+            className="nav__brand nav__brand--dark"
+            src="/images/branding/logo-cabuap-amarillo-300.webp"
+            alt="CABUAP"
+            width={300}
+            height={89}
+            loading="lazy"
           />
         </a>
         <nav className="nav__links" aria-label="Principal">
