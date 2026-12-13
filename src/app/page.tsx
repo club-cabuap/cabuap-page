@@ -167,8 +167,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FEATURES-2x2 en dos pantallas (.g2): dos tarjetas por pantalla */}
-        <section className="section g2" id="club" aria-labelledby="club-h">
+        {/* FEATURES-2x2: las cuatro tarjetas juntas, a la distancia del grid entre filas */}
+        <section className="section" id="club" aria-labelledby="club-h">
           <div className="wrap">
             <div className="group">
               <div className="section-head">

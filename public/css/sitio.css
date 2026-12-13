@@ -68,6 +68,11 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 }
 
 /* ---- tarjetas del club: una altura de panel para las cuatro */
+/* «Lo que te da el club»: las cuatro tarjetas juntas (sin repartirlas en dos pantallas), con el mismo
+   espacio entre filas que entre columnas; la sección mide lo que su contenido */
+#club { height: auto; }
+#club > .wrap { height: auto; gap: var(--gap, 24px); }
+#club > .wrap > .grid { margin-top: 0; }
 #club .panel { --p-h: 336px; }
 @media (min-width: 1024px) and (max-width: 1279px) { #club .panel { --p-h: 272px; } }
 @media (max-width: 639px) { #club .panel { --p-h: 180px; } }
