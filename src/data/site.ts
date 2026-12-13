@@ -6,6 +6,9 @@ export interface SocialLink {
   pending?: boolean;
 }
 
+/** La acción principal del sitio: entrar al servidor de Discord del club. */
+export const DISCORD_URL = "https://discord.gg/6CqnkJkjnA";
+
 export const SITE_CONFIG = {
   shortName: "CABUAP",
   fullName: "Club de Algoritmia BUAP",
@@ -29,7 +32,7 @@ export const SITE_CONFIG = {
     },
     {
       name: "Discord",
-      href: "https://discord.gg/6CqnkJkjnA",
+      href: DISCORD_URL,
       handle: "Servidor oficial de Discord",
     },
     {

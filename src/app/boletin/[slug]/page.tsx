@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "../../globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -37,6 +40,9 @@ export default async function BoletinDetailPage({ params }: PageProps) {
   }
 
   return (
+    <>
+      <Navbar current="boletin" />
+      <main id="top" className="pt-[72px]">
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Link
         href="/boletin"
@@ -184,5 +190,8 @@ export default async function BoletinDetailPage({ params }: PageProps) {
         </div>
       </div>
     </article>
+      </main>
+      <Footer />
+    </>
   );
 }

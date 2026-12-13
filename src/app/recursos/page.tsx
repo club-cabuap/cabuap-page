@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "../globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import {
   BookOpen,
   ExternalLink,
@@ -28,6 +31,9 @@ export const metadata: Metadata = {
 
 export default function RecursosPage() {
   return (
+    <>
+      <Navbar current="recursos" />
+      <main id="top" className="pt-[72px]">
     <div>
       {/* Header */}
       <section className="border-b border-slate-200 bg-[#0B1B3B] text-white">
@@ -251,5 +257,8 @@ export default function RecursosPage() {
         </section>
       </div>
     </div>
+      </main>
+      <Footer />
+    </>
   );
 }

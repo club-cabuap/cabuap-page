@@ -1,0 +1,93 @@
+/*
+  CSS propio de CABUAP. Solo lo que el kit no trae (public/assets, sin modificar): el logo del club,
+  el botón de modo claro/noche, el interior de la ventana del problemset (receta app-frame), una
+  altura de panel por grupo de tarjetas y el encuadre de las fotos.
+*/
+
+/* ---- el logo del club: su archivo, nunca redibujado. En modo noche las letras azul marino se
+   pierden sobre el fondo oscuro, así que el logo descansa sobre una pastilla clara. */
+.nav__logo .nav__brand { height: 28px; width: auto; display: block; }
+.footer .nav__logo .nav__brand { height: 36px; }
+html[data-theme="dark"] .nav__logo .nav__brand {
+  box-sizing: content-box; padding: 6px 10px; border-radius: var(--r-sm); background: #e9edf3;
+}
+@media (max-width: 639px) { .nav__logo .nav__brand { height: 22px; } }
+/* 320 a 359: el logo, el botón principal y el de menú caben en una línea */
+@media (max-width: 359px) {
+  .nav__logo .nav__brand { height: 16px; }
+  html[data-theme="dark"] .nav__logo .nav__brand { padding: 4px 6px; }
+}
+
+/* ---- modo claro / noche: el mismo aspecto que el botón de menú (system.css .nav__toggle) */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: var(--ink);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.theme-toggle:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.theme-toggle .theme-toggle__sun { display: none; }
+html[data-theme="dark"] .theme-toggle .theme-toggle__sun { display: block; }
+html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
+/* en tablet y teléfono la barra guarda el logo, el botón principal y el de menú; el modo va en el menú */
+.theme-toggle__text { display: none; }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions > .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); width: 100%; height: 48px; font-size: var(--t-body); }
+  .nav.is-open .theme-toggle .theme-toggle__text--to-dark { display: inline; }
+  html[data-theme="dark"] .nav.is-open .theme-toggle .theme-toggle__text--to-dark { display: none; }
+  html[data-theme="dark"] .nav.is-open .theme-toggle .theme-toggle__text--to-light { display: inline; }
+}
+
+/* ---- héroe: la foto del concurso encuadrada en las laptops y el marcador */
+.hero--split .hero__media > img { object-position: var(--ly-pos, 50% 50%); }
+
+/* ---- app-frame (sections-library.md, receta completa) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* ---- tarjetas del club: una altura de panel para las cuatro */
+#club .panel { --p-h: 336px; }
+@media (min-width: 1024px) and (max-width: 1279px) { #club .panel { --p-h: 272px; } }
+@media (max-width: 639px) { #club .panel { --p-h: 180px; } }
+
+/* ---- envíos: el marco del efecto */
+#envios .frame--fill .stage { --fade-h: 64px; }
+
+/* ---- el enunciado abierto en la ventana: la hoja sobre el fondo del panel, las notas del club al
+   margen derecho de la hoja (nunca sobre el texto) */
+.app > .app__pane--open { padding: 32px 32px 0; }
+@media (min-width: 1024px) { .app > .app__pane--open { background: var(--u-fill); } }
+.app > .app__pane--open > .ui-doc { width: 100%; max-width: 720px; padding-right: 0; }
+.app .ui-doc__text + .ui-doc__label { margin-top: 18px; margin-bottom: 4px; }
+@media (min-width: 640px) {
+  .app > .app__pane--open .ui-doc__page { padding-right: 252px; }
+  .app > .app__pane--open .ui-doc__note { right: 28px; }
+}
+@media (max-width: 639px) { .app > .app__pane--open { padding: 20px 16px 0; } }
+
+/* Boletín: una foto más angosta que el marco se muestra completa, sin ampliarla,
+   sobre un fondo un tono más hondo que la superficie (en los dos temas). */
+#boletin .frame--photo { background: color-mix(in oklab, var(--p-ink) 9%, var(--p-surface)); }
+@media (min-width: 640px) { #boletin .frame__img--whole { object-fit: contain; } }
+/* en teléfono la foto va bajo la lista con proporción fija (no se estira a lo que sobra) y se ven
+   las dos notas más recientes: la sección cabe en una pantalla; la tercera sigue en /boletin */
+@media (max-width: 639px) {
+  #boletin .grid.fill > .frame--fill { flex: none; height: auto; min-height: 0; --ratio: 62%; }
+  #boletin [data-peek-to]:nth-child(n+3) { display: none; }
+}

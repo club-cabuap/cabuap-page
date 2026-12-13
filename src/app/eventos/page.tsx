@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "../globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { Calendar } from "lucide-react";
 import { EventCard } from "@/components/EventCard";
 import { getAllEvents } from "@/lib/eventos";
@@ -13,6 +16,9 @@ export default function EventosPage() {
   const events = getAllEvents();
 
   return (
+    <>
+      <Navbar current="eventos" />
+      <main id="top" className="pt-[72px]">
     <div>
       {/* Header */}
       <section className="border-b border-slate-200 bg-[#0B1B3B] text-white">
@@ -50,5 +56,8 @@ export default function EventosPage() {
         )}
       </section>
     </div>
+      </main>
+      <Footer />
+    </>
   );
 }

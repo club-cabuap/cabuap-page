@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "../globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { Suspense } from "react";
 import { Newspaper } from "lucide-react";
 import { BoletinFeed } from "@/components/BoletinFeed";
@@ -14,6 +17,9 @@ export default function BoletinPage() {
   const posts = getAllBoletinSummaries();
 
   return (
+    <>
+      <Navbar current="boletin" />
+      <main id="top" className="pt-[72px]">
     <div>
       {/* Encabezado editorial */}
       <section className="border-b border-slate-200 bg-[#0B1B3B] text-white">
@@ -44,5 +50,8 @@ export default function BoletinPage() {
         </Suspense>
       </section>
     </div>
+      </main>
+      <Footer />
+    </>
   );
 }
