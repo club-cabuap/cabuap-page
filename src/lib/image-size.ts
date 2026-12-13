@@ -62,3 +62,34 @@ export function sizeAttrs(publicPath: string): { width?: number; height?: number
 /* Un marco de foto mide hasta 724 px de ancho (tablet, apilado). Una foto de menos de 560 px se
    vería estirada más de 1,3 veces: la página la muestra completa (contain) o elige otra. */
 export const isNarrowPhoto = (src: string) => (imageSize(src)?.width ?? Infinity) < 560;
+
+/*
+ * srcSet de una foto de /public con sus copias reducidas al lado (foto.w640.webp, foto.w288.webp),
+ * más la original con su ancho. Así un teléfono descarga la copia de 640 px y no la de 1440.
+ * Sin copias devuelve solo width y height.
+ */
+export function responsiveAttrs(
+  publicPath: string,
+  sizes: string,
+): { src: string; srcSet?: string; sizes?: string; width?: number; height?: number } {
+  const base = sizeAttrs(publicPath);
+  const m = publicPath.match(/^(.*)\.(webp|jpe?g|png)$/);
+  if (!m || !base.width) return { src: publicPath, ...base };
+  const dir = path.join(process.cwd(), "public", path.dirname(publicPath));
+  const stem = path.basename(m[1]);
+  let files: string[] = [];
+  try {
+    files = fs.readdirSync(dir);
+  } catch {
+    return { src: publicPath, ...base };
+  }
+  const variants = files
+    .map((f) => f.match(new RegExp(`^${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.w(\\d+)\\.webp$`)))
+    .filter((v): v is RegExpMatchArray => v !== null)
+    .map((v) => ({ url: `${path.posix.dirname(publicPath)}/${v[0]}`, w: Number(v[1]) }))
+    .filter((v) => v.w < base.width!)
+    .sort((a, b) => a.w - b.w);
+  if (variants.length === 0) return { src: publicPath, ...base };
+  const srcSet = [...variants.map((v) => `${v.url} ${v.w}w`), `${publicPath} ${base.width}w`].join(", ");
+  return { src: publicPath, srcSet, sizes, ...base };
+}

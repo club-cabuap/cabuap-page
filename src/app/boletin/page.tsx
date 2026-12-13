@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BoletinFeed } from "@/components/BoletinFeed";
 import { getAllBoletinSummaries, getBoletinPostBySlug } from "@/lib/boletin";
-import { isNarrowPhoto, sizeAttrs } from "@/lib/image-size";
+import { isNarrowPhoto, responsiveAttrs } from "@/lib/image-size";
 
 export const metadata: Metadata = {
   title: "Boletín CABUAP",
@@ -29,7 +29,10 @@ export default function BoletinPage() {
   const posts = getAllBoletinSummaries();
   const feedPosts = posts.map((p) => ({
     ...p,
-    thumbnailSize: p.thumbnail ? sizeAttrs(p.thumbnail) : undefined,
+    /* ancho, alto y srcSet de la miniatura, leídos al compilar: el listado es de cliente y no lee archivos */
+    thumbnailAttrs: p.thumbnail
+      ? responsiveAttrs(p.thumbnail, "(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 33vw, 400px")
+      : undefined,
   }));
   /* la nota destacada: la más reciente con una foto que llene el marco sin estirarse */
   const featured = posts.find((p) => p.thumbnail && !isNarrowPhoto(p.thumbnail));
@@ -70,10 +73,9 @@ export default function BoletinPage() {
               {featured && heroPhoto && (
                 <div className="hero__media span-6 start-7">
                   <img
-                    src={heroPhoto}
                     alt={featured.title}
                     style={css({ "--ly-pos": "50% 40%" })}
-                    {...sizeAttrs(heroPhoto)}
+                    {...responsiveAttrs(heroPhoto, "(max-width: 1023px) calc(100vw - 48px), 50vw")}
                     fetchPriority="high"
                     data-source="client"
                     data-subject={featured.title}

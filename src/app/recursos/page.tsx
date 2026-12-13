@@ -11,7 +11,7 @@ import {
   SLIDES_RESOURCES,
   YOUTUBE_CLASSES,
 } from "@/data/recursos";
-import { sizeAttrs } from "@/lib/image-size";
+import { responsiveAttrs, sizeAttrs } from "@/lib/image-size";
 
 export const metadata: Metadata = {
   title: "Recursos",
@@ -59,8 +59,8 @@ const COMPETITION_MARK = [
 
 /* la marca va junto al nombre escrito: es decorativa (alt vacío) */
 function Mark({ icon, img, initials }: { icon?: string; img?: string; initials: string }) {
-  if (icon) return <img className="ic ic-24 rec-mark" src={icon} alt="" height={24} />;
-  if (img) return <img className="rec-mark rec-mark--img" src={img} alt="" {...sizeAttrs(img)} />;
+  if (icon) return <img className="ic ic-24 rec-mark" src={icon} alt="" width={24} height={24} loading="lazy" />;
+  if (img) return <img className="rec-mark rec-mark--img" src={img} alt="" {...sizeAttrs(img)} loading="lazy" />;
   return (
     <span className="rec-badge" aria-hidden="true">
       {initials}
@@ -74,9 +74,8 @@ function ClassTile({ video, className }: { video: (typeof YOUTUBE_CLASSES)[numbe
     <a className={`tile rec-class ${className}`} href={video.url} target="_blank" rel="noopener noreferrer">
       <div className="tile__media">
         <img
-          src={VIDEO_IMAGE[video.id]}
           alt=""
-          {...sizeAttrs(VIDEO_IMAGE[video.id])}
+          {...responsiveAttrs(VIDEO_IMAGE[video.id], className.includes("rec-class--big") ? "(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 40vw, 50vw" : "(max-width: 1023px) 40vw, (max-width: 1279px) 170px, 260px")}
           loading="lazy"
           data-source="client"
           data-subject={video.title}
@@ -134,9 +133,8 @@ export default function RecursosPage() {
                 aria-label={`Ver en YouTube: ${firstClass.title}`}
               >
                 <img
-                  src={VIDEO_IMAGE[firstClass.id]}
                   alt=""
-                  {...sizeAttrs(VIDEO_IMAGE[firstClass.id])}
+                  {...responsiveAttrs(VIDEO_IMAGE[firstClass.id], "(max-width: 1023px) calc(100vw - 48px), 50vw")}
                   fetchPriority="high"
                   data-source="client"
                   data-subject={firstClass.title}
@@ -243,9 +241,8 @@ export default function RecursosPage() {
                       <div className="frame frame--photo rec-deck__page">
                         <img
                           className="frame__img"
-                          src={SLIDE_IMAGE[slide.id]}
                           alt={`Una página de «${slide.title}»`}
-                          {...sizeAttrs(SLIDE_IMAGE[slide.id])}
+                          {...responsiveAttrs(SLIDE_IMAGE[slide.id], "(max-width: 639px) calc(100vw - 48px), 50vw")}
                           loading="lazy"
                           data-source="client"
                           data-subject={slide.title}
@@ -292,9 +289,8 @@ export default function RecursosPage() {
               <div className="frame frame--photo frame--fill span-6 start-7 rec-books__slide">
                 <img
                   className="frame__img"
-                  src="/images/recursos/diapositiva-bibliografia.webp"
                   alt="La diapositiva de bibliografía de la Clase 1, con las portadas de los libros"
-                  {...sizeAttrs("/images/recursos/diapositiva-bibliografia.webp")}
+                  {...responsiveAttrs("/images/recursos/diapositiva-bibliografia.webp", "(max-width: 639px) calc(100vw - 48px), 50vw")}
                   loading="lazy"
                   data-source="client"
                   data-subject="Bibliografía de la Clase 1"
@@ -358,9 +354,8 @@ export default function RecursosPage() {
               <div className="frame frame--photo frame--fill span-6 start-7">
                 <img
                   className="frame__img"
-                  src="/images/boletin/aniei-2026.webp"
                   alt="Los equipos de CABUAP en el 15° Concurso de Programación ANIEI 2026"
-                  {...sizeAttrs("/images/boletin/aniei-2026.webp")}
+                  {...responsiveAttrs("/images/boletin/aniei-2026.webp", "(max-width: 639px) calc(100vw - 48px), 50vw")}
                   style={css({ objectPosition: "50% 40%" })}
                   loading="lazy"
                   data-source="client"

@@ -11,8 +11,10 @@ import {
 const ITEMS_PER_PAGE = 6;
 
 interface BoletinFeedProps {
-  /* thumbnailSize: el ancho y el alto de la foto, leídos al compilar (lib/image-size, solo servidor) */
-  posts: (BoletinPostSummary & { thumbnailSize?: { width?: number; height?: number } })[];
+  /* thumbnailAttrs: src, srcSet, ancho y alto de la foto, leídos al compilar (lib/image-size, solo servidor) */
+  posts: (BoletinPostSummary & {
+    thumbnailAttrs?: { src: string; srcSet?: string; sizes?: string; width?: number; height?: number };
+  })[];
 }
 
 /*
@@ -116,13 +118,7 @@ export function BoletinFeed({ posts }: BoletinFeedProps) {
             <a className="tile span-4" href={`/boletin/${post.slug}`} key={post.slug}>
               <div className="tile__media">
                 {post.thumbnail && (
-                  <img
-                    src={post.thumbnail}
-                    alt=""
-                    width={post.thumbnailSize?.width}
-                    height={post.thumbnailSize?.height}
-                    loading="lazy"
-                  />
+                  <img src={post.thumbnail} alt="" {...post.thumbnailAttrs} loading="lazy" />
                 )}
               </div>
               <div className="tile__head">
