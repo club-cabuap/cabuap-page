@@ -37,7 +37,7 @@ npm run build
 │       └── boletin/         # Miniaturas e imágenes de las notas del boletín
 └── src/
     ├── app/                 # Rutas: /, /boletin, /boletin/[slug], /recursos, /eventos
-    ├── components/          # Navbar, Footer, BoletinFeed, ProblemsetTable, EventCard
+    ├── components/          # Navbar, Footer, ThemeToggle, BoletinFeed, ProblemsetTable, EventActions
     ├── data/                # Datos estructurados (site.ts, recursos.ts, eventos.ts)
     ├── lib/                 # Utilidades (lector de boletín, generador Google Calendar / .ics)
     └── types/               # Tipos e interfaces compartidas (BoletinPost, BOLETIN_TAGS)
