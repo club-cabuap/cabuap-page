@@ -29,3 +29,7 @@ next-env.d.ts
 
 # Local club context & raw reference files
 /context/
+
+# Herramientas de diseño (historiales y capturas de revisión)
+/.taste-skill/
+/shots/

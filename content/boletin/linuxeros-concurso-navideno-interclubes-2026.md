@@ -7,7 +7,7 @@ tags:
   - Logros
   - Competencias
   - Encuentros
-thumbnail: "https://moj.naquadah.com.br/api/v1/contest/team-photo?contest=cnpci-2026&user=teambuap03"
+thumbnail: "/images/boletin/linuxeros-cnpci-2026.webp"
 audioUrl: "https://moj.naquadah.com.br/api/v1/contest/team-music?contest=cnpci-2026&user=teambuap03"
 ---
 
