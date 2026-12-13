@@ -510,3 +510,35 @@ html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
 html[data-theme="dark"] .brand-red { color: #ef4a4f; }
 html[data-theme="dark"] .brand-yellow { color: #f8a820; }
 html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
+
+/* ---- inicio: el carrusel de fotos del boletín en el héroe ---- */
+/* fundido entre fotos y un acercamiento lento a la que está al frente */
+.hero-carousel > img { opacity: 0; transform: scale(1); transition: opacity 900ms var(--ease), transform 7s linear; }
+.hero-carousel > img.is-on { opacity: 1; transform: scale(1.04); }
+.hero-carousel:not(.is-running) > img.is-on { transform: scale(1.02); }
+/* la tarjeta es el enlace a la nota; entra con un fundido al cambiar de foto */
+.hero-carousel__card { color: inherit; text-decoration: none; max-width: min(380px, calc(100% - 2 * var(--s-5))); animation: carousel-card 500ms var(--ease) both; transition: transform var(--dur) var(--ease); }
+.hero-carousel__card:hover { transform: translateY(-2px); }
+.hero-carousel__card .ly-float__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@keyframes carousel-card { from { opacity: 0; transform: translateY(6px); } }
+/* los puntos y la pausa, arriba a la derecha sobre una pastilla translúcida */
+.hero-carousel__controls {
+  position: absolute; top: var(--s-4); right: var(--s-4); z-index: 2; display: flex; align-items: center;
+  padding: 0 4px; border-radius: 999px; background: rgb(10 13 20 / 0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.hero-carousel__dot, .hero-carousel__pause {
+  display: inline-grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
+}
+.hero-carousel__pause { width: 40px; }
+.hero-carousel__dot > span { position: relative; display: block; width: 8px; height: 8px; border-radius: 999px; background: rgb(255 255 255 / 0.45); overflow: hidden; transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.hero-carousel__dot:hover > span { background: rgb(255 255 255 / 0.75); }
+/* el punto activo se alarga y se llena en los 6 s que dura la foto */
+.hero-carousel__dot[aria-current="true"] > span { width: 22px; }
+.hero-carousel__dot[aria-current="true"] > span::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(1); }
+.hero-carousel.is-running .hero-carousel__dot[aria-current="true"] > span::after { animation: carousel-fill 6s linear both; }
+@keyframes carousel-fill { from { transform: scaleX(0); } }
+.hero-carousel__dot:focus-visible, .hero-carousel__pause:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel > img { transition: none; transform: none !important; }
+  .hero-carousel__card { animation: none; }
+}

@@ -8,6 +8,7 @@ tags:
   - Competencias
   - Encuentros
 thumbnail: "/images/boletin/linuxeros-cnpci-2026.webp"
+cover: "/images/eventos/posada-navidena-2026.webp"
 audioUrl: "https://moj.naquadah.com.br/api/v1/contest/team-music?contest=cnpci-2026&user=teambuap03"
 ---
 

@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CodeTyping } from "@/components/CodeTyping";
+import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { Footer } from "@/components/Footer";
 import { DISCORD_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 import { YOUTUBE_CLASSES } from "@/data/recursos";
-import { isNarrowPhoto, sizeAttrs } from "@/lib/image-size";
-import { getLatestBoletinPosts } from "@/lib/boletin";
+import { imageSize, isNarrowPhoto, responsiveAttrs, sizeAttrs } from "@/lib/image-size";
+import { getAllBoletinPosts, getLatestBoletinPosts } from "@/lib/boletin";
 import {
   CONTEST_NOTIFY,
   WATERMELON_CODE,
@@ -39,6 +40,9 @@ const shortDate = (iso: string) => {
   return `${d} ${MONTHS[m - 1]}`;
 };
 
+/* dónde cae el centro de interés de una foto del carrusel, si no es el de por defecto */
+const HERO_POS: Record<string, string> = { "/images/eventos/posada-navidena-2026.webp": "38% 50%" };
+
 const SUBMIT_VIDEO = YOUTUBE_CLASSES.find((c) => c.id === "subir-problemas-evaluador");
 
 export default function HomePage() {
@@ -58,6 +62,29 @@ export default function HomePage() {
   ];
 
   const posts = getLatestBoletinPosts(3);
+
+  /* el carrusel del inicio: una foto por nota (la de portada si la tiene, si no la más ancha de la
+     nota que llene el marco sin estirarse), de la más reciente a la más antigua */
+  const heroSlides: HeroSlide[] = getAllBoletinPosts().flatMap((post) => {
+    const inBody = [...post.content.matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map((m) => m[1]);
+    const photo =
+      post.cover ??
+      [post.thumbnail, ...inBody]
+        .filter((src): src is string => !!src && src.startsWith("/") && !isNarrowPhoto(src))
+        .sort((a, b) => (imageSize(b)?.width ?? 0) - (imageSize(a)?.width ?? 0))[0];
+    if (!photo) return [];
+    return [
+      {
+        img: responsiveAttrs(photo, "(max-width: 1023px) calc(100vw - 48px), 50vw"),
+        alt: post.title,
+        pos: HERO_POS[photo] ?? "50% 40%",
+        href: `/boletin/${post.slug}`,
+        label: post.tags[0],
+        date: shortDate(post.date),
+        title: post.title,
+      },
+    ];
+  });
 
 
   const judgesDiagram = JSON.stringify({
@@ -99,25 +126,7 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
-              <div className="hero__media span-6 start-7">
-                <img
-                  src="/images/eventos/posada-navidena-2026.webp"
-                  alt="Equipos resolviendo problemas en sus laptops durante el concurso navideño, con el marcador proyectado al fondo"
-                  style={css({ "--ly-pos": "38% 50%" })}
-                  width={1080}
-                  height={813}
-                  fetchPriority="high"
-                  data-source="client"
-                  data-subject="Concurso Navideño Interclubes 2026, sede UPAEP"
-                />
-                <div className="ly-float">
-                  <div className="ly-float__row">
-                    <span className="ly-live">Sede UPAEP</span>
-                    <span>4 dic 2026</span>
-                  </div>
-                  <div className="ly-float__title">1.º Linuxeros · 2.º Los 3B · 3.º BFS</div>
-                </div>
-              </div>
+              <HeroCarousel slides={heroSlides} />
             </div>
           </div>
         </section>

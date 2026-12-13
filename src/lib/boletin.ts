@@ -96,6 +96,17 @@ function parseMarkdownFile(fileName: string): BoletinPost {
   const tags = parseTags(data.tags, fileName);
   const thumbnail = parseThumbnail(data.thumbnail, fileName);
   const audioUrl = parseAudioUrl(data.audioUrl, fileName);
+  if (data.cover !== undefined) {
+    if (
+      typeof data.cover !== "string" ||
+      !/^\/images\/[^\s]+\.(webp|jpe?g|png|avif)$/i.test(data.cover.trim())
+    ) {
+      throw new Error(
+        `[Boletín] "cover" en "${fileName}" debe ser una ruta local en /images/ (.webp, .jpg, .png o .avif).`
+      );
+    }
+  }
+  const cover = typeof data.cover === "string" ? data.cover.trim() : undefined;
   const audioTitle =
     typeof data.audioTitle === "string" && data.audioTitle.trim()
       ? data.audioTitle.trim()
@@ -113,6 +124,7 @@ function parseMarkdownFile(fileName: string): BoletinPost {
     excerpt: data.excerpt.trim(),
     tags,
     ...(thumbnail ? { thumbnail } : {}),
+    ...(cover ? { cover } : {}),
     ...(audioUrl ? { audioUrl } : {}),
     ...(audioTitle ? { audioTitle } : {}),
     content: content.trim(),
