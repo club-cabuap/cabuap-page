@@ -19,12 +19,18 @@ npm run dev
 
 Abre `http://localhost:3000` en tu navegador.
 
-Para verificar tipos y build de producción antes de subir cambios:
+Antes de subir cambios, revisa el formato, el lint, los tipos y el build de producción:
 
 ```bash
+npm run format        # acomoda el código con Prettier (npm run format:check solo revisa)
+npm run lint          # ESLint
 npx tsc --noEmit
 npm run build
 ```
+
+La configuración de ESLint está en `eslint.config.mjs`. Las páginas informativas usan el kit de
+taste-skill y tienen algunas reglas apagadas (ver `docs/adr/0001-kit-solo-en-paginas-informativas.md`):
+si agregas un componente para esas páginas, súmalo a la lista `KIT_PAGES` de ese archivo.
 
 ## Estructura del proyecto
 
