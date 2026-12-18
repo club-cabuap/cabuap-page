@@ -7,6 +7,7 @@ import { getAllEvents } from "@/lib/eventos";
 import { getAllBoletinSummaries } from "@/lib/boletin";
 import { monthCalendar } from "@/lib/fragments";
 import { sizeAttrs } from "@/lib/image-size";
+import { DiscordIcon } from "@/components/DiscordIcon";
 import { DISCORD_URL } from "@/data/site";
 import { formatEventDateRangeEs, toEventIsoRange, type ClubEvent } from "@/types/eventos";
 
@@ -17,13 +18,6 @@ export const metadata: Metadata = {
 };
 
 const css = (vars: Record<string, string>) => vars as CSSProperties;
-
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-    <path className="m-arrow__stem" d="M1 6h8" />
-    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-  </svg>
-);
 
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 /** "2026-12-04" -> "4 dic 2026" */
@@ -99,9 +93,13 @@ export default function EventosPage() {
                   o se descarga como archivo .ics para Apple Calendar u Outlook.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={DISCORD_URL} rel="noopener noreferrer">
+                  <a
+                    className="btn btn--primary btn--discord"
+                    href={DISCORD_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <DiscordIcon />
                     Únete al Discord
-                    <Arrow />
                   </a>
                   {latest && (
                     <a className="btn btn--secondary" href={`#${latest.id}`}>

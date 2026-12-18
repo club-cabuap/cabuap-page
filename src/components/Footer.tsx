@@ -1,12 +1,6 @@
+import { DiscordIcon } from "@/components/DiscordIcon";
 import { DISCORD_URL, SITE_CONFIG } from "@/data/site";
 import { getLatestBoletinPosts } from "@/lib/boletin";
-
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-    <path className="m-arrow__stem" d="M1 6h8" />
-    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-  </svg>
-);
 
 /*
   footer.closing (layout-v4.md): el cierre y el pie en una sola pantalla (dos en teléfono, .g2m). Fila 1, close-type: el h2,
@@ -36,12 +30,12 @@ export function Footer() {
             <p>Ahí impartimos las clases, charlamos, damos consejos y practicamos.</p>
           </div>
           <a
-            className="btn btn--primary btn--xl btn--wide"
+            className="btn btn--primary btn--discord btn--xl btn--wide"
             href={DISCORD_URL}
             rel="noopener noreferrer"
           >
             Únete al Discord
-            <Arrow />
+            <DiscordIcon />
           </a>
         </div>
         <div className="closing__links">

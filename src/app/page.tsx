@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { CodeTyping } from "@/components/CodeTyping";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { Footer } from "@/components/Footer";
+import { DiscordIcon } from "@/components/DiscordIcon";
 import { DISCORD_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 import { YOUTUBE_CLASSES } from "@/data/recursos";
@@ -23,13 +24,6 @@ import {
   moments: word-highlight en #icpc
   pantallas a 1440x900: hero 1 · problemset 1 · icpc 1 · club 2 · envios 1 · boletin 1 · preguntas 1 · cierre 1
 */
-
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-    <path className="m-arrow__stem" d="M1 6h8" />
-    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-  </svg>
-);
 
 const css = (vars: Record<string, string>) => vars as CSSProperties;
 
@@ -120,9 +114,13 @@ export default function HomePage() {
                   universidades.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={DISCORD_URL} rel="noopener noreferrer">
+                  <a
+                    className="btn btn--primary btn--discord"
+                    href={DISCORD_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <DiscordIcon />
                     Únete al Discord
-                    <Arrow />
                   </a>
                   <a className="btn btn--secondary" href="/recursos#problemset">
                     Ver problemas

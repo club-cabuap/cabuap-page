@@ -565,3 +565,13 @@ html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
 }
 /* en computadora el bloque del título se centra a la altura de la foto */
 @media (min-width: 1024px) { .hero__text:has(> #hero-h) { align-self: center; } }
+
+/* ---------------------------------------------------------------- botones de Discord
+   "Únete al Discord" va en el morado de Discord (#5865F2, texto blanco a 4.6:1) en los dos modos,
+   con el logo antes del texto en lugar de la flecha. Los selectores llevan html[data-buttons] para
+   ganarle al primario del kit (system.css y motion.css), que pone su color y la flecha con ::after. */
+html[data-buttons] .btn.btn--discord { background: #5865f2; color: #fff; }
+html[data-buttons] .btn.btn--discord:hover { background: #4752c4; }
+html[data-buttons] .btn.btn--discord::after { content: none; display: none; }
+.ic-discord { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
+

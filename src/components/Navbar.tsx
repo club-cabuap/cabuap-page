@@ -1,5 +1,6 @@
 import { getLatestBoletinPosts } from "@/lib/boletin";
 import { formatBoletinDate } from "@/types/boletin";
+import { DiscordIcon } from "@/components/DiscordIcon";
 import { DISCORD_URL } from "@/data/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { sizeAttrs } from "@/lib/image-size";
@@ -109,7 +110,8 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
         </nav>
         <div className="nav__actions">
           <ThemeToggle />
-          <a className="btn btn--primary" href={DISCORD_URL} rel="noopener noreferrer">
+          <a className="btn btn--primary btn--discord" href={DISCORD_URL} rel="noopener noreferrer">
+            <DiscordIcon />
             Únete al Discord
           </a>
         </div>
