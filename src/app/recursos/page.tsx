@@ -59,8 +59,14 @@ const COMPETITION_MARK = [
 
 /* la marca va junto al nombre escrito: es decorativa (alt vacío) */
 function Mark({ icon, img, initials }: { icon?: string; img?: string; initials: string }) {
-  if (icon) return <img className="ic ic-24 rec-mark" src={icon} alt="" width={24} height={24} loading="lazy" />;
-  if (img) return <img className="rec-mark rec-mark--img" src={img} alt="" {...sizeAttrs(img)} loading="lazy" />;
+  if (icon)
+    return (
+      <img className="ic ic-24 rec-mark" src={icon} alt="" width={24} height={24} loading="lazy" />
+    );
+  if (img)
+    return (
+      <img className="rec-mark rec-mark--img" src={img} alt="" {...sizeAttrs(img)} loading="lazy" />
+    );
   return (
     <span className="rec-badge" aria-hidden="true">
       {initials}
@@ -69,13 +75,29 @@ function Mark({ icon, img, initials }: { icon?: string; img?: string; initials: 
 }
 
 /* una clase del canal: su miniatura, su título y de qué trata; todo el mosaico abre el video */
-function ClassTile({ video, className }: { video: (typeof YOUTUBE_CLASSES)[number]; className: string }) {
+function ClassTile({
+  video,
+  className,
+}: {
+  video: (typeof YOUTUBE_CLASSES)[number];
+  className: string;
+}) {
   return (
-    <a className={`tile rec-class ${className}`} href={video.url} target="_blank" rel="noopener noreferrer">
+    <a
+      className={`tile rec-class ${className}`}
+      href={video.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <div className="tile__media">
         <img
           alt=""
-          {...responsiveAttrs(VIDEO_IMAGE[video.id], className.includes("rec-class--big") ? "(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 40vw, 50vw" : "(max-width: 1023px) 40vw, (max-width: 1279px) 170px, 260px")}
+          {...responsiveAttrs(
+            VIDEO_IMAGE[video.id],
+            className.includes("rec-class--big")
+              ? "(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 40vw, 50vw"
+              : "(max-width: 1023px) 40vw, (max-width: 1279px) 170px, 260px",
+          )}
           loading="lazy"
           data-source="client"
           data-subject={video.title}
@@ -91,13 +113,23 @@ export default function RecursosPage() {
   const [firstClass, bigClass, ...rowClasses] = YOUTUBE_CLASSES;
   const problems = OFFICIAL_PROBLEMSET.length;
   const judgeCount = (j: string) => OFFICIAL_PROBLEMSET.filter((p) => p.plataforma === j).length;
-  const judges = [...new Set(OFFICIAL_PROBLEMSET.map((p) => p.plataforma))].sort((a, b) => judgeCount(b) - judgeCount(a));
-  const SI: Record<string, string> = { Codeforces: "si:codeforces", HackerRank: "si:hackerrank", LeetCode: "si:leetcode" };
+  const judges = [...new Set(OFFICIAL_PROBLEMSET.map((p) => p.plataforma))].sort(
+    (a, b) => judgeCount(b) - judgeCount(a),
+  );
+  const SI: Record<string, string> = {
+    Codeforces: "si:codeforces",
+    HackerRank: "si:hackerrank",
+    LeetCode: "si:leetcode",
+  };
   const judgesDiagram = JSON.stringify({
     layout: "hub",
     alt: `De dónde vienen los ${problems} problemas del problemset: ${judges.map((j) => `${judgeCount(j)} de ${j}`).join(", ")}.`,
     center: { label: "Problemset" },
-    spokes: judges.map((j) => ({ label: j, ...(SI[j] ? { icon: SI[j] } : {}), meta: `${judgeCount(j)}` })),
+    spokes: judges.map((j) => ({
+      label: j,
+      ...(SI[j] ? { icon: SI[j] } : {}),
+      meta: `${judgeCount(j)}`,
+    })),
   });
   const topics = new Set(OFFICIAL_PROBLEMSET.map((p) => p.tema)).size;
 
@@ -112,9 +144,9 @@ export default function RecursosPage() {
               <div className="hero__text span-5">
                 <h1 id="hero-h">Recursos del club de programación competitiva</h1>
                 <p className="hero__lead">
-                  {problems} problemas por semana y tema, {YOUTUBE_CLASSES.length} clases en YouTube,{" "}
-                  {SLIDES_RESOURCES.length} presentaciones en PDF y los libros que usa el club. Tu avance
-                  en el problemset se guarda en este navegador.
+                  {problems} problemas por semana y tema, {YOUTUBE_CLASSES.length} clases en
+                  YouTube, {SLIDES_RESOURCES.length} presentaciones en PDF y los libros que usa el
+                  club. Tu avance en el problemset se guarda en este navegador.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#problemset">
@@ -134,7 +166,10 @@ export default function RecursosPage() {
               >
                 <img
                   alt=""
-                  {...responsiveAttrs(VIDEO_IMAGE[firstClass.id], "(max-width: 1023px) calc(100vw - 48px), 50vw")}
+                  {...responsiveAttrs(
+                    VIDEO_IMAGE[firstClass.id],
+                    "(max-width: 1023px) calc(100vw - 48px), 50vw",
+                  )}
                   fetchPriority="high"
                   data-source="client"
                   data-subject={firstClass.title}
@@ -158,15 +193,20 @@ export default function RecursosPage() {
 
         {/* EL PROBLEMSET: la ventana de la portada, ahora interactiva, sobre su fondo (.frame, como los
             fragmentos del kit); llena lo que deja el título */}
-        <section className="section" id="problemset" aria-labelledby="problemset-h" style={css({ "--hm": "2" })}>
+        <section
+          className="section"
+          id="problemset"
+          aria-labelledby="problemset-h"
+          style={css({ "--hm": "2" })}
+        >
           <div className="wrap">
             <div className="grid">
               <h2 id="problemset-h" className="span-5">
                 El problemset del club, {topics} temas
               </h2>
               <p className="span-6 start-7">
-                Marca cada problema que resuelvas: tu avance se queda en este navegador, sin cuenta. El
-                botón Resolver abre el enunciado en su juez.
+                Marca cada problema que resuelvas: tu avance se queda en este navegador, sin cuenta.
+                El botón Resolver abre el enunciado en su juez.
               </p>
             </div>
             <div className="fill frame rec-pset">
@@ -184,7 +224,12 @@ export default function RecursosPage() {
               </h2>
               <p className="span-6 start-7">
                 Sesiones del canal{" "}
-                <a className="rec-inline" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="rec-inline"
+                  href={CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   @CABUAP
                 </a>
                 : tus primeros envíos, C++ en Windows y complejidad.
@@ -204,12 +249,22 @@ export default function RecursosPage() {
 
         {/* DIAPOSITIVAS: la lista a la izquierda (pestañas del kit: system.js) y la presentación
             elegida a la derecha, con su PDF para verlo o descargarlo */}
-        <section className="section" id="diapositivas" aria-labelledby="diapositivas-h" style={css({ "--hm": "2" })}>
+        <section
+          className="section"
+          id="diapositivas"
+          aria-labelledby="diapositivas-h"
+          style={css({ "--hm": "2" })}
+        >
           <div className="wrap">
             <div className="grid fill rec-decks">
               <div className="span-5 stack-5">
                 <h2 id="diapositivas-h">Diapositivas de las clases del club</h2>
-                <div className="rec-decks__list" role="tablist" aria-orientation="vertical" aria-label="Presentaciones">
+                <div
+                  className="rec-decks__list"
+                  role="tablist"
+                  aria-orientation="vertical"
+                  aria-label="Presentaciones"
+                >
                   {SLIDES_RESOURCES.map((slide, i) => (
                     <button
                       type="button"
@@ -242,14 +297,22 @@ export default function RecursosPage() {
                         <img
                           className="frame__img"
                           alt={`Una página de «${slide.title}»`}
-                          {...responsiveAttrs(SLIDE_IMAGE[slide.id], "(max-width: 639px) calc(100vw - 48px), 50vw")}
+                          {...responsiveAttrs(
+                            SLIDE_IMAGE[slide.id],
+                            "(max-width: 639px) calc(100vw - 48px), 50vw",
+                          )}
                           loading="lazy"
                           data-source="client"
                           data-subject={slide.title}
                         />
                       </div>
                       <div className="btn-row">
-                        <a className="btn btn--primary" href={file} target="_blank" rel="noopener noreferrer">
+                        <a
+                          className="btn btn--primary"
+                          href={file}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           Ver el PDF
                         </a>
                         <a className="btn btn--secondary" href={file} download>
@@ -265,7 +328,12 @@ export default function RecursosPage() {
         </section>
 
         {/* BIBLIOGRAFÍA: los libros a la izquierda; a la derecha, la diapositiva del club que los presenta */}
-        <section className="section" id="bibliografia" aria-labelledby="bibliografia-h" style={css({ "--hm": "2" })}>
+        <section
+          className="section"
+          id="bibliografia"
+          aria-labelledby="bibliografia-h"
+          style={css({ "--hm": "2" })}
+        >
           <div className="wrap">
             <div className="grid fill rec-books">
               <div className="span-6 stack-5">
@@ -290,7 +358,10 @@ export default function RecursosPage() {
                 <img
                   className="frame__img"
                   alt="La diapositiva de bibliografía de la Clase 1, con las portadas de los libros"
-                  {...responsiveAttrs("/images/recursos/diapositiva-bibliografia.webp", "(max-width: 639px) calc(100vw - 48px), 50vw")}
+                  {...responsiveAttrs(
+                    "/images/recursos/diapositiva-bibliografia.webp",
+                    "(max-width: 639px) calc(100vw - 48px), 50vw",
+                  )}
                   loading="lazy"
                   data-source="client"
                   data-subject="Bibliografía de la Clase 1"
@@ -302,18 +373,33 @@ export default function RecursosPage() {
 
         {/* PLATAFORMAS: los jueces a la izquierda; a la derecha, de qué juez vienen los problemas del
             problemset (diagrama del kit, quieto, con las cuentas reales) */}
-        <section className="section" id="plataformas" aria-labelledby="plataformas-h" style={css({ "--hm": "2" })}>
+        <section
+          className="section"
+          id="plataformas"
+          aria-labelledby="plataformas-h"
+          style={css({ "--hm": "2" })}
+        >
           <div className="wrap">
             <div className="grid fill rec-split">
               <div className="span-6 stack-5">
                 <h2 id="plataformas-h">Jueces en línea para entrenar</h2>
-                <p>Crea tu cuenta en estos jueces: ahí están los problemas del problemset y los concursos de cada semana.</p>
+                <p>
+                  Crea tu cuenta en estos jueces: ahí están los problemas del problemset y los
+                  concursos de cada semana.
+                </p>
                 <ul className="rec-list">
                   {PLATFORMS.map((platform) => {
-                    const mark = PLATFORM_MARK[platform.name] ?? { initials: platform.name.slice(0, 2) };
+                    const mark = PLATFORM_MARK[platform.name] ?? {
+                      initials: platform.name.slice(0, 2),
+                    };
                     return (
                       <li className="rec-item" key={platform.name}>
-                        <a className="rec-item__title" href={platform.url} target="_blank" rel="noopener noreferrer">
+                        <a
+                          className="rec-item__title"
+                          href={platform.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           <Mark icon={mark.icon} initials={mark.initials} />
                           {platform.name}
                         </a>
@@ -332,17 +418,30 @@ export default function RecursosPage() {
 
         {/* COMPETENCIAS: dónde competir fuera del club, junto a la foto de los equipos del club en el
             15° Concurso de Programación ANIEI */}
-        <section className="section" id="competencias" aria-labelledby="competencias-h" style={css({ "--hm": "2" })}>
+        <section
+          className="section"
+          id="competencias"
+          aria-labelledby="competencias-h"
+          style={css({ "--hm": "2" })}
+        >
           <div className="wrap">
             <div className="grid fill rec-split">
               <div className="span-6 stack-5">
                 <h2 id="competencias-h">Concursos fuera del club</h2>
-                <p>Además del ICPC, puedes competir cada semana contra programadores de todo el mundo.</p>
+                <p>
+                  Además del ICPC, puedes competir cada semana contra programadores de todo el
+                  mundo.
+                </p>
                 <ul className="rec-list">
                   {COMPETITIONS_ECOSYSTEM.map((comp, i) => (
                     <li className="rec-item" key={comp.title}>
                       <span className="t-label">{comp.tag}</span>
-                      <a className="rec-item__title" href={comp.url} target="_blank" rel="noopener noreferrer">
+                      <a
+                        className="rec-item__title"
+                        href={comp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <Mark {...COMPETITION_MARK[i]} />
                         {comp.title}
                       </a>
@@ -355,7 +454,10 @@ export default function RecursosPage() {
                 <img
                   className="frame__img"
                   alt="Los equipos de CABUAP en el 15° Concurso de Programación ANIEI 2026"
-                  {...responsiveAttrs("/images/boletin/aniei-2026.webp", "(max-width: 639px) calc(100vw - 48px), 50vw")}
+                  {...responsiveAttrs(
+                    "/images/boletin/aniei-2026.webp",
+                    "(max-width: 639px) calc(100vw - 48px), 50vw",
+                  )}
                   style={css({ objectPosition: "50% 40%" })}
                   loading="lazy"
                   data-source="client"

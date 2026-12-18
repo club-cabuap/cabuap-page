@@ -14,7 +14,14 @@ const LINKS: { id: NavSection; label: string; href: string }[] = [
 
 const Chevron = () => (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-    <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M3 4.5l3 3 3-3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -54,15 +61,31 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
           {LINKS.map((link) =>
             link.id === "boletin" && posts.length > 0 ? (
               <div className="nav__item" key={link.id}>
-                <a className="nav__link" href={link.href} aria-current={current === link.id ? "page" : undefined}>
+                <a
+                  className="nav__link"
+                  href={link.href}
+                  aria-current={current === link.id ? "page" : undefined}
+                >
                   {link.label} <Chevron />
                 </a>
                 <div className="nav__menu">
                   <div className="wrap grid">
                     {posts.map((post) => (
-                      <a className="menu-card span-4" href={`/boletin/${post.slug}`} key={post.slug}>
+                      <a
+                        className="menu-card span-4"
+                        href={`/boletin/${post.slug}`}
+                        key={post.slug}
+                      >
                         <div className="panel">
-                          <img className="frame__img" src={post.thumbnail} alt="" loading="lazy" {...sizeAttrs(post.thumbnail ?? "")} data-source="client" data-subject={post.title} />
+                          <img
+                            className="frame__img"
+                            src={post.thumbnail}
+                            alt=""
+                            loading="lazy"
+                            {...sizeAttrs(post.thumbnail ?? "")}
+                            data-source="client"
+                            data-subject={post.title}
+                          />
                         </div>
                         <span className="t-card">{post.title}</span>
                         <span className="t-small muted">{formatBoletinDate(post.date)}</span>
@@ -73,11 +96,15 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
               </div>
             ) : (
               <div className="nav__item" key={link.id}>
-                <a className="nav__link" href={link.href} aria-current={current === link.id ? "page" : undefined}>
+                <a
+                  className="nav__link"
+                  href={link.href}
+                  aria-current={current === link.id ? "page" : undefined}
+                >
                   {link.label}
                 </a>
               </div>
-            )
+            ),
           )}
         </nav>
         <div className="nav__actions">
@@ -88,7 +115,12 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path
+              d="M2 5h14M2 13h14"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
           </svg>
         </button>
       </div>

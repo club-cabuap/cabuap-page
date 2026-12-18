@@ -14,8 +14,8 @@ como es.
 
 ## Índice
 
-| Número | Decisión | Estado |
-| --- | --- | --- |
+| Número                                           | Decisión                                               | Estado   |
+| ------------------------------------------------ | ------------------------------------------------------ | -------- |
 | [0001](0001-kit-solo-en-paginas-informativas.md) | El kit de taste-skill solo en las páginas informativas | Aceptada |
 
 ## Plantilla
@@ -27,15 +27,19 @@ como es.
 - **Estado:** Propuesta | Aceptada | Reemplazada por 000M
 
 ## Contexto
+
 Qué problema hay y qué lo hace importante ahora.
 
 ## Alternativas consideradas
+
 1. Opción, con sus ventajas y desventajas.
 2. …
 
 ## Decisión
+
 Qué se eligió y cómo se aplica.
 
 ## Consecuencias
+
 Qué se gana, qué se pierde y qué queda pendiente.
 ```

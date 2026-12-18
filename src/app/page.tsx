@@ -66,7 +66,9 @@ export default function HomePage() {
   /* el carrusel del inicio: una foto por nota (la de portada si la tiene, si no la más ancha de la
      nota que llene el marco sin estirarse), de la más reciente a la más antigua */
   const heroSlides: HeroSlide[] = getAllBoletinPosts().flatMap((post) => {
-    const inBody = [...post.content.matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map((m) => m[1]);
+    const inBody = [...post.content.matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map(
+      (m) => m[1],
+    );
     const photo =
       post.cover ??
       [post.thumbnail, ...inBody]
@@ -85,7 +87,6 @@ export default function HomePage() {
       },
     ];
   });
-
 
   const judgesDiagram = JSON.stringify({
     layout: "hub",
@@ -109,12 +110,14 @@ export default function HomePage() {
               <div className="hero__text span-5">
                 {/* el nombre en los colores del logo: Club en rojo, Algoritmia en amarillo, BUAP en azul */}
                 <h1 id="hero-h">
-                  <span className="brand-red">Club</span> de <span className="brand-yellow">Algoritmia</span> de la{" "}
+                  <span className="brand-red">Club</span> de{" "}
+                  <span className="brand-yellow">Algoritmia</span> de la{" "}
                   <span className="brand-blue">BUAP</span>
                 </h1>
                 <p className="hero__lead">
-                  Entrenamos para el ICPC en la Facultad de Ciencias de la Computación: clases en C++,
-                  un problemset de {problems.length} problemas y concursos contra otras universidades.
+                  Entrenamos para el ICPC en la Facultad de Ciencias de la Computación: clases en
+                  C++, un problemset de {problems.length} problemas y concursos contra otras
+                  universidades.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href={DISCORD_URL} rel="noopener noreferrer">
@@ -170,16 +173,21 @@ export default function HomePage() {
         </section>
 
         {/* MOMENT word-highlight: una sola declaración, palabra por palabra */}
-        <section className="section statement" id="icpc" data-moment="word-highlight" aria-label="El ICPC">
+        <section
+          className="section statement"
+          id="icpc"
+          data-moment="word-highlight"
+          aria-label="El ICPC"
+        >
           <div className="wrap">
             {/* la frase arriba a la izquierda y, abajo a la derecha, una solución que se termina de escribir */}
             <div className="grid fill icpc__grid">
               <div className="span-7 icpc__text">
                 <p className="t-label">ICPC</p>
                 <p className="mo-wh__text">
-                  El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de reloj.
-                  Todo lo que hace el club apunta a ese concurso: las clases, el problemset y los{" "}
-                  <strong>interclubes</strong>.
+                  El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de
+                  reloj. Todo lo que hace el club apunta a ese concurso: las clases, el problemset y
+                  los <strong>interclubes</strong>.
                 </p>
               </div>
               <div className="span-5 start-8 icpc__code">
@@ -203,14 +211,19 @@ export default function HomePage() {
                 <article className="card card--row card--open span-6">
                   <h3>Concursos de programación</h3>
                   <p>
-                    ICPC, Code Rush, el Concurso ANIEI e interclubes, presenciales y en línea.
-                    Las convocatorias salen en Discord.
+                    ICPC, Code Rush, el Concurso ANIEI e interclubes, presenciales y en línea. Las
+                    convocatorias salen en Discord.
                   </p>
                   <div className="panel">
                     <div className="stage stage--fade-b">
                       <div
                         className="at-rise fit"
-                        style={css({ "--fit-max": "380px", "--ax": "32px", "--ay": "calc(100% - 180px)", "--ay-sm": "calc(100% - 180px)" })}
+                        style={css({
+                          "--fit-max": "380px",
+                          "--ax": "32px",
+                          "--ay": "calc(100% - 180px)",
+                          "--ay-sm": "calc(100% - 180px)",
+                        })}
                         data-ui-loop=""
                         dangerouslySetInnerHTML={{ __html: CONTEST_NOTIFY }}
                       />
@@ -220,18 +233,29 @@ export default function HomePage() {
                 <article className="card card--row card--open span-6">
                   <h3>Temario del club</h3>
                   <p>
-                    Estructuras de datos y algoritmos, la base de las entrevistas técnicas en empresas
-                    de tecnología.
+                    Estructuras de datos y algoritmos, la base de las entrevistas técnicas en
+                    empresas de tecnología.
                   </p>
                   <div className="panel">
                     <div className="stage stage--fade-b">
                       <div
                         className="at-rise fit"
-                        style={css({ "--fit-max": "340px", "--ax": "max(24px, 50% - 170px)", "--ay": "40px", "--ay-sm": "24px" })}
+                        style={css({
+                          "--fit-max": "340px",
+                          "--ax": "max(24px, 50% - 170px)",
+                          "--ay": "40px",
+                          "--ay-sm": "24px",
+                        })}
                         dangerouslySetInnerHTML={{
                           __html: syllabusChecklist(
-                            ["Documentación y vectores", "Stack", "Queue y priority queue", "Mapas y set", "Dos punteros"],
-                            2
+                            [
+                              "Documentación y vectores",
+                              "Stack",
+                              "Queue y priority queue",
+                              "Mapas y set",
+                              "Dos punteros",
+                            ],
+                            2,
                           ),
                         }}
                       />
@@ -244,8 +268,9 @@ export default function HomePage() {
               <article className="card card--row card--open span-6">
                 <h3>{judges.size} jueces en un problemset</h3>
                 <p>
-                  {judgeCount("Codeforces")} problemas vienen de Codeforces y {judgeCount("omegaUp")} de
-                  omegaUp; el resto, de CSES, HackerRank, LeetCode, Aizu y SPOJ.
+                  {judgeCount("Codeforces")} problemas vienen de Codeforces y{" "}
+                  {judgeCount("omegaUp")} de omegaUp; el resto, de CSES, HackerRank, LeetCode, Aizu
+                  y SPOJ.
                 </p>
                 <div className="panel">
                   <div className="dg" data-diagram={judgesDiagram} data-dg-still="" />
@@ -283,8 +308,8 @@ export default function HomePage() {
                 <h2 id="envios-h">Tu primer Accepted en el club</h2>
                 <p className="t-lead">
                   Escribes la solución en C++ (o en C, Python o Java), la envías a uno de los{" "}
-                  {judges.size} jueces y lees el veredicto. La Semana 1 empieza con A+B y un video que
-                  muestra cada paso del envío.
+                  {judges.size} jueces y lees el veredicto. La Semana 1 empieza con A+B y un video
+                  que muestra cada paso del envío.
                 </p>
                 {SUBMIT_VIDEO && (
                   <p>
@@ -303,7 +328,11 @@ export default function HomePage() {
                 <div className="stage stage--fade-b">
                   <div
                     className="at-rise to-edge"
-                    style={css({ "--w": "420px", "--ay": "max(56px, calc(100% - 460px))", "--ay-sm": "40px" })}
+                    style={css({
+                      "--w": "420px",
+                      "--ay": "max(56px, calc(100% - 460px))",
+                      "--ay-sm": "40px",
+                    })}
                     data-ui-loop=""
                     dangerouslySetInnerHTML={{ __html: WATERMELON_CODE }}
                   />
@@ -336,15 +365,22 @@ export default function HomePage() {
                 </div>
                 <div className="faq__item">
                   <h3>¿Qué lenguaje usa el club?</h3>
-                  <p>Las clases son en C++. En los jueces también puedes enviar en C, Python o Java.</p>
+                  <p>
+                    Las clases son en C++. En los jueces también puedes enviar en C, Python o Java.
+                  </p>
                 </div>
                 <div className="faq__item">
                   <h3>¿Cuándo hay clases del club?</h3>
-                  <p>El próximo periodo está por confirmar. Lo anunciamos en Discord y en Instagram.</p>
+                  <p>
+                    El próximo periodo está por confirmar. Lo anunciamos en Discord y en Instagram.
+                  </p>
                 </div>
                 <div className="faq__item">
                   <h3>¿Dónde se reúne el club?</h3>
-                  <p>En el edificio CCO4 de la Facultad de Ciencias de la Computación, en Ciudad Universitaria.</p>
+                  <p>
+                    En el edificio CCO4 de la Facultad de Ciencias de la Computación, en Ciudad
+                    Universitaria.
+                  </p>
                 </div>
               </div>
             </div>
@@ -380,7 +416,11 @@ export default function HomePage() {
                 {posts.map((post, i) =>
                   post.thumbnail ? (
                     <img
-                      className={isNarrowPhoto(post.thumbnail) ? "frame__img frame__img--whole" : "frame__img"}
+                      className={
+                        isNarrowPhoto(post.thumbnail)
+                          ? "frame__img frame__img--whole"
+                          : "frame__img"
+                      }
                       data-peek-for={post.slug}
                       src={post.thumbnail}
                       alt={post.title}
@@ -391,13 +431,12 @@ export default function HomePage() {
                       data-source="client"
                       data-subject={post.title}
                     />
-                  ) : null
+                  ) : null,
                 )}
               </div>
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </>

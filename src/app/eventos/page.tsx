@@ -43,14 +43,18 @@ const placeShort = (location: string) =>
     .replace(/,\s*Pue\.?$/, "")
     .trim();
 
-const timeRange = (ev: ClubEvent) => (ev.endTime ? `${ev.startTime} a ${ev.endTime}` : ev.startTime);
+const timeRange = (ev: ClubEvent) =>
+  ev.endTime ? `${ev.startTime} a ${ev.endTime}` : ev.startTime;
 
 /* La descripción admite párrafos (línea en blanco) y viñetas («•» al inicio de línea). */
 function Description({ text }: { text: string }) {
   return (
     <>
       {text.split(/\n\s*\n/).map((block, i) => {
-        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        const lines = block
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
         const intro = lines.filter((l) => !l.startsWith("•"));
         const bullets = lines.filter((l) => l.startsWith("•")).map((l) => l.replace(/^•\s*/, ""));
         return (
@@ -146,17 +150,30 @@ export default function EventosPage() {
 
         {events.map((ev) => {
           const [y, m, d] = ev.date.split("-").map(Number);
-          const endDay = ev.endDate && ev.endDate.slice(0, 7) === ev.date.slice(0, 7) ? Number(ev.endDate.slice(8)) : d;
+          const endDay =
+            ev.endDate && ev.endDate.slice(0, 7) === ev.date.slice(0, 7)
+              ? Number(ev.endDate.slice(8))
+              : d;
           const sameMonth = notes.filter((n) => n.date.slice(0, 7) === ev.date.slice(0, 7));
           const note = notes.find((n) => n.date === ev.date);
           const rows = [
             { day: d, title: ev.title, sub: `${placeName(ev.location)} · ${timeRange(ev)}` },
-            ...sameMonth.map((n) => ({ day: Number(n.date.slice(8)), title: n.title, sub: n.tags.join(", ") })),
+            ...sameMonth.map((n) => ({
+              day: Number(n.date.slice(8)),
+              title: n.title,
+              sub: n.tags.join(", "),
+            })),
           ];
           const pastAtBuild = BUILT_AT > new Date(toEventIsoRange(ev).endIso).getTime();
 
           return (
-            <section className="section event" id={ev.id} aria-labelledby={`${ev.id}-h`} style={css({ "--hm": "2" })} key={ev.id}>
+            <section
+              className="section event"
+              id={ev.id}
+              aria-labelledby={`${ev.id}-h`}
+              style={css({ "--hm": "2" })}
+              key={ev.id}
+            >
               <div className="wrap">
                 <div className="grid">
                   <div className="span-5 stack-5">
@@ -166,8 +183,8 @@ export default function EventosPage() {
                       </p>
                       <h2 id={`${ev.id}-h`}>{ev.title}</h2>
                       <p>
-                        {formatEventDateRangeEs(ev.date, ev.endDate)}, {timeRange(ev)} (hora de Puebla).{" "}
-                        {placeShort(ev.location)}.
+                        {formatEventDateRangeEs(ev.date, ev.endDate)}, {timeRange(ev)} (hora de
+                        Puebla). {placeShort(ev.location)}.
                       </p>
                     </div>
                     <Description text={ev.description} />
@@ -181,10 +198,22 @@ export default function EventosPage() {
                     <div className="stage">
                       <div
                         className="at-rise fit"
-                        style={css({ "--fit-max": "440px", "--ax": "max(24px, 50% - 220px)", "--ay": "48px", "--ay-sm": "24px" })}
+                        style={css({
+                          "--fit-max": "440px",
+                          "--ax": "max(24px, 50% - 220px)",
+                          "--ay": "48px",
+                          "--ay-sm": "24px",
+                        })}
                         data-ui-loop=""
                         dangerouslySetInnerHTML={{
-                          __html: monthCalendar({ year: y, month: m, start: d, end: endDay, mark: d, rows }),
+                          __html: monthCalendar({
+                            year: y,
+                            month: m,
+                            start: d,
+                            end: endDay,
+                            mark: d,
+                            rows,
+                          }),
                         }}
                       />
                     </div>

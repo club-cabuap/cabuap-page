@@ -22,7 +22,11 @@ export function imageSize(publicPath: string): { width: number; height: number }
   }
 
   // WebP: RIFF....WEBP y un bloque VP8, VP8L o VP8X
-  if (buf.length >= 30 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
+  if (
+    buf.length >= 30 &&
+    buf.toString("ascii", 0, 4) === "RIFF" &&
+    buf.toString("ascii", 8, 12) === "WEBP"
+  ) {
     const chunk = buf.toString("ascii", 12, 16);
     if (chunk === "VP8 ") {
       return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
@@ -44,7 +48,13 @@ export function imageSize(publicPath: string): { width: number; height: number }
       if (buf[i] !== 0xff) return null;
       const marker = buf[i + 1];
       const len = buf.readUInt16BE(i + 2);
-      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      if (
+        marker >= 0xc0 &&
+        marker <= 0xcf &&
+        marker !== 0xc4 &&
+        marker !== 0xc8 &&
+        marker !== 0xcc
+      ) {
         return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
       }
       i += 2 + len;
@@ -84,12 +94,16 @@ export function responsiveAttrs(
     return { src: publicPath, ...base };
   }
   const variants = files
-    .map((f) => f.match(new RegExp(`^${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.w(\\d+)\\.webp$`)))
+    .map((f) =>
+      f.match(new RegExp(`^${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.w(\\d+)\\.webp$`)),
+    )
     .filter((v): v is RegExpMatchArray => v !== null)
     .map((v) => ({ url: `${path.posix.dirname(publicPath)}/${v[0]}`, w: Number(v[1]) }))
     .filter((v) => v.w < base.width!)
     .sort((a, b) => a.w - b.w);
   if (variants.length === 0) return { src: publicPath, ...base };
-  const srcSet = [...variants.map((v) => `${v.url} ${v.w}w`), `${publicPath} ${base.width}w`].join(", ");
+  const srcSet = [...variants.map((v) => `${v.url} ${v.w}w`), `${publicPath} ${base.width}w`].join(
+    ", ",
+  );
   return { src: publicPath, srcSet, sizes, ...base };
 }

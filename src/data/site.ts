@@ -11,7 +11,10 @@ export interface SocialLink {
  * el hosting debe apuntar al dominio real): la usan las vistas previas al compartir, el sitemap y
  * robots.txt. Sin ella, todo apunta a localhost.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
+  /\/+$/,
+  "",
+);
 
 /** La acción principal del sitio: entrar al servidor de Discord del club. */
 export const DISCORD_URL = "https://discord.gg/6CqnkJkjnA";
@@ -25,7 +28,8 @@ export const SITE_CONFIG = {
   faculty: "FCC - Facultad de Ciencias de la Computación BUAP",
   address:
     "Avenida San Claudio y 14 Sur, Colonia San Manuel, Edificio CCO4-211, Ciudad Universitaria, C.P. 72570, Puebla, Puebla. México.",
-  classesStatus: "Próximo periodo de clases por confirmar — síguenos en redes para el anuncio oficial.",
+  classesStatus:
+    "Próximo periodo de clases por confirmar — síguenos en redes para el anuncio oficial.",
   socials: [
     {
       name: "Instagram",

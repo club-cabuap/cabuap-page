@@ -25,8 +25,9 @@ export default function NotFound() {
                 </p>
                 <h1 id="nf-h">Esta página no existe</h1>
                 <p className="hero__lead">
-                  La dirección está mal escrita o la página cambió de lugar. Vuelve al inicio o sigue con
-                  los recursos del club; el boletín y los eventos están en la barra de arriba.
+                  La dirección está mal escrita o la página cambió de lugar. Vuelve al inicio o
+                  sigue con los recursos del club; el boletín y los eventos están en la barra de
+                  arriba.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="/">

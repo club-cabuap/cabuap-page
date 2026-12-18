@@ -39,11 +39,21 @@ export function EventActions({ event, pastAtBuild, note }: EventActionsProps) {
   return (
     <div className="btn-row">
       {event.registrationUrl && (
-        <a className="btn btn--primary" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btn--primary"
+          href={event.registrationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {event.registrationLabel ?? "Registrarse"}
         </a>
       )}
-      <a className="btn btn--secondary" href={buildGoogleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">
+      <a
+        className="btn btn--secondary"
+        href={buildGoogleCalendarUrl(event)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Agregar a Google Calendar
       </a>
       <button type="button" className="btn btn--secondary" onClick={() => downloadIcsFile(event)}>

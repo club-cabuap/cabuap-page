@@ -25,24 +25,40 @@ const JUDGE: Record<string, { initials: string; tone: number }> = {
 const topicKey = (tema: string) => {
   const week = /^Semana (\d+)/.exec(tema);
   if (week) return `S${week[1]}`;
-  return tema.replace(/^Práctica /, "").split(/[:(]/)[0].trim().split(" ").slice(0, 1).join(" ");
+  return tema
+    .replace(/^Práctica /, "")
+    .split(/[:(]/)[0]
+    .trim()
+    .split(" ")
+    .slice(0, 1)
+    .join(" ");
 };
 
 /**
  * window: la lista del problemset. Todas las filas se escriben «Pendiente»; el kit deja la primera
  * (A+B) en Accepted y la segunda (Watermelon, el enunciado abierto al lado) seleccionada y «En juez».
  */
-export function problemsetWindow(problems: ProblemItem[], side: { label: string; count: number }[]) {
+export function problemsetWindow(
+  problems: ProblemItem[],
+  side: { label: string; count: number }[],
+) {
   const rows = problems
     .map((p) => {
-      const judge = JUDGE[p.plataforma] ?? { initials: p.plataforma.slice(0, 2).toUpperCase(), tone: 1 };
+      const judge = JUDGE[p.plataforma] ?? {
+        initials: p.plataforma.slice(0, 2).toUpperCase(),
+        tone: 1,
+      };
       const status = '<span class="ui-win__st" data-st>Pendiente</span>';
       return `<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="${judge.tone}">${judge.initials}</span><span class="ui-win__who">${esc(p.plataforma)}</span><span class="ui-win__sub">${esc(p.nombre)}</span>${status}<span class="ui-win__age">${esc(topicKey(p.tema))}</span></li>`;
     })
     .join("\n");
-  const navIcon = '<svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3z"/><path d="M5.5 6.5h5M5.5 9.5h3"/></svg>';
+  const navIcon =
+    '<svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3z"/><path d="M5.5 6.5h5M5.5 9.5h3"/></svg>';
   const items = side
-    .map((w, i) => `<span class="ui-win__nav${i === 0 ? " is-on" : ""}">${navIcon}${esc(w.label)}<em>${w.count}</em></span>`)
+    .map(
+      (w, i) =>
+        `<span class="ui-win__nav${i === 0 ? " is-on" : ""}">${navIcon}${esc(w.label)}<em>${w.count}</em></span>`,
+    )
     .join("");
   return `<div class="ui ui-panel ui-win" data-ui="window" data-open="Pendiente" data-work="En juez" data-done="Accepted">
   <div class="ui-win__bar">
@@ -123,7 +139,10 @@ export const CONTEST_NOTIFY = `<div class="ui ui-notify" data-ui="notify">
 /** checklist: el temario de las diapositivas del club */
 export function syllabusChecklist(topics: string[], done: number) {
   const items = topics
-    .map((t, i) => `<li class="ui-check${i < done ? " is-done" : ""}"><span class="ui-check__box">${CHECK}</span><span class="ui-check__label">${esc(t)}</span></li>`)
+    .map(
+      (t, i) =>
+        `<li class="ui-check${i < done ? " is-done" : ""}"><span class="ui-check__box">${CHECK}</span><span class="ui-check__label">${esc(t)}</span></li>`,
+    )
     .join("\n    ");
   return `<div class="ui ui-panel ui-checks" data-ui="checklist">
   <div class="ui-checks__head">
@@ -141,10 +160,33 @@ export function syllabusChecklist(topics: string[], done: number) {
 /* ---- calendar: el mes real de un evento (semana de lunes a domingo), su rango de días y hasta tres
    filas fechadas debajo (el evento y las notas del boletín de ese mes) ---- */
 const MONTH_NAMES = [
-  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+  "Enero",
+  "Febrero",
+  "Marzo",
+  "Abril",
+  "Mayo",
+  "Junio",
+  "Julio",
+  "Agosto",
+  "Septiembre",
+  "Octubre",
+  "Noviembre",
+  "Diciembre",
 ];
-const MONTH_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MONTH_SHORT = [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic",
+];
 
 export interface CalendarRow {
   day: number;
@@ -168,7 +210,8 @@ export function monthCalendar(opts: {
   const lead = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7; // lunes = 0
 
   const cells: string[] = [];
-  for (let i = lead; i > 0; i--) cells.push(`<span class="ui-cal__d is-out"><b>${prevDays - i + 1}</b></span>`);
+  for (let i = lead; i > 0; i--)
+    cells.push(`<span class="ui-cal__d is-out"><b>${prevDays - i + 1}</b></span>`);
   for (let d = 1; d <= daysInMonth; d++) {
     const cls = ["ui-cal__d"];
     if (d === start) cls.push("is-start");
@@ -177,7 +220,8 @@ export function monthCalendar(opts: {
     if (mark === d) cls.push("is-mark");
     cells.push(`<span class="${cls.join(" ")}" data-d="${d}"><b>${d}</b></span>`);
   }
-  for (let d = 1; cells.length % 7 !== 0; d++) cells.push(`<span class="ui-cal__d is-out"><b>${d}</b></span>`);
+  for (let d = 1; cells.length % 7 !== 0; d++)
+    cells.push(`<span class="ui-cal__d is-out"><b>${d}</b></span>`);
   const weeks: string[] = [];
   for (let i = 0; i < cells.length; i += 7) weeks.push("      " + cells.slice(i, i + 7).join(""));
 
@@ -189,7 +233,7 @@ export function monthCalendar(opts: {
       (r) => `    <div class="ui-cal__ev" data-ev="${r.day}">
       <span class="ui-cal__date"><b>${r.day}</b><i>${short}</i></span>
       <span class="ui-cal__evtext"><span class="ui-cal__evtitle">${esc(r.title)}</span><span class="ui-cal__evsub">${esc(r.sub)}</span></span>
-    </div>`
+    </div>`,
     )
     .join("\n");
 

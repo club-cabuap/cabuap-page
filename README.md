@@ -50,20 +50,22 @@ npm run build
 El boletín lee automáticamente todos los archivos `.md` dentro de `content/boletin/` (excepto los que empiezan con `_`, como `_TEMPLATE.md`) y los ordena de la fecha más reciente a la más antigua. Además, **Inicio** muestra automáticamente los últimos 3 boletines.
 
 ### Paso 1: Crear el archivo `.md`
-Copia `content/boletin/_TEMPLATE.md` y renómbralo con un *slug* en minúsculas separado por guiones (ese nombre será la URL en `/boletin/<slug>`):
+
+Copia `content/boletin/_TEMPLATE.md` y renómbralo con un _slug_ en minúsculas separado por guiones (ese nombre será la URL en `/boletin/<slug>`):
 
 ```text
 content/boletin/mi-nueva-nota.md
 ```
 
 ### Paso 2: Completar el frontmatter
+
 Al inicio del archivo coloca los metadatos obligatorios:
 
 ```markdown
 ---
 title: "Título de la publicación"
 date: "2026-09-15"
-author: "Nombre del autor"                 # Opcional
+author: "Nombre del autor" # Opcional
 excerpt: "Resumen corto de 1 o 2 líneas para la tarjeta del boletín y SEO."
 tags:
   - Competencias
@@ -95,6 +97,7 @@ El proyecto valida cada entrada al cargar/compilar. Si algo no cumple, el build 
    - Usa encabezados a partir de `##` (`#` se reserva para el título principal de la nota).
 
 ### Paso 3: Verificar y publicar
+
 1. Corre `npm run dev` y revisa la nota en `/boletin` y `/boletin/<tu-slug>`.
 2. Corre `npm run build` para confirmar que pasa la validación.
 3. Crea un commit o abre un Pull Request hacia `main`.

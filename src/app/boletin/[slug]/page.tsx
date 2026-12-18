@@ -27,7 +27,10 @@ const textOf = (n?: HastLike): string =>
 /* el índice de la nota: sus títulos de primer y segundo nivel (# y ##), sin el formato */
 const tocOf = (md: string) =>
   [...md.matchAll(/^#{1,2}\s+(.+)$/gm)].map((m) => {
-    const text = m[1].replace(/[*_`]/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim();
+    const text = m[1]
+      .replace(/[*_`]/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .trim();
     return { text, id: slugify(text) };
   });
 
@@ -109,73 +112,83 @@ export default async function BoletinDetailPage({ params }: PageProps) {
             pantalla» del kit (que aplica a main > section), a 68 caracteres por línea */}
         <article className="note" id="nota" aria-labelledby="note-h">
           <div className="wrap">
-          <div className="grid note__layout">
-          <div className="span-8 note__body">
-            {post.audioUrl && (
-              <div className="note__audio">
-                <BoletinAudioPlayer url={post.audioUrl} title={post.audioTitle} />
+            <div className="grid note__layout">
+              <div className="span-8 note__body">
+                {post.audioUrl && (
+                  <div className="note__audio">
+                    <BoletinAudioPlayer url={post.audioUrl} title={post.audioTitle} />
+                  </div>
+                )}
+
+                {/* Markdown seguro: react-markdown omite el HTML crudo por defecto */}
+                <div className="prose">
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{
+                      h1: ({ node, children }) => (
+                        <h2 id={slugify(textOf(node as HastLike))}>{children}</h2>
+                      ),
+                      h2: ({ node, children }) => (
+                        <h2 id={slugify(textOf(node as HastLike))}>{children}</h2>
+                      ),
+                      /* un renglón que es solo un enlace (sin texto alrededor) se marca para darle 44px */
+                      li: ({ node, children }) => {
+                        const kids = (node?.children ?? []).filter(
+                          (c) => !(c.type === "text" && !c.value.trim()),
+                        );
+                        const onlyLink =
+                          kids.length === 1 &&
+                          kids[0].type === "element" &&
+                          kids[0].tagName === "a";
+                        return <li className={onlyLink ? "prose__link" : undefined}>{children}</li>;
+                      },
+                      a: ({ href, children }) => (
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {children}
+                        </a>
+                      ),
+                      img: ({ src, alt }) => (
+                        <img
+                          src={typeof src === "string" ? src : ""}
+                          alt={alt ?? ""}
+                          loading="lazy"
+                        />
+                      ),
+                    }}
+                  >
+                    {post.content}
+                  </ReactMarkdown>
+                </div>
               </div>
-            )}
 
-            {/* Markdown seguro: react-markdown omite el HTML crudo por defecto */}
-            <div className="prose">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  h1: ({ node, children }) => <h2 id={slugify(textOf(node as HastLike))}>{children}</h2>,
-                  h2: ({ node, children }) => <h2 id={slugify(textOf(node as HastLike))}>{children}</h2>,
-                  /* un renglón que es solo un enlace (sin texto alrededor) se marca para darle 44px */
-                  li: ({ node, children }) => {
-                    const kids = (node?.children ?? []).filter(
-                      (c) => !(c.type === "text" && !c.value.trim()),
-                    );
-                    const onlyLink =
-                      kids.length === 1 && kids[0].type === "element" && kids[0].tagName === "a";
-                    return <li className={onlyLink ? "prose__link" : undefined}>{children}</li>;
-                  },
-                  a: ({ href, children }) => (
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      {children}
-                    </a>
-                  ),
-                  img: ({ src, alt }) => (
-                    <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" />
-                  ),
-                }}
-              >
-                {post.content}
-              </ReactMarkdown>
+              {/* en computadora la columna derecha lleva el índice de la nota, fijo mientras se lee */}
+              <aside className="span-3 start-10 note__aside" aria-label="En esta nota">
+                {toc.length > 0 && (
+                  <nav className="stack-3">
+                    <p className="t-label">En esta nota</p>
+                    <ol className="note__toc">
+                      {toc.map((h) => (
+                        <li key={h.id}>
+                          <a href={`#${h.id}`}>{h.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+                <div className="stack-3">
+                  <p className="t-label">Etiquetas</p>
+                  <ul className="note__tags">
+                    {post.tags.map((tag) => (
+                      <li key={tag}>
+                        <Link className="pill" href={`/boletin?tag=${encodeURIComponent(tag)}`}>
+                          {tag}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </aside>
             </div>
-          </div>
-
-          {/* en computadora la columna derecha lleva el índice de la nota, fijo mientras se lee */}
-          <aside className="span-3 start-10 note__aside" aria-label="En esta nota">
-            {toc.length > 0 && (
-              <nav className="stack-3">
-                <p className="t-label">En esta nota</p>
-                <ol className="note__toc">
-                  {toc.map((h) => (
-                    <li key={h.id}>
-                      <a href={`#${h.id}`}>{h.text}</a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-            <div className="stack-3">
-              <p className="t-label">Etiquetas</p>
-              <ul className="note__tags">
-                {post.tags.map((tag) => (
-                  <li key={tag}>
-                    <Link className="pill" href={`/boletin?tag=${encodeURIComponent(tag)}`}>
-                      {tag}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-          </div>
           </div>
 
           <footer className="wrap note__end stack-4">

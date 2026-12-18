@@ -1,17 +1,8 @@
-export const EVENT_TYPES = [
-  "Concurso",
-  "Sesión",
-  "Taller",
-  "Comunidad",
-] as const;
+export const EVENT_TYPES = ["Concurso", "Sesión", "Taller", "Comunidad"] as const;
 
 export type EventType = (typeof EVENT_TYPES)[number];
 
-export const EVENT_MODALITIES = [
-  "Presencial",
-  "En línea",
-  "Híbrido",
-] as const;
+export const EVENT_MODALITIES = ["Presencial", "En línea", "Híbrido"] as const;
 
 export type EventModality = (typeof EVENT_MODALITIES)[number];
 
@@ -104,7 +95,7 @@ export function formatEventTimeRange(startTime: string, endTime?: string): strin
  * Si no se especifica endTime, asume una duración de 1 hora para los calendarios.
  */
 export function toEventIsoRange(
-  event: Pick<ClubEvent, "date" | "endDate" | "startTime" | "endTime">
+  event: Pick<ClubEvent, "date" | "endDate" | "startTime" | "endTime">,
 ): {
   startIso: string;
   endIso: string;

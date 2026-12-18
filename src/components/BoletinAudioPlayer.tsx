@@ -149,14 +149,44 @@ export function BoletinAudioPlayer({ url, title }: BoletinAudioPlayerProps) {
 }
 
 const PlayIcon = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L7.4 3.7a.6.6 0 0 0-.9.5Z" fill="currentColor" /></svg>
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <path
+      d="M6.5 4.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L7.4 3.7a.6.6 0 0 0-.9.5Z"
+      fill="currentColor"
+    />
+  </svg>
 );
 const PauseIcon = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor" /><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor" /></svg>
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor" />
+    <rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor" />
+  </svg>
 );
 const VolumeIcon = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3Z" /><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6" /></svg>
+  <svg
+    viewBox="0 0 20 20"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" />
+    <path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6" />
+  </svg>
 );
 const MuteIcon = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8v4h3l4 3.5v-11L6 8H3Z" /><path d="m13.5 8 4 4m0-4-4 4" /></svg>
+  <svg
+    viewBox="0 0 20 20"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M3 8v4h3l4 3.5v-11L6 8H3Z" />
+    <path d="m13.5 8 4 4m0-4-4 4" />
+  </svg>
 );

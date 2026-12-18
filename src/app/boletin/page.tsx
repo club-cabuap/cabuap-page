@@ -16,8 +16,18 @@ const css = (vars: Record<string, string>) => vars as CSSProperties;
 
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const MONTHS_LONG = [
-  "enero", "febrero", "marzo", "abril", "mayo", "junio",
-  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
 ];
 /** "2026-11-27" -> "27 nov 2026" */
 const shortDate = (iso: string) => {
@@ -31,7 +41,10 @@ export default function BoletinPage() {
     ...p,
     /* ancho, alto y srcSet de la miniatura, leídos al compilar: el listado es de cliente y no lee archivos */
     thumbnailAttrs: p.thumbnail
-      ? responsiveAttrs(p.thumbnail, "(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 33vw, 400px")
+      ? responsiveAttrs(
+          p.thumbnail,
+          "(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 33vw, 400px",
+        )
       : undefined,
   }));
   /* la nota destacada: la más reciente con una foto que llene el marco sin estirarse */
@@ -43,7 +56,9 @@ export default function BoletinPage() {
     : undefined;
   const heroPhoto = bodyPhoto && !isNarrowPhoto(bodyPhoto) ? bodyPhoto : featured?.thumbnail;
   const first = posts[posts.length - 1];
-  const since = first ? `${MONTHS_LONG[Number(first.date.slice(5, 7)) - 1]} de ${first.date.slice(0, 4)}` : "";
+  const since = first
+    ? `${MONTHS_LONG[Number(first.date.slice(5, 7)) - 1]} de ${first.date.slice(0, 4)}`
+    : "";
 
   return (
     <>

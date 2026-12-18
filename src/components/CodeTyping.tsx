@@ -63,7 +63,9 @@ for (let i = TYPED_FROM; i < LINES.length; i++) {
   acc += LINES[i].text.length + 1;
 }
 const TOTAL = acc - 1;
-const TYPED = LINES.slice(TYPED_FROM).map((l) => l.text).join("\n");
+const TYPED = LINES.slice(TYPED_FROM)
+  .map((l) => l.text)
+  .join("\n");
 
 /* los tokens de una línea recortados a sus primeros n caracteres */
 function cut(toks: Tok[], n: number): Tok[] {
@@ -156,7 +158,9 @@ export function CodeTyping() {
             type="button"
             className="code-typing__pause"
             aria-pressed={paused}
-            aria-label={paused ? "Reanudar la animación del código" : "Pausar la animación del código"}
+            aria-label={
+              paused ? "Reanudar la animación del código" : "Pausar la animación del código"
+            }
             onClick={() => setPaused((p) => !p)}
           >
             {paused ? (

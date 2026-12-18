@@ -13,7 +13,13 @@ const ITEMS_PER_PAGE = 6;
 interface BoletinFeedProps {
   /* thumbnailAttrs: src, srcSet, ancho y alto de la foto, leídos al compilar (lib/image-size, solo servidor) */
   posts: (BoletinPostSummary & {
-    thumbnailAttrs?: { src: string; srcSet?: string; sizes?: string; width?: number; height?: number };
+    thumbnailAttrs?: {
+      src: string;
+      srcSet?: string;
+      sizes?: string;
+      width?: number;
+      height?: number;
+    };
   })[];
 }
 

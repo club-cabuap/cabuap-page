@@ -1,11 +1,5 @@
 export type JudgePlatform =
-  | "Codeforces"
-  | "omegaUp"
-  | "CSES"
-  | "LeetCode"
-  | "HackerRank"
-  | "Aizu"
-  | "SPOJ";
+  "Codeforces" | "omegaUp" | "CSES" | "LeetCode" | "HackerRank" | "Aizu" | "SPOJ";
 
 export interface ProblemItem {
   id: string;

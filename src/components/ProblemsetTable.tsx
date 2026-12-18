@@ -114,7 +114,10 @@ export function ProblemsetTable() {
   const solvedCount = solvedIds.filter((id) => OFFICIAL_PROBLEMSET.some((p) => p.id === id)).length;
   const percent = Math.round((solvedCount / total) * 100);
   const filtering =
-    search.trim() !== "" || topicFilter !== "Todos" || platformFilter !== "Todos" || statusFilter !== "Todos";
+    search.trim() !== "" ||
+    topicFilter !== "Todos" ||
+    platformFilter !== "Todos" ||
+    statusFilter !== "Todos";
 
   return (
     /* .ui: es la interfaz del club (la receta app-frame del kit), no un dibujo */
@@ -142,7 +145,12 @@ export function ProblemsetTable() {
             Reiniciar mi avance
           </button>
         )}
-        <a className="btn btn--secondary pset__sheet" href={OFFICIAL_PROBLEMSET_SHEET_URL} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btn--secondary pset__sheet"
+          href={OFFICIAL_PROBLEMSET_SHEET_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Abrir la hoja en Google Sheets
         </a>
       </div>
@@ -184,7 +192,10 @@ export function ProblemsetTable() {
         </label>
         <label className="pset__field">
           <span>Estado</span>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+          >
             <option value="Todos">Todos</option>
             <option value="Pendientes">Pendientes</option>
             <option value="Resueltos">Resueltos</option>

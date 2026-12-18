@@ -60,34 +60,19 @@ export const SLIDES_RESOURCES: SlideResource[] = [
   {
     id: "slides-intro-general",
     title: "Introducción a la Programación Competitiva (General)",
-    topics: [
-      "¿Qué es el ICPC?",
-      "Lenguajes",
-      "Evaluadores y banderas",
-      "Temario y bibliografía",
-    ],
+    topics: ["¿Qué es el ICPC?", "Lenguajes", "Evaluadores y banderas", "Temario y bibliografía"],
     fileUrl: "/diapositivas/Introducción1_organized.pdf",
   },
   {
     id: "slides-clase-1",
     title: "Clase 1: Introducción a la Programación Competitiva",
-    topics: [
-      "Propósito e internships",
-      "Torneos CABUAP",
-      "Plataformas",
-      "Ruta de aprendizaje",
-    ],
+    topics: ["Propósito e internships", "Torneos CABUAP", "Plataformas", "Ruta de aprendizaje"],
     fileUrl: "/diapositivas/Clase 1.pdf",
   },
   {
     id: "slides-clase-2",
     title: "Clase 2: Introducción a C++",
-    topics: [
-      "Tipos de datos y overflow",
-      "Fast I/O",
-      "Operadores y bits",
-      "Condicionales y loops",
-    ],
+    topics: ["Tipos de datos y overflow", "Fast I/O", "Operadores y bits", "Condicionales y loops"],
     fileUrl: "/diapositivas/Clase 2.pdf",
   },
   {
@@ -116,12 +101,7 @@ export const SLIDES_RESOURCES: SlideResource[] = [
   {
     id: "slides-stl-map-set",
     title: "STL: Mapas, Set y Range-Based For",
-    topics: [
-      "<map> y <unordered_map>",
-      "<set>",
-      "count, insert, erase",
-      "Range-based for loop",
-    ],
+    topics: ["<map> y <unordered_map>", "<set>", "count, insert, erase", "Range-based for loop"],
     fileUrl: "/diapositivas/Mapas_Ordenamientos_Y_2_Punteros.pdf",
   },
 ];
@@ -217,7 +197,8 @@ export const PLATFORMS = [
   },
   {
     name: "AtCoder",
-    description: "Concursos semanales muy bien diseñados (ABC, ARC, AGC) ideales para mejorar lógica y matemáticas.",
+    description:
+      "Concursos semanales muy bien diseñados (ABC, ARC, AGC) ideales para mejorar lógica y matemáticas.",
     url: "https://atcoder.jp/",
   },
   {

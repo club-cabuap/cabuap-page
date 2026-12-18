@@ -23,7 +23,9 @@ export function Footer() {
     GitHub: { src: "/assets/icons/github.svg", cls: "ic-ink" },
     WhatsApp: { src: "/assets/icons/whatsapp.svg" },
   };
-  const socials = SITE_CONFIG.socials.filter((s) => !("pending" in s && s.pending) && s.name !== "Discord");
+  const socials = SITE_CONFIG.socials.filter(
+    (s) => !("pending" in s && s.pending) && s.name !== "Discord",
+  );
 
   return (
     <footer className="footer closing" id="contact" aria-labelledby="close-h">
@@ -33,7 +35,11 @@ export function Footer() {
             <h2 id="close-h">Entra al Discord del club</h2>
             <p>Ahí anunciamos las clases, las convocatorias y los equipos de cada concurso.</p>
           </div>
-          <a className="btn btn--primary btn--xl btn--wide" href={DISCORD_URL} rel="noopener noreferrer">
+          <a
+            className="btn btn--primary btn--xl btn--wide"
+            href={DISCORD_URL}
+            rel="noopener noreferrer"
+          >
             Únete al Discord
             <Arrow />
           </a>
@@ -66,16 +72,26 @@ export function Footer() {
             <div className="span-2 footer__col">
               <h3>Recursos</h3>
               <ul>
-                <li><a href="/recursos#problemset">Problemset</a></li>
-                <li><a href="/recursos#clases">Clases grabadas</a></li>
-                <li><a href="/recursos#diapositivas">Diapositivas</a></li>
-                <li><a href="/recursos#bibliografia">Bibliografía</a></li>
+                <li>
+                  <a href="/recursos#problemset">Problemset</a>
+                </li>
+                <li>
+                  <a href="/recursos#clases">Clases grabadas</a>
+                </li>
+                <li>
+                  <a href="/recursos#diapositivas">Diapositivas</a>
+                </li>
+                <li>
+                  <a href="/recursos#bibliografia">Bibliografía</a>
+                </li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Boletín</h3>
               <ul>
-                <li><a href="/boletin">Todas las notas</a></li>
+                <li>
+                  <a href="/boletin">Todas las notas</a>
+                </li>
                 {latest && (
                   <li>
                     <a href={`/boletin/${latest.slug}`}>Nota más reciente</a>
@@ -86,8 +102,12 @@ export function Footer() {
             <div className="span-2 footer__col">
               <h3>Eventos</h3>
               <ul>
-                <li><a href="/eventos">Calendario</a></li>
-                <li><a href="/recursos#competencias">Concursos</a></li>
+                <li>
+                  <a href="/eventos">Calendario</a>
+                </li>
+                <li>
+                  <a href="/recursos#competencias">Concursos</a>
+                </li>
               </ul>
             </div>
             <div className="span-2 footer__col">
@@ -98,9 +118,22 @@ export function Footer() {
                   const icon = SOCIAL_ICON[s.name];
                   return (
                     <li key={s.name}>
-                      <a className="footer__social" href={s.href} rel="noopener noreferrer" aria-label={s.name} title={s.name}>
+                      <a
+                        className="footer__social"
+                        href={s.href}
+                        rel="noopener noreferrer"
+                        aria-label={s.name}
+                        title={s.name}
+                      >
                         {icon ? (
-                          <img className={`ic ic-24 ${icon.cls ?? ""}`} src={icon.src} alt="" width={24} height={icon.h ?? 24} loading="lazy" />
+                          <img
+                            className={`ic ic-24 ${icon.cls ?? ""}`}
+                            src={icon.src}
+                            alt=""
+                            width={24}
+                            height={icon.h ?? 24}
+                            loading="lazy"
+                          />
                         ) : (
                           s.name
                         )}
@@ -112,7 +145,9 @@ export function Footer() {
             </div>
           </div>
           <div className="footer__legal">
-            <span>&copy; {new Date().getFullYear()} {SITE_CONFIG.fullName}</span>
+            <span>
+              &copy; {new Date().getFullYear()} {SITE_CONFIG.fullName}
+            </span>
             <span>Los logos de jueces, concursos y redes son marcas de sus dueños</span>
           </div>
         </div>
