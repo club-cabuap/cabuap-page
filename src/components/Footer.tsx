@@ -33,7 +33,7 @@ export function Footer() {
         <div className="closing__cta close--type">
           <div className="section-head">
             <h2 id="close-h">Entra al Discord del club</h2>
-            <p>Ahí anunciamos las clases, las convocatorias y los equipos de cada concurso.</p>
+            <p>Ahí impartimos las clases, charlamos, damos consejos y practicamos.</p>
           </div>
           <a
             className="btn btn--primary btn--xl btn--wide"
