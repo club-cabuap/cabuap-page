@@ -508,11 +508,12 @@ html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
 #hero-h { font-size: clamp(36px, 2vw + 27px, 56px); line-height: 1.06; letter-spacing: -0.025em; }
 #hero-h + .hero__lead { font-size: clamp(17px, 0.3vw + 14px, 19px); line-height: 1.55; }
 .brand-red { color: #c81018; }
-/* el amarillo del logo (#f8a820) no se lee sobre el fondo claro: el mismo tono, más oscuro (3:1) */
-.brand-yellow { color: #ad6f00; }
-.brand-blue { color: #102848; }
+/* el amarillo y el azul del logo, en los dos modos; el azul marino casi no se ve sobre el fondo de
+   noche (1.4:1), así que en modo noche BUAP va en un azul claro */
+.brand-yellow { color: #f6a81f; }
+.brand-blue { color: #112f49; }
 html[data-theme="dark"] .brand-red { color: #ef4a4f; }
-html[data-theme="dark"] .brand-yellow { color: #f8a820; }
+html[data-theme="dark"] .brand-yellow { color: #f6a81f; }
 html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
 
 /* ---- inicio: el carrusel de fotos del boletín en el héroe ---- */
