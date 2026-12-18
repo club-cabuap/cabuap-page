@@ -1,0 +1,5 @@
+# Commits de solo formato que `git blame` debe saltarse.
+# GitHub los lee solo; en local: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: aplica Prettier a todo el código
+bfac0545606938a245e9a965b35a1b47ae9ce351
