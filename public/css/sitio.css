@@ -575,3 +575,21 @@ html[data-buttons] .btn.btn--discord:hover { background: #4752c4; }
 html[data-buttons] .btn.btn--discord::after { content: none; display: none; }
 .ic-discord { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
 
+/* ---------------------------------------------------------------- botones de WhatsApp
+   "Únete al WhatsApp" va junto al de Discord y resalta igual: el verde de WhatsApp (#25D366) con texto
+   casi negro (#0b141a, 9.8:1), como en whatsapp.com; el blanco sobre ese verde no llega a 2:1. */
+html[data-buttons] .btn.btn--whatsapp { background: #25d366; color: #0b141a; }
+html[data-buttons] .btn.btn--whatsapp:hover { background: #1ebe5a; }
+html[data-buttons] .btn.btn--whatsapp::after { content: none; display: none; }
+.ic-whatsapp { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
+
+/* en la barra, de 1023px para abajo solo cabe un botón junto al menú: el de WhatsApp se ve al abrirlo */
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions > .btn--whatsapp { display: none; }
+}
+/* de 1024 a 1099px los dos botones y los enlaces apenas caben (a 1024 faltan 15px y la flecha de
+   Boletín se encoge a nada): los botones van un poco más juntos y con menos relleno */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .nav__actions { gap: var(--s-3); }
+  .nav__actions .btn { padding-inline: var(--s-4); }
+}

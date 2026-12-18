@@ -1,7 +1,8 @@
 import { getLatestBoletinPosts } from "@/lib/boletin";
 import { formatBoletinDate } from "@/types/boletin";
 import { DiscordIcon } from "@/components/DiscordIcon";
-import { DISCORD_URL } from "@/data/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { sizeAttrs } from "@/lib/image-size";
 
@@ -113,6 +114,14 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
           <a className="btn btn--primary btn--discord" href={DISCORD_URL} rel="noopener noreferrer">
             <DiscordIcon />
             Únete al Discord
+          </a>
+          <a
+            className="btn btn--primary btn--whatsapp"
+            href={WHATSAPP_URL}
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon />
+            Únete al WhatsApp
           </a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">

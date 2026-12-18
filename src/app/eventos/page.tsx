@@ -8,7 +8,8 @@ import { getAllBoletinSummaries } from "@/lib/boletin";
 import { monthCalendar } from "@/lib/fragments";
 import { sizeAttrs } from "@/lib/image-size";
 import { DiscordIcon } from "@/components/DiscordIcon";
-import { DISCORD_URL } from "@/data/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/site";
 import { formatEventDateRangeEs, toEventIsoRange, type ClubEvent } from "@/types/eventos";
 
 export const metadata: Metadata = {
@@ -100,6 +101,14 @@ export default function EventosPage() {
                   >
                     <DiscordIcon />
                     Únete al Discord
+                  </a>
+                  <a
+                    className="btn btn--primary btn--whatsapp"
+                    href={WHATSAPP_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon />
+                    Únete al WhatsApp
                   </a>
                   {latest && (
                     <a className="btn btn--secondary" href={`#${latest.id}`}>

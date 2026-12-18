@@ -4,7 +4,8 @@ import { CodeTyping } from "@/components/CodeTyping";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { Footer } from "@/components/Footer";
 import { DiscordIcon } from "@/components/DiscordIcon";
-import { DISCORD_URL } from "@/data/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 import { YOUTUBE_CLASSES } from "@/data/recursos";
 import { imageSize, isNarrowPhoto, responsiveAttrs, sizeAttrs } from "@/lib/image-size";
@@ -121,6 +122,14 @@ export default function HomePage() {
                   >
                     <DiscordIcon />
                     Únete al Discord
+                  </a>
+                  <a
+                    className="btn btn--primary btn--whatsapp"
+                    href={WHATSAPP_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon />
+                    Únete al WhatsApp
                   </a>
                   <a className="btn btn--secondary" href="/recursos#problemset">
                     Ver problemas

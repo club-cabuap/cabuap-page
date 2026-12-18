@@ -19,6 +19,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3
 /** La acción principal del sitio: entrar al servidor de Discord del club. */
 export const DISCORD_URL = "https://discord.gg/6CqnkJkjnA";
 
+/** El grupo de WhatsApp del club; va junto al botón de Discord. */
+export const WHATSAPP_URL = "https://chat.whatsapp.com/JJJSoFFZFSx2GtAD5cirRz";
+
 export const SITE_CONFIG = {
   shortName: "CABUAP",
   fullName: "Club de Algoritmia BUAP",
@@ -58,9 +61,8 @@ export const SITE_CONFIG = {
     },
     {
       name: "WhatsApp",
-      href: "#whatsapp-pendiente",
-      handle: "Comunidad (próximamente)",
-      pending: true,
+      href: WHATSAPP_URL,
+      handle: "Grupo de WhatsApp del club",
     },
   ] satisfies SocialLink[],
   navLinks: [

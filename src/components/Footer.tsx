@@ -40,7 +40,7 @@ export function Footer() {
         </div>
         <div className="closing__links">
           <div className="grid">
-            <div className="span-4 stack-4">
+            <div className="span-3 stack-4">
               <a className="nav__logo" href="/">
                 {/* el logo a color en modo claro y el amarillo en modo noche (archivos del club, sin redibujar) */}
                 <img
@@ -104,7 +104,7 @@ export function Footer() {
                 </li>
               </ul>
             </div>
-            <div className="span-2 footer__col">
+            <div className="span-3 footer__col">
               <h3>Comunidad</h3>
               {/* el ícono real de cada red (archivos de Simple Icons en /assets/icons), con su nombre para lectores de pantalla */}
               <ul className="footer__socials">
