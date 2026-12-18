@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 /*
  * La foto del inicio como carrusel: una foto por nota del boletín, de la más reciente a la más
@@ -29,25 +29,27 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [auto, setAuto] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- «reducir movimiento» solo se conoce en el navegador; el HTML estático sale quieto
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(true);
   }, []);
 
   const running = auto && !paused && !hold && slides.length > 1;
 
+  /* la foto activa anterior: se actualiza durante el render, en el mismo paso en que cambia la
+     activa (https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes) */
+  const [move, setMove] = useState({ from: current, to: current });
+  if (move.to !== current) setMove({ from: move.to, to: current });
+
   /* posición de cada foto respecto a la activa: 0 al centro, 1 a la derecha, n-1 a la izquierda.
      La que pasa de la izquierda a la derecha (da la vuelta) entra por la derecha con un fundido
      en vez de cruzar por detrás de la del centro. */
   const n = slides.length;
-  const prevCurrent = useRef(current);
   const wrapped = new Set<number>();
   slides.forEach((_, k) => {
-    const before = (k - prevCurrent.current + n) % n;
+    const before = (k - move.from + n) % n;
     const now = (k - current + n) % n;
     if (before === n - 1 && now !== 0 && now !== n - 1 && n > 2) wrapped.add(k);
   });
-  useEffect(() => {
-    prevCurrent.current = current;
-  }, [current]);
   const place = (k: number) => {
     const rel = (k - current + n) % n;
     const pos = rel === 0 ? "is-on" : rel === 1 ? "is-next" : rel === n - 1 ? "is-prev" : "is-off";
@@ -77,7 +79,6 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       }}
     >
       {slides.map((slide, k) => (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           key={slide.img.src}
           {...slide.img}

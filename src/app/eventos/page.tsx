@@ -72,11 +72,14 @@ function Description({ text }: { text: string }) {
   );
 }
 
+/* la hora del build: la página es estática, así que se toma una vez al compilar y no en cada render
+   (EventActions la vuelve a calcular en el navegador) */
+const BUILT_AT = Date.now();
+
 export default function EventosPage() {
   const events = getAllEvents();
   const notes = getAllBoletinSummaries();
   const latest = events[0];
-  const builtAt = Date.now();
 
   return (
     <>
@@ -150,7 +153,7 @@ export default function EventosPage() {
             { day: d, title: ev.title, sub: `${placeName(ev.location)} · ${timeRange(ev)}` },
             ...sameMonth.map((n) => ({ day: Number(n.date.slice(8)), title: n.title, sub: n.tags.join(", ") })),
           ];
-          const pastAtBuild = builtAt > new Date(toEventIsoRange(ev).endIso).getTime();
+          const pastAtBuild = BUILT_AT > new Date(toEventIsoRange(ev).endIso).getTime();
 
           return (
             <section className="section event" id={ev.id} aria-labelledby={`${ev.id}-h`} style={css({ "--hm": "2" })} key={ev.id}>

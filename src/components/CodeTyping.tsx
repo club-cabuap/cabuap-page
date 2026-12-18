@@ -93,6 +93,7 @@ export function CodeTyping() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- «reducir movimiento» solo se conoce en el navegador; el HTML estático sale quieto
     setStill(false);
     setPos(0);
     setPhase("typing");

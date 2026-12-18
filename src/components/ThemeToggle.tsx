@@ -22,6 +22,7 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- el modo lo fija el script del <head>; el HTML estático no lo conoce
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
 

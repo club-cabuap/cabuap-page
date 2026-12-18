@@ -31,6 +31,7 @@ export function BoletinFeed({ posts }: BoletinFeedProps) {
      estático (sin useSearchParams, que obliga a renderizarlo solo en el cliente) */
   useEffect(() => {
     const tag = new URLSearchParams(window.location.search).get("tag");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- ?tag= solo existe en el navegador (ver arriba)
     if (tag && BOLETIN_TAGS.includes(tag as BoletinTag)) setSelectedTag(tag as BoletinTag);
   }, []);
 

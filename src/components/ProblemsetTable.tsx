@@ -41,6 +41,7 @@ export function ProblemsetTable() {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage solo existe en el navegador; el HTML estático sale sin avance
         if (Array.isArray(parsed)) setSolvedIds(parsed);
       }
     } catch {

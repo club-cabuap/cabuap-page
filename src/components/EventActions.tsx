@@ -22,6 +22,7 @@ export function EventActions({ event, pastAtBuild, note }: EventActionsProps) {
 
   useEffect(() => {
     const { endIso } = toEventIsoRange(event);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- la hora real solo se conoce en el navegador; la página es de la hora del build
     setPast(Date.now() > new Date(endIso).getTime());
   }, [event]);
 
