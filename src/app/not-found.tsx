@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 /*
   La página 404: se muestra con cualquier dirección que no existe y con notFound() (una nota del
-  boletín que no está). Usa el héroe de texto del sitio y lleva a las tres secciones.
+  boletín que no está). Usa el héroe de texto del sitio, con el inicio y los recursos como salidas.
 */
 export default function NotFound() {
   return (
@@ -26,7 +26,7 @@ export default function NotFound() {
                 <h1 id="nf-h">Esta página no existe</h1>
                 <p className="hero__lead">
                   La dirección está mal escrita o la página cambió de lugar. Vuelve al inicio o sigue con
-                  los recursos, el boletín o los eventos del club.
+                  los recursos del club; el boletín y los eventos están en la barra de arriba.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="/">
@@ -34,12 +34,6 @@ export default function NotFound() {
                   </a>
                   <a className="btn btn--secondary" href="/recursos">
                     Ver los recursos
-                  </a>
-                  <a className="link" href="/boletin">
-                    Boletín
-                  </a>
-                  <a className="link" href="/eventos">
-                    Eventos
                   </a>
                 </div>
               </div>
