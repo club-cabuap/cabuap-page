@@ -1,0 +1,17 @@
+# Se genera o se instala
+.next/
+out/
+build/
+node_modules/
+package-lock.json
+next-env.d.ts
+
+# El kit de taste-skill se copia sin cambios (docs/adr/0001) y el CSS del sitio va junto a él
+public/
+
+# Las notas del boletín las escribe el club a mano: Prettier no debe reacomodarlas
+content/
+
+# Herramientas de diseño locales
+.taste-skill/
+shots/
