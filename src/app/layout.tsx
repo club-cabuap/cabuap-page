@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { KitScripts } from "@/components/KitScripts";
-import { SITE_CONFIG } from "@/data/site";
+import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 
 /*
@@ -14,9 +14,6 @@ import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
 
 const TITLE = "CABUAP: club de programación competitiva de la BUAP";
 const DESCRIPTION = `Clases en C++, un problemset de ${OFFICIAL_PROBLEMSET.length} problemas y concursos interclubes para llegar preparados al ICPC desde la Facultad de Ciencias de la Computación.`;
-
-/* El dominio definitivo del sitio aún no existe: se toma de NEXT_PUBLIC_SITE_URL al publicar. */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

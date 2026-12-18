@@ -6,6 +6,13 @@ export interface SocialLink {
   pending?: boolean;
 }
 
+/**
+ * La dirección pública del sitio, sin "/" al final. Se toma de NEXT_PUBLIC_SITE_URL al compilar (en
+ * el hosting debe apuntar al dominio real): la usan las vistas previas al compartir, el sitemap y
+ * robots.txt. Sin ella, todo apunta a localhost.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+
 /** La acción principal del sitio: entrar al servidor de Discord del club. */
 export const DISCORD_URL = "https://discord.gg/6CqnkJkjnA";
 
