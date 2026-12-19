@@ -1,18 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
-import {
-  ArrowRight,
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-  Image as ImageIcon,
-  Search,
-  Tag,
-  User,
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import {
   BOLETIN_TAGS,
   formatBoletinDate,
@@ -20,28 +8,43 @@ import {
   type BoletinTag,
 } from "@/types/boletin";
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE = 6;
 
 interface BoletinFeedProps {
-  posts: BoletinPostSummary[];
+  /* thumbnailAttrs: src, srcSet, ancho y alto de la foto, leídos al compilar (lib/image-size, solo servidor) */
+  posts: (BoletinPostSummary & {
+    thumbnailAttrs?: {
+      src: string;
+      srcSet?: string;
+      sizes?: string;
+      width?: number;
+      height?: number;
+    };
+  })[];
 }
 
+/*
+  El listado del boletín: filtro por etiqueta (también desde ?tag= en la URL), búsqueda en título,
+  resumen y etiquetas, y páginas de seis notas. Cada nota es un mosaico abierto del kit (.tile): su
+  foto arriba y sus palabras sobre el fondo de la página, tres por fila.
+*/
 export function BoletinFeed({ posts }: BoletinFeedProps) {
-  const searchParams = useSearchParams();
-  const initialTagParam = searchParams.get("tag");
-  const validInitialTag = BOLETIN_TAGS.includes(initialTagParam as BoletinTag)
-    ? (initialTagParam as BoletinTag)
-    : "Todas";
-
-  const [selectedTag, setSelectedTag] = useState<BoletinTag | "Todas">(validInitialTag);
+  const [selectedTag, setSelectedTag] = useState<BoletinTag | "Todas">("Todas");
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+
+  /* ?tag= se lee en el navegador después de montar: así el listado completo sale en el HTML
+     estático (sin useSearchParams, que obliga a renderizarlo solo en el cliente) */
+  useEffect(() => {
+    const tag = new URLSearchParams(window.location.search).get("tag");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- ?tag= solo existe en el navegador (ver arriba)
+    if (tag && BOLETIN_TAGS.includes(tag as BoletinTag)) setSelectedTag(tag as BoletinTag);
+  }, []);
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
     return posts.filter((post) => {
-      const matchesTag =
-        selectedTag === "Todas" || post.tags.includes(selectedTag);
+      const matchesTag = selectedTag === "Todas" || post.tags.includes(selectedTag);
       const matchesQuery =
         !q ||
         post.title.toLowerCase().includes(q) ||
@@ -66,201 +69,107 @@ export function BoletinFeed({ posts }: BoletinFeedProps) {
     setCurrentPage(1);
   };
 
-  return (
-    <div>
-      {/* Barra de filtros editorial */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <Tag className="h-3.5 w-3.5 text-[#0B1B3B]" />
-              Etiquetas:
-            </span>
-            <button
-              type="button"
-              onClick={() => handleTagChange("Todas")}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                selectedTag === "Todas"
-                  ? "bg-[#0B1B3B] text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              Todas ({posts.length})
-            </button>
-            {BOLETIN_TAGS.map((tag) => {
-              const count = posts.filter((p) => p.tags.includes(tag)).length;
-              const active = selectedTag === tag;
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => handleTagChange(tag)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? "bg-[#0B1B3B] text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
-                >
-                  {tag} ({count})
-                </button>
-              );
-            })}
-          </div>
+  const countFor = (tag: BoletinTag | "Todas") =>
+    tag === "Todas" ? posts.length : posts.filter((p) => p.tags.includes(tag)).length;
+  /* una etiqueta sin notas no filtra nada: solo sale si es la elegida (por ejemplo, desde ?tag=) */
+  const tags = (["Todas", ...BOLETIN_TAGS] as (BoletinTag | "Todas")[]).filter(
+    (tag) => countFor(tag) > 0 || tag === selectedTag,
+  );
 
-          <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Buscar en el boletín..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0B1B3B] focus:bg-white focus:outline-none"
-            />
-          </div>
+  return (
+    <div className="feed stack-6">
+      <div className="grid feed__bar">
+        <div className="span-8 feed__tags" role="group" aria-label="Filtrar por etiqueta">
+          {tags.map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              className="tab"
+              aria-pressed={selectedTag === tag}
+              onClick={() => handleTagChange(tag)}
+            >
+              {tag} <span className="feed__count">{countFor(tag)}</span>
+            </button>
+          ))}
         </div>
+        <label className="field span-4 feed__search">
+          Buscar en el boletín
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => handleQueryChange(e.target.value)}
+            placeholder="Título, tema o etiqueta"
+          />
+        </label>
       </div>
 
-      {/* Grid de tarjetas alimentadas 100% desde BoletinPostSummary */}
       {pagePosts.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-base font-semibold text-[#0B1B3B]">
-            No encontramos publicaciones con ese filtro.
+        <div className="stack-4 feed__empty">
+          <p>No hay notas del boletín con ese filtro.</p>
+          <p>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => {
+                handleTagChange("Todas");
+                handleQueryChange("");
+              }}
+            >
+              Mostrar todas las notas
+            </button>
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              handleTagChange("Todas");
-              handleQueryChange("");
-            }}
-            className="mt-4 rounded-xl bg-[#0B1B3B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#152D5E]"
-          >
-            Mostrar todas las publicaciones
-          </button>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="grid feed__tiles">
           {pagePosts.map((post) => (
-            <article
-              key={post.slug}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/35 hover:shadow-md"
-            >
-              {/* Miniatura (thumbnail opcional con fallback consistente) */}
-              <Link
-                href={`/boletin/${post.slug}`}
-                className="relative block aspect-video w-full overflow-hidden bg-[#0B1B3B]"
-              >
-                {post.thumbnail ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={post.thumbnail}
-                    alt={post.title}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="bg-tech-grid flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B1B3B] via-[#122752] to-[#1a366d] p-6 text-center text-white">
-                    <ImageIcon className="h-7 w-7 text-[#F5A623]/70" />
-                    <span className="mt-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
-                      {post.tags[0]}
-                    </span>
-                  </div>
+            <a className="tile span-4" href={`/boletin/${post.slug}`} key={post.slug}>
+              <div className="tile__media">
+                {post.thumbnail && (
+                  <img src={post.thumbnail} alt="" {...post.thumbnailAttrs} loading="lazy" />
                 )}
-              </Link>
-
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {post.tags.map((tag) => (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => handleTagChange(tag)}
-                      className="rounded-full bg-[#0B1B3B]/8 px-2.5 py-0.5 text-xs font-semibold text-[#0B1B3B] hover:bg-[#0B1B3B]/15"
-                    >
-                      {tag}
-                    </button>
-                  ))}
-                </div>
-
-                <h2 className="mt-3 text-xl font-bold leading-snug text-[#0B1B3B] group-hover:text-[#C61E24]">
-                  <Link href={`/boletin/${post.slug}`}>{post.title}</Link>
-                </h2>
-
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
-                  {post.excerpt}
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500">
-                    <time
-                      dateTime={post.date}
-                      className="inline-flex items-center gap-1.5 font-medium"
-                    >
-                      <Calendar className="h-3.5 w-3.5 text-[#F5A623]" />
-                      {formatBoletinDate(post.date)}
-                    </time>
-                    {post.author && (
-                      <span className="inline-flex items-center gap-1 font-medium">
-                        <User className="h-3.5 w-3.5 text-slate-400" />
-                        {post.author}
-                      </span>
-                    )}
-                  </div>
-                  <Link
-                    href={`/boletin/${post.slug}`}
-                    className="inline-flex items-center gap-1 font-bold text-[#0B1B3B] hover:text-[#C61E24]"
-                  >
-                    Leer nota
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
               </div>
-            </article>
+              <div className="tile__head">
+                <h3>{post.title}</h3>
+              </div>
+              <p className="tile__facts">
+                <time dateTime={post.date}>{formatBoletinDate(post.date)}</time> ·{" "}
+                {post.tags.join(", ")}
+              </p>
+              <p className="tile__excerpt">{post.excerpt}</p>
+            </a>
           ))}
         </div>
       )}
 
-      {/* Paginación numérica (1, 2, 3...) */}
       {totalPages > 1 && (
-        <nav
-          className="mt-10 flex flex-wrap items-center justify-center gap-2"
-          aria-label="Paginación del boletín"
-        >
+        <nav className="feed__pager" aria-label="Páginas del boletín">
           <button
             type="button"
+            className="tab"
             disabled={safePage === 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <ChevronLeft className="h-4 w-4" />
             Anterior
           </button>
-
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => {
-            const isCurrent = page === safePage;
-            return (
-              <button
-                key={page}
-                type="button"
-                onClick={() => setCurrentPage(page)}
-                aria-current={isCurrent ? "page" : undefined}
-                className={`h-10 w-10 rounded-xl text-sm font-bold transition ${
-                  isCurrent
-                    ? "bg-[#0B1B3B] text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                {page}
-              </button>
-            );
-          })}
-
+          {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+            <button
+              key={page}
+              type="button"
+              className="tab"
+              aria-pressed={page === safePage}
+              aria-current={page === safePage ? "page" : undefined}
+              onClick={() => setCurrentPage(page)}
+            >
+              {page}
+            </button>
+          ))}
           <button
             type="button"
+            className="tab"
             disabled={safePage === totalPages}
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Siguiente
-            <ChevronRight className="h-4 w-4" />
           </button>
         </nav>
       )}

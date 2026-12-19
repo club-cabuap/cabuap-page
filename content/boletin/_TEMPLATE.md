@@ -8,6 +8,8 @@ tags:
 # Etiquetas válidas (lista cerrada): Internships, Competencias, Logros, Noticias, Encuentros
 # Miniatura opcional (16:9 recomendada, <= 500 KB, .webp/.jpg/.png en /public/images/boletin/):
 # thumbnail: "/images/boletin/mi-imagen.webp"
+# Foto grande opcional para el carrusel del inicio (si la miniatura mide menos de 560 px de ancho):
+# cover: "/images/eventos/mi-foto-grande.webp"
 ---
 
 ## Subtítulo de sección

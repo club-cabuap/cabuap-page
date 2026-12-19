@@ -1,458 +1,451 @@
-import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Navbar } from "@/components/Navbar";
+import { CodeTyping } from "@/components/CodeTyping";
+import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
+import { Footer } from "@/components/Footer";
+import { DiscordIcon } from "@/components/DiscordIcon";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/site";
+import { OFFICIAL_PROBLEMSET } from "@/data/problemset";
+import { YOUTUBE_CLASSES } from "@/data/recursos";
+import { imageSize, isNarrowPhoto, responsiveAttrs, sizeAttrs } from "@/lib/image-size";
+import { getAllBoletinPosts, getLatestBoletinPosts } from "@/lib/boletin";
 import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Briefcase,
-  Calendar,
-  Code2,
-  Cpu,
-  Newspaper,
-  Trophy,
-  Users,
-} from "lucide-react";
-import { getLatestBoletinPosts } from "@/lib/boletin";
-import { getNextEvent } from "@/lib/eventos";
-import { formatBoletinDate } from "@/types/boletin";
-import { formatEventDateRangeEs, formatEventTimeRange } from "@/types/eventos";
+  CONTEST_NOTIFY,
+  WATERMELON_CODE,
+  WATERMELON_DOC,
+  problemsetWindow,
+  syllabusChecklist,
+} from "@/lib/fragments";
 
-const BENEFITS = [
-  {
-    icon: Trophy,
-    title: "Acceso a torneos",
-    description:
-      "Gracias al club puedes participar y ser invitado a concursos presenciales y en línea como el ICPC, Code Rush, el Concurso de Programación ANIEI, además de encuentros interclubes.",
-  },
-  {
-    icon: Briefcase,
-    title: "Entrevistas e Internships",
-    description:
-      "Dominar estructuras de datos y algoritmos (DSA) te prepara para pruebas técnicas en empresas de tecnología en México y el extranjero.",
-  },
-  {
-    icon: Cpu,
-    title: "Creatividad y rigor técnico",
-    description:
-      "Lleva al límite tu lógica y aplica matemáticas discretas y diseño de algoritmos a problemas con límites reales de tiempo y memoria.",
-  },
-  {
-    icon: Users,
-    title: "Comunidad y networking BUAP",
-    description:
-      "Encuentra compañeros de equipo, mentoría y una comunidad colaborativa abierta a estudiantes de cualquier semestre y facultad.",
-  },
-];
+/*
+  type: software · un club estudiantil de programación competitiva (FCC-BUAP)
+  deal: hero split, nav nav-cards, close close-type, footer footer-columns, rhythm surface-pairs,
+        buttons arrow, mark: el logo del club, ground sage, effect grain-gradient en #envios
+  moments: word-highlight en #icpc
+  pantallas a 1440x900: hero 1 · problemset 1 · icpc 1 · club 2 · envios 1 · boletin 1 · preguntas 1 · cierre 1
+*/
 
-const TIMELINE = [
-  {
-    year: "2023",
-    title: "Lorem ipsum dolor sit amet",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  },
-  {
-    year: "2024",
-    title: "Consectetur adipiscing elit",
-    description:
-      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-  },
-  {
-    year: "2025",
-    title: "Sed do eiusmod tempor",
-    description:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-  },
-  {
-    year: "2026",
-    title: "Incididunt ut labore et dolore",
-    description:
-      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-  },
-];
+const css = (vars: Record<string, string>) => vars as CSSProperties;
 
-const LANGUAGES = ["C++ (Principal)", "C", "Python", "Java"];
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+/** "2026-12-04" -> "4 dic" */
+const shortDate = (iso: string) => {
+  const [, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]}`;
+};
+
+/* dónde cae el centro de interés de una foto del carrusel, si no es el de por defecto */
+const HERO_POS: Record<string, string> = { "/images/eventos/posada-navidena-2026.webp": "38% 50%" };
+
+const SUBMIT_VIDEO = YOUTUBE_CLASSES.find((c) => c.id === "subir-problemas-evaluador");
 
 export default function HomePage() {
-  const latestPosts = getLatestBoletinPosts(3);
-  const nextEvent = getNextEvent();
+  const problems = OFFICIAL_PROBLEMSET;
+  const judges = new Map<string, number>();
+  for (const p of problems) judges.set(p.plataforma, (judges.get(p.plataforma) ?? 0) + 1);
+  const judgeCount = (name: string) => judges.get(name) ?? 0;
+
+  const byTopic = (prefix: string) => problems.filter((p) => p.tema.startsWith(prefix));
+  const listRows = [...byTopic("Semana 1:"), ...byTopic("Semana 2:")];
+  const listSide = [
+    { label: "Todos", count: problems.length },
+    { label: "Intro", count: byTopic("Semana 1:").length },
+    { label: "Prefijos", count: byTopic("Semana 2:").length },
+    { label: "Orden", count: byTopic("Semana 3:").length },
+    { label: "Búsqueda", count: byTopic("Semana 4: Búsqueda").length },
+  ];
+
+  const posts = getLatestBoletinPosts(3);
+
+  /* el carrusel del inicio: una foto por nota (la de portada si la tiene, si no la más ancha de la
+     nota que llene el marco sin estirarse), de la más reciente a la más antigua */
+  const heroSlides: HeroSlide[] = getAllBoletinPosts().flatMap((post) => {
+    const inBody = [...post.content.matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map(
+      (m) => m[1],
+    );
+    const photo =
+      post.cover ??
+      [post.thumbnail, ...inBody]
+        .filter((src): src is string => !!src && src.startsWith("/") && !isNarrowPhoto(src))
+        .sort((a, b) => (imageSize(b)?.width ?? 0) - (imageSize(a)?.width ?? 0))[0];
+    if (!photo) return [];
+    return [
+      {
+        img: responsiveAttrs(photo, "(max-width: 1023px) calc(100vw - 48px), 50vw"),
+        alt: post.title,
+        pos: HERO_POS[photo] ?? "50% 40%",
+        href: `/boletin/${post.slug}`,
+        label: post.tags[0],
+        date: shortDate(post.date),
+        title: post.title,
+      },
+    ];
+  });
+
+  const judgesDiagram = JSON.stringify({
+    layout: "hub",
+    alt: `El problemset reúne ${problems.length} problemas, entre ellos ${judgeCount("Codeforces")} de Codeforces, ${judgeCount("HackerRank")} de HackerRank y ${judgeCount("LeetCode")} de LeetCode.`,
+    center: { label: "Problemset" },
+    spokes: [
+      { label: "Codeforces", icon: "si:codeforces", meta: `${judgeCount("Codeforces")}` },
+      { label: "HackerRank", icon: "si:hackerrank", meta: `${judgeCount("HackerRank")}` },
+      { label: "LeetCode", icon: "si:leetcode", meta: `${judgeCount("LeetCode")}` },
+    ],
+  });
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0B1B3B] text-white">
-        <div
-          className="bg-tech-grid absolute inset-0 opacity-60"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#F5A623]/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[#C61E24]/15 blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-                Club de Algoritmia <span className="text-[#F5A623]">BUAP</span>
-              </h1>
-
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Asociación estudiantil de la{" "}
-                <strong className="font-semibold text-white">FCC-BUAP</strong>{" "}
-                centrada en el aprendizaje y especialización de técnicas y
-                algoritmos para la{" "}
-                <strong className="font-semibold text-white">
-                  programación competitiva
-                </strong>
-                . Principalmente nos preparamos para el{" "}
-                <strong className="font-semibold text-white">
-                  International Collegiate Programming Contest (ICPC)
-                </strong>
-                .
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/recursos"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#F5A623] px-5 py-3 text-sm font-bold text-[#0B1B3B] shadow-sm transition hover:bg-[#e59716]"
-                >
-                  <BookOpen className="h-4 w-4" />
-                  Explorar recursos
-                </Link>
-                <Link
-                  href="/boletin"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
-                >
-                  <Newspaper className="h-4 w-4" />
-                  Boletín CABUAP
-                </Link>
-                <Link
-                  href="/eventos"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
-                >
-                  <Calendar className="h-4 w-4" />
-                  Ver eventos
-                </Link>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                <span className="font-mono text-slate-400">Lenguajes:</span>
-                {LANGUAGES.map((lang) => (
-                  <span
-                    key={lang}
-                    className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-slate-200"
+    <>
+      <Navbar current="inicio" />
+      <main id="top">
+        {/* HERO split: el texto en span-5, la foto del concurso en span-6 start-7 */}
+        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text grid hero__grid">
+              <div className="hero__text span-5">
+                {/* el nombre en los colores del logo: Club en rojo, Algoritmia en amarillo, BUAP en azul */}
+                <h1 id="hero-h">
+                  <span className="brand-red">Club</span> de{" "}
+                  <span className="brand-yellow">Algoritmia</span> de la{" "}
+                  <span className="brand-blue">BUAP</span>
+                </h1>
+                <p className="hero__lead">
+                  Entrenamos para el ICPC en la Facultad de Ciencias de la Computación: clases en
+                  C++, un problemset de {problems.length} problemas y concursos contra otras
+                  universidades.
+                </p>
+                <div className="btn-row">
+                  <a
+                    className="btn btn--primary btn--discord"
+                    href={DISCORD_URL}
+                    rel="noopener noreferrer"
                   >
-                    {lang}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Tarjeta estilo terminal / competencia */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0F172A]/90 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-4 py-3">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#C61E24]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#F5A623]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="font-mono text-xs text-slate-400">
-                    cabuap.cpp
-                  </span>
-                </div>
-                <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-slate-200 sm:text-[13px]">
-                  <code>
-                    <span className="text-sky-400">#include</span>{" "}
-                    <span className="text-amber-300">
-                      &lt;bits/stdc++.h&gt;
-                    </span>
-                    {"\n"}
-                    <span className="text-purple-400">
-                      using namespace
-                    </span>{" "}
-                    std;{"\n\n"}
-                    <span className="text-purple-400">int</span>{" "}
-                    <span className="text-emerald-400">main</span>() {"{\n"}
-                    {"  "}ios::sync_with_stdio(
-                    <span className="text-amber-300">false</span>);
-                    {"\n"}
-                    {"  "}cin.tie(
-                    <span className="text-amber-300">nullptr</span>);{"\n\n"}
-                    {"  "}
-                    <span className="text-slate-400">
-                      {"// 3 integrantes · 1 computadora · 5 horas"}
-                    </span>
-                    {"\n"}
-                    {"  "}cout &lt;&lt;{" "}
-                    <span className="text-amber-300">
-                      &quot;Bienvenido a CABUAP\\n&quot;
-                    </span>
-                    ;{"\n"}
-                    {"  "}
-                    <span className="text-purple-400">return</span>{" "}
-                    <span className="text-amber-300">0</span>;{"\n"}
-                    {"}"}
-                  </code>
-                </pre>
-                <div className="flex items-center justify-between border-t border-white/10 bg-emerald-500/10 px-4 py-2.5 font-mono text-xs">
-                  <span className="font-semibold text-emerald-400">
-                    Verdict: AC (Accepted)
-                  </span>
-                  <span className="text-slate-400">FCC · BUAP</span>
+                    <DiscordIcon />
+                    Únete al Discord
+                  </a>
+                  <a
+                    className="btn btn--primary btn--whatsapp"
+                    href={WHATSAPP_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon />
+                    Únete al WhatsApp
+                  </a>
+                  <a className="btn btn--secondary" href="/recursos#problemset">
+                    Ver problemas
+                  </a>
                 </div>
               </div>
+              <HeroCarousel slides={heroSlides} />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ¿Qué es y qué beneficios ofrece? */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-3xl">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C61E24]">
-            {"// Programación Competitiva y Beneficios"}
-          </span>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B1B3B] sm:text-3xl">
-            ¿Qué es la programación competitiva y qué te ofrece CABUAP?
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Es una disciplina competitiva —un deporte mental— que combina
-            codificación, diseño de algoritmos, estructuras de datos y
-            matemáticas en retos que llevan tu creatividad y resolución de
-            problemas al límite. Entrenar con nosotros te brinda beneficios
-            clave para tu formación universitaria y profesional:
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFITS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0B1B3B]/30 hover:shadow-md"
-              >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1B3B] text-[#F5A623]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-base font-bold text-[#0B1B3B]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {item.description}
+        {/* APP-FRAME: el problemset (window) junto al enunciado abierto (doc) */}
+        <section className="section" id="problemset" aria-labelledby="problemset-h">
+          <div className="wrap">
+            <div className="grid">
+              <h2 id="problemset-h" className="span-5">
+                El problemset del club, semana por semana
+              </h2>
+              <div className="span-6 start-7 stack-4">
+                <p>
+                  Cada tema trae sus problemas en Codeforces, omegaUp, CSES y otros jueces. Lees el
+                  enunciado, piensas el caso borde y envías tu solución.
+                </p>
+                <p>
+                  <a className="link" href="/recursos#problemset">
+                    Abrir el problemset completo
+                  </a>
                 </p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Línea del tiempo */}
-      <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F5A623]">
-              {"// Historia"}
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B1B3B] sm:text-3xl">
-              Nuestra línea del tiempo
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            </p>
-          </div>
-
-          <ol className="relative mt-10 ml-3 border-l-2 border-slate-200 space-y-8">
-            {TIMELINE.map((item, idx) => (
-              <li key={item.year} className="relative pl-8">
-                <span
-                  className={`absolute -left-[9px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-white ${
-                    idx % 2 === 0 ? "bg-[#0B1B3B]" : "bg-[#F5A623]"
-                  }`}
-                  aria-hidden="true"
-                />
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
-                  <span className="inline-block rounded-md bg-[#0B1B3B] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F5A623]">
-                    {item.year}
-                  </span>
-                  <h3 className="mt-2.5 text-lg font-bold text-[#0B1B3B]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Últimas notas del Boletín + Próximo Evento */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Boletín preview */}
-          <div className="lg:col-span-8">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-extrabold text-[#0B1B3B]">
-                Boletín CABUAP
-              </h2>
-              <Link
-                href="/boletin"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#0B1B3B] hover:text-[#C61E24]"
-              >
-                Ver todo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
+            <div
+              className="ui app fill"
+              role="img"
+              aria-label="Ventana del problemset: los problemas de las semanas 1 y 2 con su juez y su estado, junto al enunciado de Watermelon con las notas del club al margen"
+              data-ui-pause-host=""
+            >
+              <div
+                className="app__pane app__pane--list"
+                dangerouslySetInnerHTML={{ __html: problemsetWindow(listRows, listSide) }}
+              />
+              <div
+                className="app__pane app__pane--open"
+                data-ui-loop=""
+                dangerouslySetInnerHTML={{ __html: WATERMELON_DOC }}
+              />
+            </div>
+          </div>
+        </section>
 
-            <div className="mt-6 space-y-4">
-              {latestPosts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/boletin/${post.slug}`}
-                  className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#0B1B3B]/40 hover:shadow-sm sm:flex-row sm:items-center"
-                >
-                  {post.thumbnail && (
-                    <div className="aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:w-40">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={post.thumbnail}
-                        alt={post.title}
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        {/* MOMENT word-highlight: una sola declaración, palabra por palabra */}
+        <section
+          className="section statement"
+          id="icpc"
+          data-moment="word-highlight"
+          aria-label="El ICPC"
+        >
+          <div className="wrap">
+            {/* la frase arriba a la izquierda y, abajo a la derecha, una solución que se termina de escribir */}
+            <div className="grid fill icpc__grid">
+              <div className="span-7 icpc__text">
+                <p className="t-label">ICPC</p>
+                <p className="mo-wh__text">
+                  El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de
+                  reloj. Todo lo que hace el club apunta a ese concurso: las clases, el problemset y
+                  los <strong>interclubes</strong>.
+                </p>
+              </div>
+              <div className="span-5 start-8 icpc__code">
+                <CodeTyping />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FEATURES-2x2: las cuatro tarjetas juntas, a la distancia del grid entre filas */}
+        <section className="section" id="club" aria-labelledby="club-h">
+          <div className="wrap">
+            <div className="group">
+              <div className="section-head">
+                <h2 id="club-h">
+                  Lo que te da el club.{" "}
+                  <span className="muted">Concursos, temario, jueces y empresas.</span>
+                </h2>
+              </div>
+              <div className="grid">
+                <article className="card card--row card--open span-6">
+                  <h3>Concursos de programación</h3>
+                  <p>
+                    ICPC, Code Rush, el Concurso ANIEI e interclubes, presenciales y en línea. Las
+                    convocatorias salen en Discord.
+                  </p>
+                  <div className="panel">
+                    <div className="stage stage--fade-b">
+                      <div
+                        className="at-rise fit"
+                        style={css({
+                          "--fit-max": "380px",
+                          "--ax": "32px",
+                          "--ay": "calc(100% - 180px)",
+                          "--ay-sm": "calc(100% - 180px)",
+                        })}
+                        data-ui-loop=""
+                        dangerouslySetInnerHTML={{ __html: CONTEST_NOTIFY }}
                       />
                     </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-[#0B1B3B]/10 px-2.5 py-0.5 font-semibold text-[#0B1B3B]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      <time
-                        dateTime={post.date}
-                        className="ml-auto text-slate-500"
-                      >
-                        {formatBoletinDate(post.date)}
-                      </time>
-                    </div>
-                    <h3 className="mt-2.5 text-lg font-bold text-[#0B1B3B] group-hover:text-[#C61E24]">
-                      {post.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-slate-600">
-                      {post.excerpt}
-                    </p>
-                    {post.author && (
-                      <p className="mt-2 text-xs font-medium text-slate-500">
-                        Por {post.author}
-                      </p>
-                    )}
                   </div>
-                </Link>
-              ))}
+                </article>
+                <article className="card card--row card--open span-6">
+                  <h3>Temario del club</h3>
+                  <p>
+                    Estructuras de datos y algoritmos, la base de las entrevistas técnicas en
+                    empresas de tecnología.
+                  </p>
+                  <div className="panel">
+                    <div className="stage stage--fade-b">
+                      <div
+                        className="at-rise fit"
+                        style={css({
+                          "--fit-max": "340px",
+                          "--ax": "max(24px, 50% - 170px)",
+                          "--ay": "40px",
+                          "--ay-sm": "24px",
+                        })}
+                        dangerouslySetInnerHTML={{
+                          __html: syllabusChecklist(
+                            [
+                              "Documentación y vectores",
+                              "Stack",
+                              "Queue y priority queue",
+                              "Mapas y set",
+                              "Dos punteros",
+                            ],
+                            2,
+                          ),
+                        }}
+                      />
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div className="grid">
+              <article className="card card--row card--open span-6">
+                <h3>{judges.size} jueces en un problemset</h3>
+                <p>
+                  {judgeCount("Codeforces")} problemas vienen de Codeforces y{" "}
+                  {judgeCount("omegaUp")} de omegaUp; el resto, de CSES, HackerRank, LeetCode, Aizu
+                  y SPOJ.
+                </p>
+                <div className="panel">
+                  <div className="dg" data-diagram={judgesDiagram} data-dg-still="" />
+                </div>
+              </article>
+              <article className="card card--row card--open span-6">
+                <h3>Visitas del club a empresas</h3>
+                <p>
+                  En noviembre, colaboradores del club visitaron las oficinas de Google México por
+                  invitación de ingenieros de Google.
+                </p>
+                <div className="panel">
+                  <img
+                    className="frame__img"
+                    src="/images/boletin/visita-google-mexico-2026-equipo.webp"
+                    alt="Integrantes de CABUAP frente al logo de Google en las oficinas de Google México"
+                    style={css({ objectPosition: "50% 38%" })}
+                    width={720}
+                    height={1280}
+                    loading="lazy"
+                    data-source="client"
+                    data-subject="Visita a Google México, noviembre de 2026"
+                  />
+                </div>
+              </article>
             </div>
           </div>
+        </section>
 
-          {/* Próximo evento + acceso rápido a recursos */}
-          <div className="space-y-6 lg:col-span-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C61E24]">
-                  <Calendar className="h-3.5 w-3.5" />
-                  Eventos
-                </span>
-                {nextEvent && (
-                  <span className="rounded-full bg-[#0B1B3B]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#0B1B3B]">
-                    {nextEvent.types.join(" / ")} · {nextEvent.modality}
-                  </span>
+        {/* SPLIT-TEXT-LEFT con el único marco [data-visual]: el efecto grain-gradient bajo el código */}
+        <section className="section" id="envios" aria-labelledby="envios-h">
+          <div className="wrap">
+            <div className="grid fill">
+              <div className="span-5 stack-5">
+                <h2 id="envios-h">Tu primer Accepted en el club</h2>
+                <p className="t-lead">
+                  Escribes la solución en C++ (o en C, Python o Java), la envías a uno de los{" "}
+                  {judges.size} jueces y lees el veredicto. La Semana 1 empieza con A+B y un video
+                  que muestra cada paso del envío.
+                </p>
+                {SUBMIT_VIDEO && (
+                  <p>
+                    <a className="link" href={SUBMIT_VIDEO.url} rel="noopener noreferrer">
+                      Ver cómo se envía un problema
+                    </a>
+                  </p>
                 )}
               </div>
-
-              {nextEvent ? (
-                <>
-                  <h3 className="mt-3 text-lg font-bold text-[#0B1B3B]">
-                    {nextEvent.title}
-                  </h3>
-                  <p className="mt-2 text-xs font-medium text-slate-500">
-                    {formatEventDateRangeEs(nextEvent.date, nextEvent.endDate)} ·{" "}
-                    {formatEventTimeRange(nextEvent.startTime, nextEvent.endTime)}
-                  </p>
-                  <p className="mt-3 line-clamp-4 whitespace-pre-line text-sm text-slate-600">
-                    {nextEvent.description}
-                  </p>
-                </>
-              ) : (
-                <p className="mt-3 text-sm text-slate-600">
-                  No hay eventos próximos registrados por el momento.
-                </p>
-              )}
-
-              <Link
-                href="/eventos"
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1B3B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#152D5E]"
+              <div
+                className="frame frame--fill span-6 start-7"
+                data-visual=""
+                data-fx="grain-gradient"
+                data-fx-seed="30499"
               >
-                Ir a eventos y calendario
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="rounded-2xl border border-[#0B1B3B]/15 bg-[#0B1B3B] p-6 text-white">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5A623] text-[#0B1B3B]">
-                <Code2 className="h-5 w-5" />
+                <div className="stage stage--fade-b">
+                  <div
+                    className="at-rise to-edge"
+                    style={css({
+                      "--w": "420px",
+                      "--ay": "max(56px, calc(100% - 460px))",
+                      "--ay-sm": "40px",
+                    })}
+                    data-ui-loop=""
+                    dangerouslySetInnerHTML={{ __html: WATERMELON_CODE }}
+                  />
+                </div>
               </div>
-              <h3 className="mt-4 text-lg font-bold">Empieza hoy mismo</h3>
-              <p className="mt-2 text-sm text-slate-300">
-                Consulta el problemset interactivo, la grabación de la Clase 1,
-                diapositivas y bibliografía gratuita.
-              </p>
-              <Link
-                href="/recursos"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#F5A623] hover:underline"
-              >
-                Abrir sección de Recursos
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Banner final CTA */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#0B1B3B] to-[#152D5E] p-8 text-white sm:flex-row sm:items-center sm:p-10">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F5A623]">
-              <Award className="h-4 w-4" />
-              Comunidad CABUAP
+        {/* FAQ: cada respuesta abierta, sin acordeón */}
+        <section className="section" id="faq" aria-labelledby="faq-h">
+          <div className="wrap">
+            <div className="grid">
+              <div className="span-5 stack-4">
+                <h2 id="faq-h">Preguntas sobre el club</h2>
+                <p>
+                  <a className="link" href={DISCORD_URL} rel="noopener noreferrer">
+                    Otra duda: escríbenos en Discord
+                  </a>
+                </p>
+              </div>
+              <div className="faq span-6 start-7">
+                <div className="faq__item">
+                  <h3>¿El club pide saber programar?</h3>
+                  <p>No. La Semana 1 empieza con A+B y la Clase 2 es una introducción a C++.</p>
+                </div>
+                <div className="faq__item">
+                  <h3>¿El club es solo para la FCC?</h3>
+                  <p>No. Está abierto a estudiantes de la BUAP de cualquier semestre y facultad.</p>
+                </div>
+                <div className="faq__item">
+                  <h3>¿Qué lenguaje usa el club?</h3>
+                  <p>
+                    Las clases son en C++. En los jueces también puedes enviar en C, Python o Java.
+                  </p>
+                </div>
+                <div className="faq__item">
+                  <h3>¿Cuándo hay clases del club?</h3>
+                  <p>
+                    El próximo periodo está por confirmar. Lo anunciamos en Discord y en Instagram.
+                  </p>
+                </div>
+                <div className="faq__item">
+                  <h3>¿Dónde se reúne el club?</h3>
+                  <p>
+                    En el edificio CCO4 de la Facultad de Ciencias de la Computación, en Ciudad
+                    Universitaria.
+                  </p>
+                </div>
+              </div>
             </div>
-            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              ¿Quieres enterarte cuando abran las próximas clases?
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-300">
-              Síguenos en Instagram, Facebook y YouTube para conocer
-              convocatorias, horarios del semestre y torneos universitarios.
-            </p>
           </div>
-          <a
-            href="https://www.instagram.com/cabuap.ig/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 rounded-xl bg-[#F5A623] px-6 py-3 text-sm font-bold text-[#0B1B3B] transition hover:bg-[#e59716]"
-          >
-            Seguir a @cabuap.ig
-          </a>
-        </div>
-      </section>
-    </div>
+        </section>
+
+        {/* SURFACE-PAIRS + PEEK-LIST: las notas del boletín junto a la foto de la fila activa */}
+        <section className="section ground-surface" id="boletin" aria-labelledby="boletin-h">
+          <div className="wrap">
+            <div className="section-head section-head--row">
+              <div>
+                <h2 id="boletin-h">
+                  Boletín del club. <span className="muted">Resultados, visitas y concursos.</span>
+                </h2>
+              </div>
+              <a className="link" href="/boletin">
+                Leer todas las notas
+              </a>
+            </div>
+            <div className="grid grid--top fill" data-peek="">
+              <ul className="rows span-5">
+                {posts.map((post) => (
+                  <li data-peek-to={post.slug} key={post.slug}>
+                    <a className="rows__name" href={`/boletin/${post.slug}`}>
+                      {post.title}
+                    </a>
+                    <p>{post.tags.join(", ")}</p>
+                    <span className="rows__value">{shortDate(post.date)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="frame frame--photo frame--fill span-6 start-7">
+                {posts.map((post, i) =>
+                  post.thumbnail ? (
+                    <img
+                      className={
+                        isNarrowPhoto(post.thumbnail)
+                          ? "frame__img frame__img--whole"
+                          : "frame__img"
+                      }
+                      data-peek-for={post.slug}
+                      src={post.thumbnail}
+                      alt={post.title}
+                      hidden={i > 0}
+                      loading="lazy"
+                      {...sizeAttrs(post.thumbnail)}
+                      key={post.slug}
+                      data-source="client"
+                      data-subject={post.title}
+                    />
+                  ) : null,
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -1,9 +1,5 @@
 import { CLUB_EVENTS } from "@/data/eventos";
-import {
-  EVENT_MODALITIES,
-  EVENT_TYPES,
-  type ClubEvent,
-} from "@/types/eventos";
+import { EVENT_MODALITIES, EVENT_TYPES, type ClubEvent } from "@/types/eventos";
 
 const ALLOWED_TYPES = new Set<string>(EVENT_TYPES);
 const ALLOWED_MODALITIES = new Set<string>(EVENT_MODALITIES);
@@ -16,59 +12,47 @@ function validateEvent(event: ClubEvent): ClubEvent {
     throw new Error("[Eventos] Cada evento debe tener un 'id' no vacío.");
   }
   if (!Array.isArray(event.types) || event.types.length === 0) {
-    throw new Error(
-      `[Eventos] "${event.id}" debe incluir al menos un tipo en "types".`
-    );
+    throw new Error(`[Eventos] "${event.id}" debe incluir al menos un tipo en "types".`);
   }
   for (const type of event.types) {
     if (!ALLOWED_TYPES.has(type)) {
       throw new Error(
-        `[Eventos] Tipo inválido "${type}" en "${event.id}". Permitidos: ${EVENT_TYPES.join(", ")}.`
+        `[Eventos] Tipo inválido "${type}" en "${event.id}". Permitidos: ${EVENT_TYPES.join(", ")}.`,
       );
     }
   }
   if (!ALLOWED_MODALITIES.has(event.modality)) {
     throw new Error(
-      `[Eventos] Modalidad inválida "${event.modality}" en "${event.id}". Permitidas: ${EVENT_MODALITIES.join(", ")}.`
+      `[Eventos] Modalidad inválida "${event.modality}" en "${event.id}". Permitidas: ${EVENT_MODALITIES.join(", ")}.`,
     );
   }
   if (!event.title.trim() || !event.location.trim() || !event.description.trim()) {
-    throw new Error(
-      `[Eventos] "${event.id}" debe tener title, location y description no vacíos.`
-    );
+    throw new Error(`[Eventos] "${event.id}" debe tener title, location y description no vacíos.`);
   }
   if (!ISO_DATE_RE.test(event.date)) {
-    throw new Error(
-      `[Eventos] "date" en "${event.id}" debe tener formato ISO "YYYY-MM-DD".`
-    );
+    throw new Error(`[Eventos] "date" en "${event.id}" debe tener formato ISO "YYYY-MM-DD".`);
   }
   if (event.endDate !== undefined) {
     if (!ISO_DATE_RE.test(event.endDate)) {
-      throw new Error(
-        `[Eventos] "endDate" en "${event.id}" debe tener formato ISO "YYYY-MM-DD".`
-      );
+      throw new Error(`[Eventos] "endDate" en "${event.id}" debe tener formato ISO "YYYY-MM-DD".`);
     }
     if (event.endDate < event.date) {
       throw new Error(
-        `[Eventos] "endDate" (${event.endDate}) no puede ser anterior a "date" (${event.date}) en "${event.id}".`
+        `[Eventos] "endDate" (${event.endDate}) no puede ser anterior a "date" (${event.date}) en "${event.id}".`,
       );
     }
   }
   if (!TIME_24H_RE.test(event.startTime)) {
-    throw new Error(
-      `[Eventos] "startTime" en "${event.id}" debe tener formato 24h "HH:MM".`
-    );
+    throw new Error(`[Eventos] "startTime" en "${event.id}" debe tener formato 24h "HH:MM".`);
   }
   if (event.endTime !== undefined) {
     if (!TIME_24H_RE.test(event.endTime)) {
-      throw new Error(
-        `[Eventos] "endTime" en "${event.id}" debe tener formato 24h "HH:MM".`
-      );
+      throw new Error(`[Eventos] "endTime" en "${event.id}" debe tener formato 24h "HH:MM".`);
     }
     const isSameDay = !event.endDate || event.endDate === event.date;
     if (isSameDay && event.endTime <= event.startTime) {
       throw new Error(
-        `[Eventos] "endTime" (${event.endTime}) debe ser posterior a "startTime" (${event.startTime}) en "${event.id}".`
+        `[Eventos] "endTime" (${event.endTime}) debe ser posterior a "startTime" (${event.startTime}) en "${event.id}".`,
       );
     }
   }
@@ -78,18 +62,18 @@ function validateEvent(event: ClubEvent): ClubEvent {
     const isHttps = trimmed.startsWith("https://");
     if (!isLocal && !isHttps) {
       throw new Error(
-        `[Eventos] "thumbnail" en "${event.id}" debe iniciar con "/images/eventos/" o "https://".`
+        `[Eventos] "thumbnail" en "${event.id}" debe iniciar con "/images/eventos/" o "https://".`,
       );
     }
     if (isLocal && !ALLOWED_THUMBNAIL_EXT_RE.test(trimmed)) {
       throw new Error(
-        `[Eventos] "thumbnail" local en "${event.id}" debe ser .webp, .jpg, .jpeg, .png o .avif.`
+        `[Eventos] "thumbnail" local en "${event.id}" debe ser .webp, .jpg, .jpeg, .png o .avif.`,
       );
     }
   }
   if (event.registrationUrl && !event.registrationUrl.trim().startsWith("https://")) {
     throw new Error(
-      `[Eventos] "registrationUrl" en "${event.id}" debe ser una URL https:// válida.`
+      `[Eventos] "registrationUrl" en "${event.id}" debe ser una URL https:// válida.`,
     );
   }
 

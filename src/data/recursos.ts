@@ -60,34 +60,19 @@ export const SLIDES_RESOURCES: SlideResource[] = [
   {
     id: "slides-intro-general",
     title: "Introducción a la Programación Competitiva (General)",
-    topics: [
-      "¿Qué es el ICPC?",
-      "Lenguajes",
-      "Evaluadores y banderas",
-      "Temario y bibliografía",
-    ],
+    topics: ["¿Qué es el ICPC?", "Lenguajes", "Evaluadores y banderas", "Temario y bibliografía"],
     fileUrl: "/diapositivas/Introducción1_organized.pdf",
   },
   {
     id: "slides-clase-1",
     title: "Clase 1: Introducción a la Programación Competitiva",
-    topics: [
-      "Propósito e internships",
-      "Torneos CABUAP",
-      "Plataformas",
-      "Ruta de aprendizaje",
-    ],
+    topics: ["Propósito e internships", "Torneos CABUAP", "Plataformas", "Ruta de aprendizaje"],
     fileUrl: "/diapositivas/Clase 1.pdf",
   },
   {
     id: "slides-clase-2",
     title: "Clase 2: Introducción a C++",
-    topics: [
-      "Tipos de datos y overflow",
-      "Fast I/O",
-      "Operadores y bits",
-      "Condicionales y loops",
-    ],
+    topics: ["Tipos de datos y overflow", "Fast I/O", "Operadores y bits", "Condicionales y loops"],
     fileUrl: "/diapositivas/Clase 2.pdf",
   },
   {
@@ -116,12 +101,7 @@ export const SLIDES_RESOURCES: SlideResource[] = [
   {
     id: "slides-stl-map-set",
     title: "STL: Mapas, Set y Range-Based For",
-    topics: [
-      "<map> y <unordered_map>",
-      "<set>",
-      "count, insert, erase",
-      "Range-based for loop",
-    ],
+    topics: ["<map> y <unordered_map>", "<set>", "count, insert, erase", "Range-based for loop"],
     fileUrl: "/diapositivas/Mapas_Ordenamientos_Y_2_Punteros.pdf",
   },
 ];
@@ -182,7 +162,7 @@ export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
     title: "Codeforces (Rating Elo y Divisiones)",
     tag: "Ranking · Div. 1–4",
     description:
-      "Es la plataforma de concursos semanales más activa del mundo. Te clasifica mediante un sistema de rating tipo Elo y rangos (Newbie, Pupil, Specialist, Expert, etc.) ampliamente usado como referencia de nivel en scoreboards, comunidades y procesos selectivos (por ejemplo, en el PES —proceso de selección de México para la IOI— el rating de Codeforces se ha llegado a tomar como parámetro).",
+      "La plataforma de concursos semanales más activa del mundo. Su rating tipo Elo y sus rangos (Newbie, Pupil, Specialist, Expert…) son la referencia de nivel en scoreboards y procesos selectivos, como el PES de México para la IOI.",
     url: "https://codeforces.com/contests",
     linkLabel: "Ver próximos concursos en Codeforces",
   },
@@ -190,7 +170,7 @@ export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
     title: "Red de Programación Competitiva (RPC)",
     tag: "Formato ICPC · BOCA",
     description:
-      "Comunidad que impulsa habilidades algorítmicas junto con valores de respeto, tolerancia, honestidad y trabajo en equipo. Organizan concursos periódicos con formato muy parecido al del ICPC sobre la plataforma BOCA —la misma usada habitualmente en el ICPC y en la sede BUAP—, siendo un entrenamiento clave para equipos universitarios.",
+      "Comunidad que organiza concursos periódicos con el formato del ICPC sobre BOCA, la misma plataforma del ICPC y de la sede BUAP: un entrenamiento clave para equipos universitarios.",
     url: "https://www.facebook.com/RedProgramacionCompetitiva",
     linkLabel: "Seguir a RPC en Facebook",
   },
@@ -198,7 +178,7 @@ export const COMPETITIONS_ECOSYSTEM: CompetitionHighlight[] = [
     title: "Olimpiadas preuniversitarias (OMI / IOI)",
     tag: "Ecosistema · Referencia",
     description:
-      "La Olimpiada Mexicana de Informática (OMI) y la International Olympiad in Informatics (IOI) están dirigidas a nivel preparatoria, pero tienen enorme repercusión en el ecosistema. Sus problemas —muchos disponibles en omegaUp— son un recurso excelente para entrenar lógica y algoritmos en cualquier etapa.",
+      "La Olimpiada Mexicana de Informática y la internacional (IOI) son de nivel preparatoria, pero sus problemas, muchos en omegaUp, sirven para entrenar lógica y algoritmos en cualquier etapa.",
     url: "https://www.olimpiadadeinformatica.org.mx/",
     linkLabel: "Conocer la OMI",
   },
@@ -217,7 +197,8 @@ export const PLATFORMS = [
   },
   {
     name: "AtCoder",
-    description: "Concursos semanales muy bien diseñados (ABC, ARC, AGC) ideales para mejorar lógica y matemáticas.",
+    description:
+      "Concursos semanales muy bien diseñados (ABC, ARC, AGC) ideales para mejorar lógica y matemáticas.",
     url: "https://atcoder.jp/",
   },
   {

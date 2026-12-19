@@ -4,9 +4,11 @@ Sitio web del **Club de Algoritmia BUAP (CABUAP)** — Asociación estudiantil d
 
 ## Stack
 
-- **Next.js** (App Router) + **React** + **TypeScript**
-- **Tailwind CSS**
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**, todo generado como sitio estático
+- **CSS del kit de taste-skill** (`public/assets/`, licencia MIT) más los estilos propios del club en
+  `public/css/sitio.css`
 - **Markdown** (`gray-matter`, `react-markdown`, `remark-gfm`) para el Boletín CABUAP
+- **ESLint** y **Prettier** para el lint y el formato
 
 ## Desarrollo local
 
@@ -19,51 +21,75 @@ npm run dev
 
 Abre `http://localhost:3000` en tu navegador.
 
-Para verificar tipos y build de producción antes de subir cambios:
+Antes de subir cambios, revisa el formato, el lint, los tipos y el build de producción:
 
 ```bash
+npm run format        # acomoda el código con Prettier (npm run format:check solo revisa)
+npm run lint          # ESLint
 npx tsc --noEmit
 npm run build
 ```
 
+La configuración de ESLint está en `eslint.config.mjs`. Las páginas informativas usan el kit de
+taste-skill y tienen algunas reglas apagadas (ver `docs/adr/0001-kit-solo-en-paginas-informativas.md`):
+si agregas un componente para esas páginas, súmalo a la lista `KIT_PAGES` de ese archivo.
+
 ## Estructura del proyecto
+
+Cómo encajan las piezas (sitio estático, validación del contenido, scripts del kit, estilos) está en
+[`docs/arquitectura.md`](docs/arquitectura.md). Las decisiones de diseño, en [`docs/adr/`](docs/adr/).
 
 ```text
 ├── content/
-│   └── boletin/             # Entradas del Boletín CABUAP en Markdown (.md)
+│   └── boletin/             # Notas del boletín en Markdown (plantilla: _TEMPLATE.md)
+├── docs/
+│   ├── arquitectura.md      # Cómo encajan las piezas del sitio
+│   └── adr/                 # Decisiones de diseño (ADR)
 ├── public/
-│   └── images/
-│       ├── branding/        # Logos oficiales de CABUAP
-│       └── boletin/         # Miniaturas e imágenes de las notas del boletín
+│   ├── assets/              # Kit de taste-skill: CSS, scripts, íconos (ver LICENSE.txt)
+│   ├── css/sitio.css        # Estilos propios del club, encima del kit
+│   ├── diapositivas/        # PDF de las clases
+│   └── images/              # branding, boletin, eventos, recursos
 └── src/
-    ├── app/                 # Rutas: /, /boletin, /boletin/[slug], /recursos, /eventos
-    ├── components/          # Navbar, Footer, BoletinFeed, ProblemsetTable, EventCard
-    ├── data/                # Datos estructurados (site.ts, recursos.ts, eventos.ts)
-    ├── lib/                 # Utilidades (lector de boletín, generador Google Calendar / .ics)
-    └── types/               # Tipos e interfaces compartidas (BoletinPost, BOLETIN_TAGS)
+    ├── app/                 # Rutas: /, /boletin, /boletin/[slug], /eventos, /recursos, 404,
+    │                        # sitemap.xml y robots.txt
+    ├── components/          # Barra, pie, carrusel, tabla del problemset, feed del boletín,
+    │                        # botones de calendario, íconos y KitScripts (carga los scripts del kit)
+    ├── data/                # Contenido editable: site.ts, eventos.ts, problemset.ts, recursos.ts
+    ├── lib/                 # Lectura y validación del boletín y los eventos, calendario (.ics),
+    │                        # fragmentos del kit y tamaño de imágenes
+    └── types/               # Tipos compartidos del boletín y los eventos
 ```
 
 ---
 
 ## Cómo añadir una entrada al Boletín CABUAP
 
+> **Esto va a cambiar.** El plan es que cualquier alumno pueda solicitar una entrada desde un
+> dashboard sencillo, que un admin la autorice antes de publicarse, y que las notas tengan
+> comentarios y reacciones. Eso necesita cuentas y una base de datos, así que llegará con la
+> plataforma (ver [`docs/arquitectura.md`](docs/arquitectura.md#8-lo-que-viene-el-boletín-con-solicitudes-comentarios-y-reacciones)).
+> Mientras tanto, las notas se agregan como se explica aquí.
+
 El boletín lee automáticamente todos los archivos `.md` dentro de `content/boletin/` (excepto los que empiezan con `_`, como `_TEMPLATE.md`) y los ordena de la fecha más reciente a la más antigua. Además, **Inicio** muestra automáticamente los últimos 3 boletines.
 
 ### Paso 1: Crear el archivo `.md`
-Copia `content/boletin/_TEMPLATE.md` y renómbralo con un *slug* en minúsculas separado por guiones (ese nombre será la URL en `/boletin/<slug>`):
+
+Copia `content/boletin/_TEMPLATE.md` y renómbralo con un _slug_ en minúsculas separado por guiones (ese nombre será la URL en `/boletin/<slug>`):
 
 ```text
 content/boletin/mi-nueva-nota.md
 ```
 
 ### Paso 2: Completar el frontmatter
+
 Al inicio del archivo coloca los metadatos obligatorios:
 
 ```markdown
 ---
 title: "Título de la publicación"
 date: "2026-09-15"
-author: "Nombre del autor"                 # Opcional
+author: "Nombre del autor" # Opcional
 excerpt: "Resumen corto de 1 o 2 líneas para la tarjeta del boletín y SEO."
 tags:
   - Competencias
@@ -95,6 +121,7 @@ El proyecto valida cada entrada al cargar/compilar. Si algo no cumple, el build 
    - Usa encabezados a partir de `##` (`#` se reserva para el título principal de la nota).
 
 ### Paso 3: Verificar y publicar
+
 1. Corre `npm run dev` y revisa la nota en `/boletin` y `/boletin/<tu-slug>`.
 2. Corre `npm run build` para confirmar que pasa la validación.
 3. Crea un commit o abre un Pull Request hacia `main`.
