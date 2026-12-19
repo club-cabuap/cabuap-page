@@ -34,6 +34,9 @@ si agregas un componente para esas páginas, súmalo a la lista `KIT_PAGES` de e
 
 ## Estructura del proyecto
 
+Cómo encajan las piezas (sitio estático, validación del contenido, scripts del kit, estilos) está en
+[`docs/arquitectura.md`](docs/arquitectura.md). Las decisiones de diseño, en [`docs/adr/`](docs/adr/).
+
 ```text
 ├── content/
 │   └── boletin/             # Entradas del Boletín CABUAP en Markdown (.md)
