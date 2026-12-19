@@ -4,9 +4,11 @@ Sitio web del **Club de Algoritmia BUAP (CABUAP)** — Asociación estudiantil d
 
 ## Stack
 
-- **Next.js** (App Router) + **React** + **TypeScript**
-- **Tailwind CSS**
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**, todo generado como sitio estático
+- **CSS del kit de taste-skill** (`public/assets/`, licencia MIT) más los estilos propios del club en
+  `public/css/sitio.css`
 - **Markdown** (`gray-matter`, `react-markdown`, `remark-gfm`) para el Boletín CABUAP
+- **ESLint** y **Prettier** para el lint y el formato
 
 ## Desarrollo local
 
@@ -39,17 +41,24 @@ Cómo encajan las piezas (sitio estático, validación del contenido, scripts de
 
 ```text
 ├── content/
-│   └── boletin/             # Entradas del Boletín CABUAP en Markdown (.md)
+│   └── boletin/             # Notas del boletín en Markdown (plantilla: _TEMPLATE.md)
+├── docs/
+│   ├── arquitectura.md      # Cómo encajan las piezas del sitio
+│   └── adr/                 # Decisiones de diseño (ADR)
 ├── public/
-│   └── images/
-│       ├── branding/        # Logos oficiales de CABUAP
-│       └── boletin/         # Miniaturas e imágenes de las notas del boletín
+│   ├── assets/              # Kit de taste-skill: CSS, scripts, íconos (ver LICENSE.txt)
+│   ├── css/sitio.css        # Estilos propios del club, encima del kit
+│   ├── diapositivas/        # PDF de las clases
+│   └── images/              # branding, boletin, eventos, recursos
 └── src/
-    ├── app/                 # Rutas: /, /boletin, /boletin/[slug], /recursos, /eventos
-    ├── components/          # Navbar, Footer, ThemeToggle, BoletinFeed, ProblemsetTable, EventActions
-    ├── data/                # Datos estructurados (site.ts, recursos.ts, eventos.ts)
-    ├── lib/                 # Utilidades (lector de boletín, generador Google Calendar / .ics)
-    └── types/               # Tipos e interfaces compartidas (BoletinPost, BOLETIN_TAGS)
+    ├── app/                 # Rutas: /, /boletin, /boletin/[slug], /eventos, /recursos, 404,
+    │                        # sitemap.xml y robots.txt
+    ├── components/          # Barra, pie, carrusel, tabla del problemset, feed del boletín,
+    │                        # botones de calendario, íconos y KitScripts (carga los scripts del kit)
+    ├── data/                # Contenido editable: site.ts, eventos.ts, problemset.ts, recursos.ts
+    ├── lib/                 # Lectura y validación del boletín y los eventos, calendario (.ics),
+    │                        # fragmentos del kit y tamaño de imágenes
+    └── types/               # Tipos compartidos del boletín y los eventos
 ```
 
 ---
