@@ -65,6 +65,12 @@ Cómo encajan las piezas (sitio estático, validación del contenido, scripts de
 
 ## Cómo añadir una entrada al Boletín CABUAP
 
+> **Esto va a cambiar.** El plan es que cualquier alumno pueda solicitar una entrada desde un
+> dashboard sencillo, que un admin la autorice antes de publicarse, y que las notas tengan
+> comentarios y reacciones. Eso necesita cuentas y una base de datos, así que llegará con la
+> plataforma (ver [`docs/arquitectura.md`](docs/arquitectura.md#8-lo-que-viene-el-boletín-con-solicitudes-comentarios-y-reacciones)).
+> Mientras tanto, las notas se agregan como se explica aquí.
+
 El boletín lee automáticamente todos los archivos `.md` dentro de `content/boletin/` (excepto los que empiezan con `_`, como `_TEMPLATE.md`) y los ordena de la fecha más reciente a la más antigua. Además, **Inicio** muestra automáticamente los últimos 3 boletines.
 
 ### Paso 1: Crear el archivo `.md`

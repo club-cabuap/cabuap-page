@@ -97,3 +97,29 @@ ver [ADR 0001](adr/0001-kit-solo-en-paginas-informativas.md).
 - `src/lib/image-size.ts` lee el ancho y alto de cada foto de sus primeros bytes al compilar (PNG,
   JPEG, WebP). Con eso la página decide si la recorta o la muestra completa, sin estirarla más allá
   de su tamaño real.
+
+## 8. Lo que viene: el boletín con solicitudes, comentarios y reacciones
+
+Lo acordado hasta ahora (2026-12-18):
+
+- **Cualquier alumno puede solicitar una entrada** desde un dashboard sencillo.
+- **Un admin la autoriza** antes de que se publique.
+- Las notas publicadas tienen **comentarios y reacciones**.
+
+Esto ya no cabe en el modelo de la sección 1 (contenido en el repo, publicado con un build):
+
+- Necesita **cuentas** (alumno y admin) y una **base de datos** para las solicitudes, las notas, los
+  comentarios y las reacciones. La plataforma va a tener ambas cosas, así que el boletín se muda ahí
+  en lugar de montar una base de datos solo para él.
+- Las páginas de las notas pueden seguir siendo estáticas y regenerarse cuando un admin publica algo
+  (ISR, con `revalidateTag`). Los comentarios y las reacciones se cargan aparte, porque cambian todo
+  el tiempo.
+- La validación que hoy hace el build (sección 2) pasa a los formularios del dashboard y al
+  servidor.
+- Los comentarios necesitan **moderación** (borrar, ocultar, reportar). Al ser texto de usuarios, se
+  muestran como texto plano o Markdown sin HTML, **nunca** con los fragmentos del kit (sección 4).
+- Hay que decidir qué pasa con las notas que hoy están en `content/boletin/`: importarlas a la base
+  de datos una vez o seguir leyéndolas del repo junto a las nuevas.
+
+Cada una de estas decisiones (base de datos, cuentas, dónde corre el servidor) se registrará como ADR
+en [`docs/adr/`](adr/) antes de escribir el código.
