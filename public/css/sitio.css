@@ -557,9 +557,11 @@ html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
 #hero-h { font-size: clamp(36px, 2vw + 27px, 56px); line-height: 1.06; letter-spacing: -0.025em; }
 #hero-h + .hero__lead { font-size: clamp(17px, 0.3vw + 14px, 19px); line-height: 1.55; }
 .brand-red { color: #c81018; }
-/* el amarillo y el azul del logo, en los dos modos; el azul marino casi no se ve sobre el fondo de
-   noche (1.4:1), así que en modo noche BUAP va en un azul claro */
-.brand-yellow { color: #f6a81f; }
+/* el amarillo y el azul del logo. El amarillo del logo (#f6a81f) sobre el fondo claro da 1.48:1 y
+   casi no se lee: en modo claro va un ámbar del mismo tono, más oscuro (#b07000, 3:1, lo mínimo para
+   un título); en modo noche, el del logo. El azul marino casi no se ve sobre el fondo de noche
+   (1.4:1), así que en modo noche BUAP va en un azul claro */
+.brand-yellow { color: #b07000; }
 .brand-blue { color: #112f49; }
 html[data-theme="dark"] .brand-red { color: #ef4a4f; }
 html[data-theme="dark"] .brand-yellow { color: #f6a81f; }
