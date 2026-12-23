@@ -113,6 +113,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/ui/doc/fragment.css" />
         <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
         <link rel="stylesheet" href="/assets/ui/notify/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/chat/fragment.css" />
         <link rel="stylesheet" href="/assets/ui/checklist/fragment.css" />
         <link rel="stylesheet" href="/assets/ui/calendar/fragment.css" />
         <link rel="stylesheet" href="/assets/diagrams/diagram.css" />

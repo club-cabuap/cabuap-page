@@ -120,6 +120,17 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
    frase sola (la segunda repite los títulos de las cuatro tarjetas de abajo) */
 @media (max-width: 1023px) { #club-h .muted { display: none; } }
 
+/* FAQ: bajo el título, una de las preguntas resuelta en el chat del Discord (FAQ_CHAT); el panel
+   toma lo que deja la columna, como los paneles de las tarjetas */
+.faq__chat { --p-h: 440px; }
+.faq-chat__av { flex: none; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+.ui-msg__av.faq-chat__av { width: 22px; height: 22px; }
+@media (min-width: 1024px) {
+  .faq__side { display: flex; flex-direction: column; }
+  .faq__side > .faq__chat { flex: 1 1 auto; margin-top: var(--s-4); }
+}
+@media (max-width: 639px) { .faq__chat { --p-h: 400px; } }
+
 /* ---- Eventos ---- */
 /* el mes entero sobre el panel (calendar-frame): 440 x 452 más su margen, sin cortar filas */
 .event .panel { --p-h: 540px; }

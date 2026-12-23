@@ -12,6 +12,7 @@ import { imageSize, isNarrowPhoto, responsiveAttrs, sizeAttrs } from "@/lib/imag
 import { getAllBoletinPosts, getLatestBoletinPosts } from "@/lib/boletin";
 import {
   CONTEST_NOTIFY,
+  FAQ_CHAT,
   WATERMELON_CODE,
   WATERMELON_DOC,
   problemsetWindow,
@@ -362,13 +363,29 @@ export default function HomePage() {
         <section className="section" id="faq" aria-labelledby="faq-h">
           <div className="wrap">
             <div className="grid">
-              <div className="span-5 stack-4">
+              <div className="span-5 stack-4 faq__side">
                 <h2 id="faq-h">Preguntas sobre el club</h2>
                 <p>
                   <a className="link" href={DISCORD_URL} rel="noopener noreferrer">
                     Otra duda: escríbenos en Discord
                   </a>
                 </p>
+                {/* una de las preguntas, como se resuelve en el Discord (fragmento chat del kit) */}
+                <div className="panel faq__chat">
+                  <div className="stage stage--fade-b">
+                    <div
+                      className="at-rise fit"
+                      style={css({
+                        "--fit-max": "400px",
+                        "--ax": "max(24px, 50% - 200px)",
+                        "--ay": "40px",
+                        "--ay-sm": "24px",
+                      })}
+                      data-ui-loop=""
+                      dangerouslySetInnerHTML={{ __html: FAQ_CHAT }}
+                    />
+                  </div>
+                </div>
               </div>
               <div className="faq span-6 start-7">
                 <div className="faq__item">
