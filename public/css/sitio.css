@@ -632,13 +632,18 @@ html[data-buttons] .btn.btn--whatsapp:hover { background: #1ebe5a; }
 html[data-buttons] .btn.btn--whatsapp::after { content: none; display: none; }
 .ic-whatsapp { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
 
-/* en la barra, de 1023px para abajo solo cabe un botón junto al menú: el de WhatsApp se ve al abrirlo */
+/* ---------------------------------------------------------------- Discord y WhatsApp en la barra
+   Discretos: con borde, como el secundario del kit (que con data-buttons="arrow" es un enlace de
+   texto), el logo en su color y el nombre solo. Los botones llenos quedan para el héroe y el cierre:
+   así la primera pantalla no repite la misma acción dos veces. */
+.nav__actions .btn.nav__cta { background: var(--bg); color: var(--ink); border-color: var(--line-strong); padding-inline: var(--s-4); }
+.nav__actions .btn.nav__cta:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.nav__cta--discord .ic-discord { color: #5865f2; }
+.nav__cta--whatsapp .ic-whatsapp { color: #128c7e; }   /* el verde oscuro de WhatsApp: el claro no llega a 2:1 en el fondo claro */
+html[data-theme="dark"] .nav__cta--discord .ic-discord { color: #7983f5; }
+html[data-theme="dark"] .nav__cta--whatsapp .ic-whatsapp { color: #25d366; }
+/* de 1023px para abajo la barra cerrada deja solo Discord junto al menú (el kit solo deja el
+   primario); WhatsApp aparece al abrirlo */
 @media (max-width: 1023px) {
-  .nav:not(.is-open) .nav__actions > .btn--whatsapp { display: none; }
-}
-/* de 1024 a 1099px los dos botones y los enlaces apenas caben (a 1024 faltan 15px y la flecha de
-   Boletín se encoge a nada): los botones van un poco más juntos y con menos relleno */
-@media (min-width: 1024px) and (max-width: 1099px) {
-  .nav__actions { gap: var(--s-3); }
-  .nav__actions .btn { padding-inline: var(--s-4); }
+  .nav:not(.is-open) .nav__actions > .nav__cta--discord { display: inline-flex; }
 }

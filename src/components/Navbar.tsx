@@ -109,19 +109,27 @@ export function Navbar({ current = "inicio" }: { current?: NavSection }) {
             ),
           )}
         </nav>
+        {/* los dos accesos van discretos (con borde, el logo en su color): los botones llenos de
+            Discord y WhatsApp son la acción del héroe y del cierre, y no se repiten en la misma pantalla */}
         <div className="nav__actions">
           <ThemeToggle />
-          <a className="btn btn--primary btn--discord" href={DISCORD_URL} rel="noopener noreferrer">
+          <a
+            className="btn nav__cta nav__cta--discord"
+            href={DISCORD_URL}
+            rel="noopener noreferrer"
+            aria-label="Únete al Discord"
+          >
             <DiscordIcon />
-            Únete al Discord
+            Discord
           </a>
           <a
-            className="btn btn--primary btn--whatsapp"
+            className="btn nav__cta nav__cta--whatsapp"
             href={WHATSAPP_URL}
             rel="noopener noreferrer"
+            aria-label="Únete al WhatsApp"
           >
             <WhatsAppIcon />
-            Únete al WhatsApp
+            WhatsApp
           </a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
