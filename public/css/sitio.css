@@ -483,6 +483,15 @@ html[data-theme="dark"] .dg .dg-ic[data-icon$="logo-omegaup.webp"] { padding: 2p
   #icpc .code-typing__code { font-size: 14.5px; }
 }
 .icpc__text { align-self: start; }
+/* dos frases en el mismo párrafo, cada una en su renglón. Desde 1280 la sección mide una pantalla:
+   en una laptop baja (1280x720, 1366x768) la letra baja con la altura para que las dos quepan */
+.icpc__frase { display: block; }
+.icpc__frase + .icpc__frase { margin-top: 0.6em; }
+/* la aclaración en letra chica, en su renglón bajo la frase */
+.icpc__nota { display: block; margin-top: var(--s-3); font: 400 var(--t-body)/1.5 var(--font-text); letter-spacing: normal; }
+@media (min-width: 1280px) {
+  #icpc .mo-wh__text { font-size: min(var(--t-h2), 5.4vh); font-size: min(var(--t-h2), 5.4svh); }
+}
 .icpc__code { align-self: end; }
 @media (max-width: 1023px) { .icpc__code { margin-top: var(--s-7); } }
 

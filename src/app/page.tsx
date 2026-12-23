@@ -191,10 +191,20 @@ export default function HomePage() {
             <div className="grid fill icpc__grid">
               <div className="span-7 icpc__text">
                 <p className="t-label">ICPC</p>
+                {/* las dos frases en un solo párrafo: el momento ilumina uno por página */}
                 <p className="mo-wh__text">
-                  El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de
-                  reloj. Todo lo que hace el club apunta a ese concurso: las clases, el problemset y
-                  los <strong>interclubes</strong>.
+                  <span className="icpc__frase">
+                    El ICPC se compite en equipos de tres, con una sola computadora y cinco horas de
+                    reloj. Todo lo que hace el club apunta a ese concurso: las clases, el problemset
+                    y los <strong>interclubes</strong>.
+                  </span>{" "}
+                  <span className="icpc__frase">
+                    Cuando te preparas para los problemas de ICPC, te preparas también para los
+                    problemas de las <strong>entrevistas técnicas</strong>.{" "}
+                    <small className="icpc__nota">
+                      (Incluso los de las entrevistas son más sencillos.)
+                    </small>
+                  </span>
                 </p>
               </div>
               <div className="span-5 start-8 icpc__code">
