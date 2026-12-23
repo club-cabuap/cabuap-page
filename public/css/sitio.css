@@ -408,9 +408,6 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 .rec-books__slide { background: #11111b; }
 .rec-books__slide .frame__img { object-fit: contain; }
 @media (max-width: 1023px) { .rec-books__slide { --ratio: 56.25%; } }
-/* en teléfono el marco llena lo que queda de sus dos pantallas: la diapositiva lo cubre por su lado
-   izquierdo, el de las portadas de los libros */
-@media (max-width: 639px) { .rec-books__slide .frame__img { object-fit: cover; object-position: 0% 50%; } }
 /* en pantallas bajas o angostas (640 a 1279) la lista va sin la descripción de cada libro; en una
    tableta, en dos columnas sobre la diapositiva, para que todo quepa en su pantalla */
 @media (min-width: 640px) and (max-width: 1279px) { .rec-book__desc { display: none; } }
@@ -436,6 +433,34 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 .rec-split__visual { display: grid; place-items: center; }
 .rec-split__visual > .dg { width: 100%; }
 @media (min-width: 640px) and (max-width: 1279px) { .rec-item > p { display: none; } }
+/* desde 1280 cada sección mide una pantalla; en una laptop baja (1280x720, 1366x768) la lista de
+   presentaciones, la de libros o la de jueces no cabe: la sección crece con ella, como hace el kit en
+   tableta (columna, y su .wrap estirado para que la imagen o el diagrama siga llenando el renglón) */
+@media (min-width: 1280px) {
+  main > section:is(#diapositivas, #bibliografia, #plataformas) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > section:is(#diapositivas, #bibliografia, #plataformas) > .wrap { flex: 1 0 auto; height: auto; }
+  main > section:is(#diapositivas, #bibliografia, #plataformas) > .wrap > .fill { flex: 1 0 auto; }
+}
+
+/* Recursos en teléfono: cada imagen se ve entera, con su propia proporción. El kit estira el marco
+   para que la sección llene sus dos pantallas, y la imagen, recortada para cubrirlo, quedaba cortada
+   a los lados y alargada; aquí la sección mide lo que su contenido y el marco, lo que su imagen. */
+@media (max-width: 639px) {
+  /* el héroe: la miniatura completa arriba y la tarjeta debajo, no encima */
+  .hero--split .hero__media.rec-video { flex: none; min-height: 0; display: flex; flex-direction: column; gap: var(--s-3); padding-bottom: var(--s-3); }
+  .hero__media.rec-video > img { position: static; width: 100%; height: auto; }
+  .rec-video .ly-float { position: static; width: auto; margin-inline: var(--s-3); }
+
+  :is(#diapositivas, #bibliografia, #plataformas, #competencias) { min-height: 0; }
+  :is(#diapositivas, #bibliografia, #plataformas, #competencias) .wrap > .grid.fill { flex: none; }
+  :is(#bibliografia, #competencias) .grid.fill > .frame--fill { flex: none; height: auto; min-height: 0; }
+  .rec-decks__view, .rec-deck__page { flex: none; min-height: 0; }
+  /* la foto o la diapositiva deja de ser absoluta: el marco toma su altura */
+  :is(.rec-deck__page, .rec-books__slide, #competencias .frame--photo) { --ratio: 0px; }
+  :is(.rec-deck__page, .rec-books__slide, #competencias .frame--photo) > .frame__img { position: static; height: auto; }
+  /* el diagrama no tiene proporción propia: un marco casi cuadrado le da espacio a sus siete jueces */
+  #plataformas .grid.fill > .rec-split__visual { flex: none; height: auto; min-height: 0; aspect-ratio: 20 / 23; }
+}
 
 /* ---- ICPC: la frase y la solución que se termina de escribir ---- */
 @media (min-width: 1024px) {
