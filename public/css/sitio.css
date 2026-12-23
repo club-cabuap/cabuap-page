@@ -116,6 +116,10 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
   #faq .faq > .faq__item:first-child { padding-top: 0; }
 }
 
+/* "Lo que te da el club": en tableta y teléfono el título iría en tres renglones; ahí queda la primera
+   frase sola (la segunda repite los títulos de las cuatro tarjetas de abajo) */
+@media (max-width: 1023px) { #club-h .muted { display: none; } }
+
 /* ---- Eventos ---- */
 /* el mes entero sobre el panel (calendar-frame): 440 x 452 más su margen, sin cortar filas */
 .event .panel { --p-h: 540px; }
@@ -436,7 +440,7 @@ html:not([data-theme="dark"]) .rec-mark--chip-dark { padding: 2px 4px; backgroun
 .rec-badge {
   display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px;
   border-radius: 4px; background: color-mix(in oklab, var(--ink) 8%, var(--card)); color: var(--ink);
-  font: 500 11px/1 var(--font-mono, ui-monospace, monospace);
+  font: 600 11px/1 var(--font-text);   /* en la letra del texto, no en mono: la insignia no es código */
 }
 /* en tableta y teléfono cada enlace de las listas mide 44px para el dedo */
 @media (max-width: 1023px) { .rec-item__title, .rec-book__title a { min-height: 44px; } .rec-book__title a { display: inline-flex; align-items: center; } }

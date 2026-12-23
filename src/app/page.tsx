@@ -190,7 +190,6 @@ export default function HomePage() {
             {/* la frase arriba a la izquierda y, abajo a la derecha, una solución que se termina de escribir */}
             <div className="grid fill icpc__grid">
               <div className="span-7 icpc__text">
-                <p className="t-label">ICPC</p>
                 {/* las dos frases en un solo párrafo: el momento ilumina uno por página */}
                 <p className="mo-wh__text">
                   <span className="icpc__frase">

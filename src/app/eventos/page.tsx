@@ -184,14 +184,15 @@ export default function EventosPage() {
               <div className="wrap">
                 <div className="grid">
                   <div className="span-5 stack-5">
+                    {/* el tipo y la modalidad van con la fecha y el lugar, no como etiqueta sobre el título */}
                     <div className="stack-3">
-                      <p className="t-label">
-                        {ev.types.join(" · ")} · {ev.modality}
-                      </p>
                       <h2 id={`${ev.id}-h`}>{ev.title}</h2>
                       <p>
                         {formatEventDateRangeEs(ev.date, ev.endDate)}, {timeRange(ev)} (hora de
-                        Puebla). {placeShort(ev.location)}.
+                        Puebla). {placeShort(ev.location)}.{" "}
+                        <span className="muted">
+                          {ev.types.join(" · ")} · {ev.modality}.
+                        </span>
                       </p>
                     </div>
                     <Description text={ev.description} />
