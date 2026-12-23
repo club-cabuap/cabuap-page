@@ -423,6 +423,11 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 .rec-item__title { display: inline-flex; align-items: center; gap: var(--s-2); justify-self: start; font-weight: 500; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur) var(--ease); }
 .rec-item__title:hover { text-decoration-color: currentColor; }
 .rec-mark--img { width: 24px; height: auto; }
+/* el logo de un juez (CSES, AtCoder, omegaUp, SPOJ) a la altura del texto, sobre una placa en el tema donde
+   se perdería: blanca en modo noche (partes negras), oscura en modo claro (las letras doradas de CSES) */
+.rec-mark--logo { flex: none; width: auto; height: 24px; box-sizing: content-box; border-radius: 4px; }
+html[data-theme="dark"] .rec-mark--chip-light { padding: 2px 4px; background: #fff; }
+html:not([data-theme="dark"]) .rec-mark--chip-dark { padding: 2px 4px; background: #11111b; }
 .rec-badge {
   display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px;
   border-radius: 4px; background: color-mix(in oklab, var(--ink) 8%, var(--card)); color: var(--ink);
@@ -432,6 +437,16 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 @media (max-width: 1023px) { .rec-item__title, .rec-book__title a { min-height: 44px; } .rec-book__title a { display: inline-flex; align-items: center; } }
 .rec-split__visual { display: grid; place-items: center; }
 .rec-split__visual > .dg { width: 100%; }
+/* los logos de CSES y omegaUp en el diagrama: el kit da a cada ícono un cuadro (o 2:1 a un SVG ancho),
+   y en él estos dos logos anchos quedarían diminutos; aquí cada uno toma su propia proporción, con la
+   placa del tema donde se perdería, como en la lista */
+.dg .dg-ic:is([data-icon$="logo-cses.webp"], [data-icon$="logo-omegaup.webp"]) { width: auto !important; box-sizing: content-box; border-radius: 3px; }
+.dg .dg-ic[data-icon$="logo-cses.webp"] { aspect-ratio: 362 / 90; }
+.dg .dg-ic[data-icon$="logo-omegaup.webp"] { aspect-ratio: 188 / 96; }
+html:not([data-theme="dark"]) .dg .dg-ic[data-icon$="logo-cses.webp"] { padding: 2px 4px; background: #11111b; }
+html[data-theme="dark"] .dg .dg-ic[data-icon$="logo-omegaup.webp"] { padding: 2px 4px; background: #fff; }
+/* en teléfono los nodos con ícono son mosaicos cuadrados: con un logo ancho se vuelven píldora */
+.dg .dg-node:is(.dg-node--tile, .dg-node--gtile, .dg-node--disc):has(> .dg-ic:is([data-icon$="logo-cses.webp"], [data-icon$="logo-omegaup.webp"])) { width: auto; padding: 0 10px; border-radius: 999px; }
 @media (min-width: 640px) and (max-width: 1279px) { .rec-item > p { display: none; } }
 /* desde 1280 cada sección mide una pantalla; en una laptop baja (1280x720, 1366x768) la lista de
    presentaciones, la de libros o la de jueces no cabe: la sección crece con ella, como hace el kit en

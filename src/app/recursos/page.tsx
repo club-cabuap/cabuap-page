@@ -41,24 +41,44 @@ const SLIDE_IMAGE: Record<string, string> = {
   "slides-stl-map-set": "/images/recursos/diapositiva-stl-map-set.webp",
 };
 
-/* el ícono real de cada juez cuando existe (assets/icons, de icons.mjs); si no, sus iniciales, como
-   en la ventana del problemset: nunca un dibujo parecido a su logo */
-const PLATFORM_MARK: Record<string, { icon?: string; initials: string }> = {
+/* el ícono real de cada juez: el de assets/icons (de icons.mjs) o su logo en images/recursos; si no
+   hay ninguno, sus iniciales, como en la ventana del problemset: nunca un dibujo parecido a su logo.
+   Un logo que se pierde en un fondo va sobre una placa (chip): blanca en modo noche si tiene partes
+   negras, oscura en modo claro si es claro, como las letras doradas de CSES */
+type MarkProps = {
+  icon?: string;
+  img?: string;
+  logo?: string;
+  chip?: "light" | "dark";
+  initials: string;
+};
+const PLATFORM_MARK: Record<string, MarkProps> = {
   Codeforces: { icon: "/assets/icons/codeforces.svg", initials: "CF" },
-  "CSES Problem Set": { initials: "CS" },
-  AtCoder: { initials: "AC" },
+  "CSES Problem Set": { logo: "/images/recursos/logo-cses.webp", chip: "dark", initials: "CS" },
+  AtCoder: { logo: "/images/recursos/logo-atcoder.webp", chip: "light", initials: "AC" },
   CodeChef: { icon: "/assets/icons/codechef.svg", initials: "CC" },
-  omegaUp: { initials: "OU" },
+  omegaUp: { logo: "/images/recursos/logo-omegaup.webp", chip: "light", initials: "OU" },
+  SPOJ: { logo: "/images/recursos/logo-spoj.webp", initials: "SP" },
   LeetCode: { icon: "/assets/icons/leetcode.svg", initials: "LC" },
 };
-const COMPETITION_MARK = [
+const COMPETITION_MARK: MarkProps[] = [
   { icon: "/assets/icons/codeforces.svg", initials: "CF" },
   { img: "/images/recursos/logo-rpc.webp", initials: "RPC" },
   { initials: "OMI" },
 ];
 
 /* la marca va junto al nombre escrito: es decorativa (alt vacío) */
-function Mark({ icon, img, initials }: { icon?: string; img?: string; initials: string }) {
+function Mark({ icon, img, logo, chip, initials }: MarkProps) {
+  if (logo)
+    return (
+      <img
+        className={`rec-mark rec-mark--logo${chip ? ` rec-mark--chip-${chip}` : ""}`}
+        src={logo}
+        alt=""
+        {...sizeAttrs(logo)}
+        loading="lazy"
+      />
+    );
   if (icon)
     return (
       <img className="ic ic-24 rec-mark" src={icon} alt="" width={24} height={24} loading="lazy" />
@@ -116,10 +136,14 @@ export default function RecursosPage() {
   const judges = [...new Set(OFFICIAL_PROBLEMSET.map((p) => p.plataforma))].sort(
     (a, b) => judgeCount(b) - judgeCount(a),
   );
-  const SI: Record<string, string> = {
+  /* el ícono de cada juez en el diagrama: el de Simple Icons (assets/icons) o su logo en images/recursos */
+  const JUDGE_ICON: Record<string, string> = {
     Codeforces: "si:codeforces",
     HackerRank: "si:hackerrank",
     LeetCode: "si:leetcode",
+    CSES: "/images/recursos/logo-cses.webp",
+    omegaUp: "/images/recursos/logo-omegaup.webp",
+    SPOJ: "/images/recursos/logo-spoj.webp",
   };
   const judgesDiagram = JSON.stringify({
     layout: "hub",
@@ -127,7 +151,7 @@ export default function RecursosPage() {
     center: { label: "Problemset" },
     spokes: judges.map((j) => ({
       label: j,
-      ...(SI[j] ? { icon: SI[j] } : {}),
+      ...(JUDGE_ICON[j] ? { icon: JUDGE_ICON[j] } : {}),
       meta: `${judgeCount(j)}`,
     })),
   });
@@ -400,7 +424,7 @@ export default function RecursosPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Mark icon={mark.icon} initials={mark.initials} />
+                          <Mark {...mark} />
                           {platform.name}
                         </a>
                         <p>{platform.description}</p>

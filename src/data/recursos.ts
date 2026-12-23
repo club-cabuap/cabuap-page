@@ -212,6 +212,12 @@ export const PLATFORMS = [
     url: "https://omegaup.com/",
   },
   {
+    name: "SPOJ",
+    description:
+      "Juez clásico con un archivo enorme de problemas de todos los temas y decenas de lenguajes.",
+    url: "https://www.spoj.com/",
+  },
+  {
     name: "LeetCode",
     description: "Enfocada en entrevistas técnicas de software engineering e internships.",
     url: "https://leetcode.com/",
