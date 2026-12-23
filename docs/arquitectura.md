@@ -89,6 +89,9 @@ ver [ADR 0001](adr/0001-kit-solo-en-paginas-informativas.md).
 - Para cambiar algo del kit, a veces hay que ganarle en especificidad (por ejemplo,
   `html[data-buttons] .btn.btn--discord`). Si un estilo de `sitio.css` no se aplica, lo primero es
   ver qué regla del kit está ganando.
+- El kit es la versión 2.5. La skill 2.6 solo se usa para revisar el diseño: sus correcciones van
+  en `sitio.css` y en los componentes, con las clases del kit 2.5; ver
+  [ADR 0002](adr/0002-skill-2-6-solo-para-revisar.md).
 
 ## 7. Imágenes
 
