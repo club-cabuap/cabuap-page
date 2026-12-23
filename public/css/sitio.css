@@ -497,6 +497,16 @@ html[data-theme="dark"] .dg .dg-ic[data-icon$="logo-omegaup.webp"] { padding: 2p
   #plataformas .grid.fill > .rec-split__visual { flex: none; height: auto; min-height: 0; aspect-ratio: 20 / 23; }
 }
 
+/* ---- teléfono y tableta: una cuadrícula .fill nunca mide menos que su contenido ----
+   El kit le da a .fill «flex: 1 1 0» para que llene lo que deja la pantalla bajo el título; con eso
+   no le cuenta su contenido a la sección, y cuando las columnas se apilan y miden más que una pantalla
+   la sección se queda de una pantalla y lo de abajo se encima sobre la siguiente (el código del ICPC
+   sobre «Lo que te da el club», el último video de Clases). Con «1 0 auto» sigue llenando la pantalla
+   y, si no cabe, la sección crece. */
+@media (max-width: 1023px) {
+  main > :is(section, .section):not(.hero) > .wrap > .grid.fill { flex: 1 0 auto; }
+}
+
 /* ---- ICPC: la frase y la solución que se termina de escribir ---- */
 @media (min-width: 1024px) {
   #icpc .icpc__grid { grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
