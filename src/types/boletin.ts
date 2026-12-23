@@ -19,6 +19,8 @@ export interface BoletinPost {
   tags: BoletinTag[];
   /** Ruta en /public/images/boletin/ o URL remota (opcional) */
   thumbnail?: string;
+  /** Foto grande opcional para el carrusel del inicio, en /public/images/ (si la miniatura es chica) */
+  cover?: string;
   /** Enlace opcional a audio (https:// o /audio/) */
   audioUrl?: string;
   /** Título opcional mostrado en el reproductor de audio */

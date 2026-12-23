@@ -1,54 +1,237 @@
 import type { Metadata } from "next";
-import { Calendar } from "lucide-react";
-import { EventCard } from "@/components/EventCard";
+import type { CSSProperties } from "react";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { EventActions } from "@/components/EventActions";
 import { getAllEvents } from "@/lib/eventos";
+import { getAllBoletinSummaries } from "@/lib/boletin";
+import { monthCalendar } from "@/lib/fragments";
+import { sizeAttrs } from "@/lib/image-size";
+import { DiscordIcon } from "@/components/DiscordIcon";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/site";
+import { formatEventDateRangeEs, toEventIsoRange, type ClubEvent } from "@/types/eventos";
 
 export const metadata: Metadata = {
   title: "Eventos",
   description:
-    "Calendario de concursos, sesiones y talleres de CABUAP con integración directa a Google Calendar y descarga de archivo .ics.",
+    "Concursos, sesiones y talleres de CABUAP, con enlace a Google Calendar y archivo .ics para cada evento.",
 };
+
+const css = (vars: Record<string, string>) => vars as CSSProperties;
+
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+/** "2026-12-04" -> "4 dic 2026" */
+const shortDate = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+
+/* El lugar se muestra con calle y barrio, sin número ni código postal; Google Calendar y el .ics
+   reciben la dirección completa. */
+const placeName = (location: string) => location.split("—")[0].trim();
+const placeShort = (location: string) =>
+  location
+    .replace(/\s*No\.\s*\d+[A-Za-z]?/g, "")
+    .replace(/,?\s*C\.P\.\s*\d{5}/g, "")
+    .replace(/\s*—\s*/, ", ")
+    .replace(/,\s*Pue\.?$/, "")
+    .trim();
+
+const timeRange = (ev: ClubEvent) =>
+  ev.endTime ? `${ev.startTime} a ${ev.endTime}` : ev.startTime;
+
+/* La descripción admite párrafos (línea en blanco) y viñetas («•» al inicio de línea). */
+function Description({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\n\s*\n/).map((block, i) => {
+        const lines = block
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
+        const intro = lines.filter((l) => !l.startsWith("•"));
+        const bullets = lines.filter((l) => l.startsWith("•")).map((l) => l.replace(/^•\s*/, ""));
+        return (
+          <div className="stack-2" key={i}>
+            {intro.map((l, j) => (
+              <p key={j}>{l}</p>
+            ))}
+            {bullets.length > 0 && (
+              <ul className="event__rules">
+                {bullets.map((b, j) => (
+                  <li key={j}>– {b}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+/* la hora del build: la página es estática, así que se toma una vez al compilar y no en cada render
+   (EventActions la vuelve a calcular en el navegador) */
+const BUILT_AT = Date.now();
 
 export default function EventosPage() {
   const events = getAllEvents();
+  const notes = getAllBoletinSummaries();
+  const latest = events[0];
 
   return (
-    <div>
-      {/* Header */}
-      <section className="border-b border-slate-200 bg-[#0B1B3B] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#F5A623]">
-            <Calendar className="h-3.5 w-3.5" />
-            Agenda CABUAP
+    <>
+      <Navbar current="eventos" />
+      <main id="top">
+        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text grid hero__grid">
+              <div className="hero__text span-5">
+                <h1 id="hero-h">Eventos y concursos del club</h1>
+                <p className="hero__lead">
+                  Concursos, sesiones y talleres de CABUAP. Cada evento se guarda en Google Calendar
+                  o se descarga como archivo .ics para Apple Calendar u Outlook.
+                </p>
+                <div className="btn-row">
+                  <a
+                    className="btn btn--primary btn--discord"
+                    href={DISCORD_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <DiscordIcon />
+                    Únete al Discord
+                  </a>
+                  <a
+                    className="btn btn--primary btn--whatsapp"
+                    href={WHATSAPP_URL}
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon />
+                    Únete al WhatsApp
+                  </a>
+                  {latest && (
+                    <a className="btn btn--secondary" href={`#${latest.id}`}>
+                      Ver el último evento
+                    </a>
+                  )}
+                </div>
+              </div>
+              {latest?.thumbnail && (
+                <div className="hero__media span-6 start-7">
+                  <img
+                    src={latest.thumbnail}
+                    alt={`Participantes del ${latest.title}`}
+                    style={css({ "--ly-pos": "38% 50%" })}
+                    {...sizeAttrs(latest.thumbnail)}
+                    fetchPriority="high"
+                    data-source="client"
+                    data-subject={latest.title}
+                  />
+                  <div className="ly-float">
+                    <div className="ly-float__row">
+                      <span className="ly-live">{placeName(latest.location)}</span>
+                      <span>{shortDate(latest.date)}</span>
+                    </div>
+                    <div className="ly-float__title">{latest.title}</div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Eventos y Concursos
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Consulta próximas sesiones, talleres y concursos del club. Puedes guardar
-            cualquier evento directamente en tu Google Calendar o descargar el archivo{" "}
-            <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-amber-200">
-              .ics
-            </code>{" "}
-            para importarlo en tu calendario favorito.
-          </p>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        {events.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
-            No hay eventos programados por el momento. Mantente atento a nuestras
-            redes y al Boletín CABUAP.
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {events.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
+        {events.length === 0 && (
+          <section className="section" id="sin-eventos" aria-labelledby="sin-eventos-h">
+            <div className="wrap stack-4">
+              <h2 id="sin-eventos-h">No hay eventos del club programados</h2>
+              <p>Las convocatorias salen primero en Discord y en el boletín.</p>
+              <p>
+                <a className="link" href="/boletin">
+                  Leer el boletín del club
+                </a>
+              </p>
+            </div>
+          </section>
         )}
-      </section>
-    </div>
+
+        {events.map((ev) => {
+          const [y, m, d] = ev.date.split("-").map(Number);
+          const endDay =
+            ev.endDate && ev.endDate.slice(0, 7) === ev.date.slice(0, 7)
+              ? Number(ev.endDate.slice(8))
+              : d;
+          const sameMonth = notes.filter((n) => n.date.slice(0, 7) === ev.date.slice(0, 7));
+          const note = notes.find((n) => n.date === ev.date);
+          const rows = [
+            { day: d, title: ev.title, sub: `${placeName(ev.location)} · ${timeRange(ev)}` },
+            ...sameMonth.map((n) => ({
+              day: Number(n.date.slice(8)),
+              title: n.title,
+              sub: n.tags.join(", "),
+            })),
+          ];
+          const pastAtBuild = BUILT_AT > new Date(toEventIsoRange(ev).endIso).getTime();
+
+          return (
+            <section
+              className="section event"
+              id={ev.id}
+              aria-labelledby={`${ev.id}-h`}
+              style={css({ "--hm": "2" })}
+              key={ev.id}
+            >
+              <div className="wrap">
+                <div className="grid">
+                  <div className="span-5 stack-5">
+                    <div className="stack-3">
+                      <p className="t-label">
+                        {ev.types.join(" · ")} · {ev.modality}
+                      </p>
+                      <h2 id={`${ev.id}-h`}>{ev.title}</h2>
+                      <p>
+                        {formatEventDateRangeEs(ev.date, ev.endDate)}, {timeRange(ev)} (hora de
+                        Puebla). {placeShort(ev.location)}.
+                      </p>
+                    </div>
+                    <Description text={ev.description} />
+                    <EventActions
+                      event={ev}
+                      pastAtBuild={pastAtBuild}
+                      note={note ? { slug: note.slug, title: note.title } : undefined}
+                    />
+                  </div>
+                  <div className="panel span-6 start-7">
+                    <div className="stage">
+                      <div
+                        className="at-rise fit"
+                        style={css({
+                          "--fit-max": "440px",
+                          "--ax": "max(24px, 50% - 220px)",
+                          "--ay": "48px",
+                          "--ay-sm": "24px",
+                        })}
+                        data-ui-loop=""
+                        dangerouslySetInnerHTML={{
+                          __html: monthCalendar({
+                            year: y,
+                            month: m,
+                            start: d,
+                            end: endDay,
+                            mark: d,
+                            rows,
+                          }),
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </main>
+      <Footer />
+    </>
   );
 }

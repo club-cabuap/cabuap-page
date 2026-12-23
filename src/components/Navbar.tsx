@@ -1,100 +1,140 @@
-"use client";
+import { getLatestBoletinPosts } from "@/lib/boletin";
+import { formatBoletinDate } from "@/types/boletin";
+import { DiscordIcon } from "@/components/DiscordIcon";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { DISCORD_URL, WHATSAPP_URL } from "@/data/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { sizeAttrs } from "@/lib/image-size";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import { SITE_CONFIG } from "@/data/site";
-import { CabuapLogo } from "./CabuapLogo";
+export type NavSection = "inicio" | "recursos" | "boletin" | "eventos";
 
-export function Navbar() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+const LINKS: { id: NavSection; label: string; href: string }[] = [
+  { id: "recursos", label: "Recursos", href: "/recursos" },
+  { id: "boletin", label: "Boletín", href: "/boletin" },
+  { id: "eventos", label: "Eventos", href: "/eventos" },
+];
+
+const Chevron = () => (
+  <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
+    <path
+      d="M3 4.5l3 3 3-3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/*
+  nav-cards (sections-library.md): una barra fija y opaca sobre el .wrap. "Boletín" abre un panel con
+  las tres notas más recientes, cada una con su foto. Los enlaces son <a> normales: cada página se
+  carga completa y el kit arranca en ella.
+*/
+export function Navbar({ current = "inicio" }: { current?: NavSection }) {
+  const posts = getLatestBoletinPosts(3).filter((post) => post.thumbnail);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="flex items-end gap-3.5" onClick={() => setOpen(false)}>
-          <CabuapLogo variant="dark" size="md" />
-          <span className="hidden border-l-2 border-[#F5A623] pl-3 pb-0.5 text-sm font-bold tracking-tight text-[#0B1B3B] sm:inline lg:text-base">
-            Club de Algoritmia BUAP
-          </span>
-        </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
-          {SITE_CONFIG.navLinks.map((item) => {
-            const isActive =
-              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  isActive
-                    ? "bg-[#0B1B3B] text-white"
-                    : "text-slate-700 hover:bg-slate-100 hover:text-[#0B1B3B]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          <a
-            href="https://www.instagram.com/cabuap.ig/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-2 rounded-lg bg-[#F5A623] px-4 py-2 text-sm font-bold text-[#0B1B3B] shadow-xs transition hover:bg-[#e59716]"
-          >
-            Únete
-          </a>
+    <header className="nav">
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#top">
+          Saltar al contenido
+        </a>
+        <a className="nav__logo" href="/">
+          {/* el logo a color en modo claro y el amarillo en modo noche (archivos del club, sin redibujar) */}
+          <img
+            className="nav__brand nav__brand--light"
+            src="/images/branding/logo-cabuap-color-300.webp"
+            alt="CABUAP"
+            width={300}
+            height={89}
+          />
+          <img
+            className="nav__brand nav__brand--dark"
+            src="/images/branding/logo-cabuap-amarillo-300.webp"
+            alt="CABUAP"
+            width={300}
+            height={89}
+            loading="lazy"
+          />
+        </a>
+        <nav className="nav__links" aria-label="Principal">
+          {LINKS.map((link) =>
+            link.id === "boletin" && posts.length > 0 ? (
+              <div className="nav__item" key={link.id}>
+                <a
+                  className="nav__link"
+                  href={link.href}
+                  aria-current={current === link.id ? "page" : undefined}
+                >
+                  {link.label} <Chevron />
+                </a>
+                <div className="nav__menu">
+                  <div className="wrap grid">
+                    {posts.map((post) => (
+                      <a
+                        className="menu-card span-4"
+                        href={`/boletin/${post.slug}`}
+                        key={post.slug}
+                      >
+                        <div className="panel">
+                          <img
+                            className="frame__img"
+                            src={post.thumbnail}
+                            alt=""
+                            loading="lazy"
+                            {...sizeAttrs(post.thumbnail ?? "")}
+                            data-source="client"
+                            data-subject={post.title}
+                          />
+                        </div>
+                        <span className="t-card">{post.title}</span>
+                        <span className="t-small muted">{formatBoletinDate(post.date)}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="nav__item" key={link.id}>
+                <a
+                  className="nav__link"
+                  href={link.href}
+                  aria-current={current === link.id ? "page" : undefined}
+                >
+                  {link.label}
+                </a>
+              </div>
+            ),
+          )}
         </nav>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-label="Abrir menú de navegación"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <div className="nav__actions">
+          <ThemeToggle />
+          <a className="btn btn--primary btn--discord" href={DISCORD_URL} rel="noopener noreferrer">
+            <DiscordIcon />
+            Únete al Discord
+          </a>
+          <a
+            className="btn btn--primary btn--whatsapp"
+            href={WHATSAPP_URL}
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon />
+            Únete al WhatsApp
+          </a>
+        </div>
+        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              d="M2 5h14M2 13h14"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
       </div>
-
-      {/* Mobile drawer */}
-      {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Navegación móvil">
-            {SITE_CONFIG.navLinks.map((item) => {
-              const isActive =
-                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                    isActive
-                      ? "bg-[#0B1B3B] text-white"
-                      : "text-slate-700 hover:bg-slate-100"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <a
-              href="https://www.instagram.com/cabuap.ig/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 rounded-lg bg-[#F5A623] px-4 py-2.5 text-center text-sm font-bold text-[#0B1B3B]"
-            >
-              Síguenos en Instagram
-            </a>
-          </nav>
-        </div>
-      )}
     </header>
   );
 }
