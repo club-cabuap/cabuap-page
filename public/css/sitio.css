@@ -17,6 +17,11 @@
 .footer__social:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); transform: translateY(-2px); }
 .footer__social:active { transform: translateY(0) scale(0.96); }
 html[data-theme="dark"] .footer__social .ic-ink { filter: invert(1); }
+/* el cierre (footer.closing) mide lo que su contenido en todos los anchos. El kit lo estira a una
+   pantalla (dos en teléfono, .g2m) y entre el botón de Discord y las columnas quedaba un hueco de
+   media pantalla; aquí van a una distancia fija, la de una sección a otra */
+footer.footer.closing { height: auto; min-height: 0; }
+footer.footer.closing > .wrap { height: auto; grid-template-rows: auto auto; row-gap: clamp(var(--s-8), 8vw, 112px); }
 .nav__logo .nav__brand--dark { display: none; }
 html[data-theme="dark"] .nav__logo .nav__brand--light { display: none; }
 html[data-theme="dark"] .nav__logo .nav__brand--dark { display: block; }

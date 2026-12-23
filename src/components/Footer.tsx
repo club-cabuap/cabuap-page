@@ -3,7 +3,8 @@ import { DISCORD_URL, SITE_CONFIG } from "@/data/site";
 import { getLatestBoletinPosts } from "@/lib/boletin";
 
 /*
-  footer.closing (layout-v4.md): el cierre y el pie en una sola pantalla (dos en teléfono, .g2m). Fila 1, close-type: el h2,
+  footer.closing (layout-v4.md): el cierre y el pie, del alto de su contenido (sitio.css; el kit lo
+  estira a una pantalla y dejaba un hueco entre el botón y las columnas). Fila 1, close-type: el h2,
   una línea y el botón grande con la acción principal, palabra por palabra. Fila 2, footer-columns:
   el club en una línea, las columnas en el orden de la barra y la fila legal.
 */
