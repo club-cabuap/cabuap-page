@@ -665,6 +665,20 @@ html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
   .hero--club .hero__stage.hero-carousel { aspect-ratio: auto; flex: 1 1 auto; min-height: 280px; --cf-w: 76%; --cf-side: 92%; }
 }
 
+/* el héroe de Eventos (hero--film): el recuadro con el título y los botones abajo a la izquierda, el
+   enlace al evento (con un calendario en el disco) abajo a la derecha */
+.ev-hero .hero__over h1#hero-h { margin: 0; }
+.ev-hero .ly-play { color: #fff; text-decoration: none; }
+.ev-hero .ly-play__label { max-width: 300px; }
+.ev-hero .ly-play__disc svg { margin-left: 0; width: 22px; height: 22px; }
+/* en un teléfono el héroe cabe en su pantalla: la foto más baja y sin el enlace al evento (el botón
+   «Ver el último evento» lleva al mismo lugar) */
+@media (max-width: 639px) {
+  .ev-hero .hero__media { justify-content: flex-start; background: var(--p-inv-bg); }
+  .ev-hero .hero__media > img { position: relative; height: 30svh; min-height: 200px; }
+  .ev-hero .hero__over > .ly-play { display: none; }
+}
+
 /* en computadora el bloque del título se centra a la altura de la foto */
 @media (min-width: 1024px) { .hero__text:has(> #hero-h) { align-self: center; } }
 

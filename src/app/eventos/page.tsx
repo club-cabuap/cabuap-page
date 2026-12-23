@@ -71,6 +71,35 @@ function Description({ text }: { text: string }) {
   );
 }
 
+/* el título, la entrada y los botones del héroe (en el recuadro sobre la foto, o solos si el último
+   evento no tiene foto) */
+function HeroText({ latest }: { latest?: ClubEvent }) {
+  return (
+    <>
+      <h1 id="hero-h">Eventos del club</h1>
+      <p className="hero__lead">
+        Concursos, sesiones y talleres de CABUAP. Cada evento se guarda en Google Calendar o se
+        descarga como archivo .ics para Apple Calendar u Outlook.
+      </p>
+      <div className="btn-row">
+        <a className="btn btn--primary btn--discord" href={DISCORD_URL} rel="noopener noreferrer">
+          <DiscordIcon />
+          Únete al Discord
+        </a>
+        <a className="btn btn--primary btn--whatsapp" href={WHATSAPP_URL} rel="noopener noreferrer">
+          <WhatsAppIcon />
+          Únete al WhatsApp
+        </a>
+        {latest && (
+          <a className="btn btn--secondary" href={`#${latest.id}`}>
+            Ver el último evento
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
+
 /* la hora del build: la página es estática, así que se toma una vez al compilar y no en cada render
    (EventActions la vuelve a calcular en el navegador) */
 const BUILT_AT = Date.now();
@@ -84,57 +113,55 @@ export default function EventosPage() {
     <>
       <Navbar current="eventos" />
       <main id="top">
-        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+        {/* HERO film: la foto del último evento llena la primera pantalla; el título, la entrada y
+            los botones van en un recuadro sólido abajo a la izquierda y el enlace al evento, abajo a
+            la derecha. Nada se pone encima de la foto para que se lea el texto (sin velos). */}
+        <section
+          className={`hero ${latest?.thumbnail ? "hero--film" : "hero--statement"} ev-hero`}
+          data-enter
+          aria-labelledby="hero-h"
+        >
           <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
-                <h1 id="hero-h">Eventos y concursos del club</h1>
-                <p className="hero__lead">
-                  Concursos, sesiones y talleres de CABUAP. Cada evento se guarda en Google Calendar
-                  o se descarga como archivo .ics para Apple Calendar u Outlook.
-                </p>
-                <div className="btn-row">
-                  <a
-                    className="btn btn--primary btn--discord"
-                    href={DISCORD_URL}
-                    rel="noopener noreferrer"
-                  >
-                    <DiscordIcon />
-                    Únete al Discord
-                  </a>
-                  <a
-                    className="btn btn--primary btn--whatsapp"
-                    href={WHATSAPP_URL}
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon />
-                    Únete al WhatsApp
-                  </a>
-                  {latest && (
-                    <a className="btn btn--secondary" href={`#${latest.id}`}>
-                      Ver el último evento
-                    </a>
-                  )}
-                </div>
-              </div>
-              {latest?.thumbnail && (
-                <div className="hero__media span-6 start-7">
+            <div className="hero-text hero__in">
+              {latest?.thumbnail ? (
+                <div className="hero__media hero__fill">
                   <img
                     src={latest.thumbnail}
                     alt={`Participantes del ${latest.title}`}
-                    style={css({ "--ly-pos": "38% 50%" })}
+                    style={css({ "--ly-pos": "50% 30%", "--ly-pos-phone": "30% 40%" })}
                     {...sizeAttrs(latest.thumbnail)}
                     fetchPriority="high"
                     data-source="client"
                     data-subject={latest.title}
                   />
-                  <div className="ly-float">
-                    <div className="ly-float__row">
-                      <span className="ly-live">{placeName(latest.location)}</span>
-                      <span>{shortDate(latest.date)}</span>
+                  <div className="hero__over">
+                    <div>
+                      <HeroText latest={latest} />
                     </div>
-                    <div className="ly-float__title">{latest.title}</div>
+                    <a className="ly-play" href={`#${latest.id}`}>
+                      <span className="ly-play__disc" aria-hidden="true">
+                        <svg viewBox="0 0 18 18">
+                          <path
+                            d="M5 1.5v2M13 1.5v2M2.5 6.5h13M3.5 3.5h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="ly-play__label">
+                        {latest.title}
+                        <small>
+                          {shortDate(latest.date)} · {placeName(latest.location)}
+                        </small>
+                      </span>
+                    </a>
                   </div>
+                </div>
+              ) : (
+                <div>
+                  <HeroText latest={latest} />
                 </div>
               )}
             </div>
