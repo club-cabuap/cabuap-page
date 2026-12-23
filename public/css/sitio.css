@@ -649,6 +649,22 @@ html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
   .hero-carousel > img.is-wrap { animation: none; }
   .hero-carousel__card { animation: none; }
 }
+/* el héroe del inicio (hero--product): el nombre a la izquierda, en dos renglones y más grande que
+   el de las otras páginas; la entrada y los tres botones a la derecha, en una sola fila. Abajo, el
+   carrusel a todo lo ancho de la pantalla: la foto activa al centro y las vecinas enteras a los
+   lados (sin el margen negativo del kit, para que las fotos no toquen la sección de abajo) */
+.hero--club h1#hero-h { font-size: clamp(40px, 3.2vw + 22px, 72px); line-height: 1; letter-spacing: -0.035em; }
+@media (min-width: 1024px) {
+  .hero--club.hero--product .hero__head h1 { grid-column: 1 / span 6; }
+  .hero--club.hero--product .hero__head .hero__lead,
+  .hero--club.hero--product .hero__head > .btn-row { grid-column: 7 / -1; }
+}
+.hero--club .hero__stage.hero-carousel { margin-bottom: 0; overflow: hidden; --cf-w: min(46%, 640px); --cf-side: 104%; }
+@media (max-width: 1023px) { .hero--club .hero__stage.hero-carousel { --cf-w: 62%; --cf-side: 96%; } }
+@media (max-width: 639px) {
+  .hero--club .hero__stage.hero-carousel { aspect-ratio: auto; flex: 1 1 auto; min-height: 280px; --cf-w: 76%; --cf-side: 92%; }
+}
+
 /* en computadora el bloque del título se centra a la altura de la foto */
 @media (min-width: 1024px) { .hero__text:has(> #hero-h) { align-self: center; } }
 

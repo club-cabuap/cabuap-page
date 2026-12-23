@@ -99,22 +99,25 @@ export default function HomePage() {
     <>
       <Navbar current="inicio" />
       <main id="top">
-        {/* HERO split: el texto en span-5, la foto del concurso en span-6 start-7 */}
-        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+        {/* HERO product: arriba el nombre a la izquierda y la entrada con los botones a la derecha;
+            abajo, a todo lo ancho, el carrusel con las fotos de las notas del boletín */}
+        <section className="hero hero--product hero--club" data-enter aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
-                {/* el nombre en los colores del logo: Club en rojo, Algoritmia en amarillo, BUAP en azul */}
-                <h1 id="hero-h">
-                  <span className="brand-red">Club</span> de{" "}
-                  <span className="brand-yellow">Algoritmia</span> de la{" "}
-                  <span className="brand-blue">BUAP</span>
-                </h1>
-                <p className="hero__lead">
-                  Entrenamos para el ICPC en la Facultad de Ciencias de la Computación: clases en
-                  C++, un problemset de {problems.length} problemas y concursos contra otras
-                  universidades.
-                </p>
+            <div className="hero-text hero__in">
+              <div className="hero__head">
+                <div>
+                  {/* el nombre en los colores del logo: Club en rojo, Algoritmia en amarillo, BUAP en azul */}
+                  <h1 id="hero-h">
+                    <span className="brand-red">Club</span> de{" "}
+                    <span className="brand-yellow">Algoritmia</span> de la{" "}
+                    <span className="brand-blue">BUAP</span>
+                  </h1>
+                  <p className="hero__lead">
+                    Entrenamos para el ICPC en la Facultad de Ciencias de la Computación: clases en
+                    C++, un problemset de {problems.length} problemas y concursos contra otras
+                    universidades.
+                  </p>
+                </div>
                 <div className="btn-row">
                   <a
                     className="btn btn--primary btn--discord"
@@ -137,7 +140,7 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
-              <HeroCarousel slides={heroSlides} />
+              <HeroCarousel slides={heroSlides} className="hero__stage" />
             </div>
           </div>
         </section>
