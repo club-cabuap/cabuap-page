@@ -136,6 +136,38 @@ export const CONTEST_NOTIFY = `<div class="ui ui-notify" data-ui="notify">
   </ul>
 </div>`;
 
+/** chat: una duda de las preguntas frecuentes respondida como en el Discord del club; la respuesta y
+    sus fuentes son las de la página (la Semana 1 del problemset y la Clase 2), nada inventado; responde
+    el club, con su ícono (no el del asistente del kit, que se lee como un bot) */
+export const FAQ_CHAT = `<div class="ui ui-panel ui-chat" data-ui="chat">
+  <div class="ui-head">
+    <img class="faq-chat__av" src="/images/branding/icono-192.png" alt="" width="20" height="20">
+    <div class="ui-title">Discord del club</div>
+  </div>
+  <div class="ui-chat__body">
+    <div class="ui-msg ui-msg--me" data-chat-q>
+      <span class="ui-msg__text">¿Puedo entrar al club si nunca he programado?</span>
+    </div>
+    <div class="ui-msg ui-msg--bot" data-chat-a>
+      <img class="ui-msg__av faq-chat__av" src="/images/branding/icono-192.png" alt="" width="22" height="22">
+      <span class="ui-msg__col">
+        <span class="ui-chat__answer">Sí. La Semana 1 empieza con <b>A+B</b> y la Clase 2 es una introducción a C++.</span>
+        <span class="ui-chat__srcs">
+          <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Problemset, Semana 1</span>
+          <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Clase 2: C++</span>
+        </span>
+      </span>
+    </div>
+    <div class="ui-msg ui-msg--me">
+      <span class="ui-msg__text">¡Gracias!</span>
+    </div>
+  </div>
+  <div class="ui-chat__input">
+    <span class="ui-chat__ph">Escribe un mensaje</span>
+    <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</div>`;
+
 /** checklist: el temario de las diapositivas del club */
 export function syllabusChecklist(topics: string[], done: number) {
   const items = topics

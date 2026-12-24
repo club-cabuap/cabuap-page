@@ -166,11 +166,12 @@ export default function RecursosPage() {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
-                <h1 id="hero-h">Recursos del club de programación competitiva</h1>
+                <h1 id="hero-h">Recursos para entrenar</h1>
                 <p className="hero__lead">
-                  {problems} problemas por semana y tema, {YOUTUBE_CLASSES.length} clases en
-                  YouTube, {SLIDES_RESOURCES.length} presentaciones en PDF y los libros que usa el
-                  club. Tu avance en el problemset se guarda en este navegador.
+                  Para programación competitiva: {problems} problemas por semana y tema,{" "}
+                  {YOUTUBE_CLASSES.length} clases en YouTube, {SLIDES_RESOURCES.length}{" "}
+                  presentaciones en PDF y los libros que usa el club. Tu avance en el problemset se
+                  guarda en este navegador.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#problemset">

@@ -17,6 +17,11 @@
 .footer__social:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); transform: translateY(-2px); }
 .footer__social:active { transform: translateY(0) scale(0.96); }
 html[data-theme="dark"] .footer__social .ic-ink { filter: invert(1); }
+/* el cierre (footer.closing) mide lo que su contenido en todos los anchos. El kit lo estira a una
+   pantalla (dos en teléfono, .g2m) y entre el botón de Discord y las columnas quedaba un hueco de
+   media pantalla; aquí van a una distancia fija, la de una sección a otra */
+footer.footer.closing { height: auto; min-height: 0; }
+footer.footer.closing > .wrap { height: auto; grid-template-rows: auto auto; row-gap: clamp(var(--s-8), 8vw, 112px); }
 .nav__logo .nav__brand--dark { display: none; }
 html[data-theme="dark"] .nav__logo .nav__brand--light { display: none; }
 html[data-theme="dark"] .nav__logo .nav__brand--dark { display: block; }
@@ -110,6 +115,21 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
   #faq .faq > .faq__item { padding-block: 40px; gap: var(--s-3); }
   #faq .faq > .faq__item:first-child { padding-top: 0; }
 }
+
+/* "Lo que te da el club": en tableta y teléfono el título iría en tres renglones; ahí queda la primera
+   frase sola (la segunda repite los títulos de las cuatro tarjetas de abajo) */
+@media (max-width: 1023px) { #club-h .muted { display: none; } }
+
+/* FAQ: bajo el título, una de las preguntas resuelta en el chat del Discord (FAQ_CHAT); el panel
+   toma lo que deja la columna, como los paneles de las tarjetas */
+.faq__chat { --p-h: 440px; }
+.faq-chat__av { flex: none; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+.ui-msg__av.faq-chat__av { width: 22px; height: 22px; }
+@media (min-width: 1024px) {
+  .faq__side { display: flex; flex-direction: column; }
+  .faq__side > .faq__chat { flex: 1 1 auto; margin-top: var(--s-4); }
+}
+@media (max-width: 639px) { .faq__chat { --p-h: 400px; } }
 
 /* ---- Eventos ---- */
 /* el mes entero sobre el panel (calendar-frame): 440 x 452 más su margen, sin cortar filas */
@@ -431,7 +451,7 @@ html:not([data-theme="dark"]) .rec-mark--chip-dark { padding: 2px 4px; backgroun
 .rec-badge {
   display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px;
   border-radius: 4px; background: color-mix(in oklab, var(--ink) 8%, var(--card)); color: var(--ink);
-  font: 500 11px/1 var(--font-mono, ui-monospace, monospace);
+  font: 600 11px/1 var(--font-text);   /* en la letra del texto, no en mono: la insignia no es código */
 }
 /* en tableta y teléfono cada enlace de las listas mide 44px para el dedo */
 @media (max-width: 1023px) { .rec-item__title, .rec-book__title a { min-height: 44px; } .rec-book__title a { display: inline-flex; align-items: center; } }
@@ -475,6 +495,16 @@ html[data-theme="dark"] .dg .dg-ic[data-icon$="logo-omegaup.webp"] { padding: 2p
   :is(.rec-deck__page, .rec-books__slide, #competencias .frame--photo) > .frame__img { position: static; height: auto; }
   /* el diagrama no tiene proporción propia: un marco casi cuadrado le da espacio a sus siete jueces */
   #plataformas .grid.fill > .rec-split__visual { flex: none; height: auto; min-height: 0; aspect-ratio: 20 / 23; }
+}
+
+/* ---- teléfono y tableta: una cuadrícula .fill nunca mide menos que su contenido ----
+   El kit le da a .fill «flex: 1 1 0» para que llene lo que deja la pantalla bajo el título; con eso
+   no le cuenta su contenido a la sección, y cuando las columnas se apilan y miden más que una pantalla
+   la sección se queda de una pantalla y lo de abajo se encima sobre la siguiente (el código del ICPC
+   sobre «Lo que te da el club», el último video de Clases). Con «1 0 auto» sigue llenando la pantalla
+   y, si no cabe, la sección crece. */
+@media (max-width: 1023px) {
+  main > :is(section, .section):not(.hero) > .wrap > .grid.fill { flex: 1 0 auto; }
 }
 
 /* ---- ICPC: la frase y la solución que se termina de escribir ---- */
@@ -556,10 +586,27 @@ html[data-theme="dark"] .code-typing__status b { color: #5fd38d; }
    un poco más grande, para que no se vea un título enorme sobre un párrafo chico */
 #hero-h { font-size: clamp(36px, 2vw + 27px, 56px); line-height: 1.06; letter-spacing: -0.025em; }
 #hero-h + .hero__lead { font-size: clamp(17px, 0.3vw + 14px, 19px); line-height: 1.55; }
+/* el boletín usa hero--editorial: ahí el título es la imagen y lleva el tamaño grande del kit
+   (156 px en computadora, 56 en teléfono), no los 56 px de los héroes partidos */
+.hero--editorial h1#hero-h { font-size: var(--ly-h1-mega); line-height: .98; letter-spacing: var(--display-tracking-xl, -0.04em); }
+/* Boletín en un teléfono o una tableta: el título arriba (sin la píldora), la foto de la nota destacada llena el
+   espacio de en medio con su tarjeta, y abajo la entrada (sin la línea de la destacada, que ya está
+   en la tarjeta) y los botones */
+.bol-hero__photo { display: none; }
+@media (max-width: 1023px) {
+  .bol-hero h1#hero-h { margin-block: 0; padding-block: var(--s-2) var(--s-5); }
+  .bol-hero h1 .ly-pic { display: none; }
+  .bol-hero__photo { display: block; flex: 1 1 auto; min-height: 200px; margin-bottom: var(--s-5); color: inherit; text-decoration: none; }
+  .bol-hero__photo .ly-float { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); width: auto; }
+  .bol-hero__photo .ly-float__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bol-hero .hero__lead .muted { display: none; }
+}
 .brand-red { color: #c81018; }
-/* el amarillo y el azul del logo, en los dos modos; el azul marino casi no se ve sobre el fondo de
-   noche (1.4:1), así que en modo noche BUAP va en un azul claro */
-.brand-yellow { color: #f6a81f; }
+/* el amarillo y el azul del logo. El amarillo del logo (#f6a81f) sobre el fondo claro da 1.48:1 y
+   casi no se lee: en modo claro va un ámbar del mismo tono, más oscuro (#b07000, 3:1, lo mínimo para
+   un título); en modo noche, el del logo. El azul marino casi no se ve sobre el fondo de noche
+   (1.4:1), así que en modo noche BUAP va en un azul claro */
+.brand-yellow { color: #b07000; }
 .brand-blue { color: #112f49; }
 html[data-theme="dark"] .brand-red { color: #ef4a4f; }
 html[data-theme="dark"] .brand-yellow { color: #f6a81f; }
@@ -612,6 +659,36 @@ html[data-theme="dark"] .brand-blue { color: #6aa6ff; }
   .hero-carousel > img.is-wrap { animation: none; }
   .hero-carousel__card { animation: none; }
 }
+/* el héroe del inicio (hero--product): el nombre a la izquierda, en dos renglones y más grande que
+   el de las otras páginas; la entrada y los tres botones a la derecha, en una sola fila. Abajo, el
+   carrusel a todo lo ancho de la pantalla: la foto activa al centro y las vecinas enteras a los
+   lados (sin el margen negativo del kit, para que las fotos no toquen la sección de abajo) */
+.hero--club h1#hero-h { font-size: clamp(40px, 3.2vw + 22px, 72px); line-height: 1; letter-spacing: -0.035em; }
+@media (min-width: 1024px) {
+  .hero--club.hero--product .hero__head h1 { grid-column: 1 / span 6; }
+  .hero--club.hero--product .hero__head .hero__lead,
+  .hero--club.hero--product .hero__head > .btn-row { grid-column: 7 / -1; }
+}
+.hero--club .hero__stage.hero-carousel { margin-bottom: 0; overflow: hidden; --cf-w: min(46%, 640px); --cf-side: 104%; }
+@media (max-width: 1023px) { .hero--club .hero__stage.hero-carousel { --cf-w: 62%; --cf-side: 96%; } }
+@media (max-width: 639px) {
+  .hero--club .hero__stage.hero-carousel { aspect-ratio: auto; flex: 1 1 auto; min-height: 280px; --cf-w: 76%; --cf-side: 92%; }
+}
+
+/* el héroe de Eventos (hero--film): el recuadro con el título y los botones abajo a la izquierda, el
+   enlace al evento (con un calendario en el disco) abajo a la derecha */
+.ev-hero .hero__over h1#hero-h { margin: 0; }
+.ev-hero .ly-play { color: #fff; text-decoration: none; }
+.ev-hero .ly-play__label { max-width: 300px; }
+.ev-hero .ly-play__disc svg { margin-left: 0; width: 22px; height: 22px; }
+/* en un teléfono el héroe cabe en su pantalla: la foto más baja y sin el enlace al evento (el botón
+   «Ver el último evento» lleva al mismo lugar) */
+@media (max-width: 639px) {
+  .ev-hero .hero__media { justify-content: flex-start; background: var(--p-inv-bg); }
+  .ev-hero .hero__media > img { position: relative; height: 30svh; min-height: 200px; }
+  .ev-hero .hero__over > .ly-play { display: none; }
+}
+
 /* en computadora el bloque del título se centra a la altura de la foto */
 @media (min-width: 1024px) { .hero__text:has(> #hero-h) { align-self: center; } }
 
@@ -632,13 +709,18 @@ html[data-buttons] .btn.btn--whatsapp:hover { background: #1ebe5a; }
 html[data-buttons] .btn.btn--whatsapp::after { content: none; display: none; }
 .ic-whatsapp { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
 
-/* en la barra, de 1023px para abajo solo cabe un botón junto al menú: el de WhatsApp se ve al abrirlo */
+/* ---------------------------------------------------------------- Discord y WhatsApp en la barra
+   Discretos: con borde, como el secundario del kit (que con data-buttons="arrow" es un enlace de
+   texto), el logo en su color y el nombre solo. Los botones llenos quedan para el héroe y el cierre:
+   así la primera pantalla no repite la misma acción dos veces. */
+.nav__actions .btn.nav__cta { background: var(--bg); color: var(--ink); border-color: var(--line-strong); padding-inline: var(--s-4); }
+.nav__actions .btn.nav__cta:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.nav__cta--discord .ic-discord { color: #5865f2; }
+.nav__cta--whatsapp .ic-whatsapp { color: #128c7e; }   /* el verde oscuro de WhatsApp: el claro no llega a 2:1 en el fondo claro */
+html[data-theme="dark"] .nav__cta--discord .ic-discord { color: #7983f5; }
+html[data-theme="dark"] .nav__cta--whatsapp .ic-whatsapp { color: #25d366; }
+/* de 1023px para abajo la barra cerrada deja solo Discord junto al menú (el kit solo deja el
+   primario); WhatsApp aparece al abrirlo */
 @media (max-width: 1023px) {
-  .nav:not(.is-open) .nav__actions > .btn--whatsapp { display: none; }
-}
-/* de 1024 a 1099px los dos botones y los enlaces apenas caben (a 1024 faltan 15px y la flecha de
-   Boletín se encoge a nada): los botones van un poco más juntos y con menos relleno */
-@media (min-width: 1024px) and (max-width: 1099px) {
-  .nav__actions { gap: var(--s-3); }
-  .nav__actions .btn { padding-inline: var(--s-4); }
+  .nav:not(.is-open) .nav__actions > .nav__cta--discord { display: inline-flex; }
 }

@@ -14,9 +14,10 @@ como es.
 
 ## Índice
 
-| Número                                           | Decisión                                               | Estado   |
-| ------------------------------------------------ | ------------------------------------------------------ | -------- |
-| [0001](0001-kit-solo-en-paginas-informativas.md) | El kit de taste-skill solo en las páginas informativas | Aceptada |
+| Número                                           | Decisión                                                        | Estado   |
+| ------------------------------------------------ | --------------------------------------------------------------- | -------- |
+| [0001](0001-kit-solo-en-paginas-informativas.md) | El kit de taste-skill solo en las páginas informativas          | Aceptada |
+| [0002](0002-skill-2-6-solo-para-revisar.md)      | Taste Skill 2.6 revisa el diseño; el sitio sigue con el kit 2.5 | Aceptada |
 
 ## Plantilla
 

@@ -22,7 +22,14 @@ export type HeroSlide = {
 
 const INTERVAL_MS = 6000;
 
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+export function HeroCarousel({
+  slides,
+  className = "hero__media span-6 start-7",
+}: {
+  slides: HeroSlide[];
+  /* el marco que ocupa en el héroe (por defecto, la columna derecha de un hero--split) */
+  className?: string;
+}) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hold, setHold] = useState(false);
@@ -67,7 +74,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <div
-      className={`hero__media span-6 start-7 hero-carousel${running ? " is-running" : ""}`}
+      className={`${className} hero-carousel${running ? " is-running" : ""}`}
       role="group"
       aria-roledescription="carrusel"
       aria-label="Fotos de las notas del boletín"

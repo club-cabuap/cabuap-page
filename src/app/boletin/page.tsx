@@ -64,17 +64,70 @@ export default function BoletinPage() {
     <>
       <Navbar current="boletin" />
       <main id="top">
-        <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+        {/* hero--editorial (layout.css): el título es la imagen, con la foto de la nota destacada
+            metida en el renglón como píldora; el texto y los botones abajo, bajo una línea. Distinto
+            al héroe partido (texto y foto) de las otras páginas, y sin repetir las fotos del listado */}
+        <section className="hero hero--editorial bol-hero" data-enter aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
-                <h1 id="hero-h">Boletín del club</h1>
-                <p className="hero__lead">
+            <div className="hero-text hero__in">
+              <h1 id="hero-h">
+                Boletín del club
+                {featured && heroPhoto && (
+                  <>
+                    {" "}
+                    <span
+                      className="ly-pic"
+                      style={css({ "--w": "2.1em", "--ly-pos": "50% 40%" })}
+                      aria-hidden="true"
+                    >
+                      <img
+                        alt=""
+                        {...responsiveAttrs(heroPhoto, "(max-width: 639px) 90px, 320px")}
+                        fetchPriority="high"
+                        data-source="client"
+                        data-subject={featured.title}
+                      />
+                    </span>
+                  </>
+                )}
+              </h1>
+              {/* en un teléfono o una tableta el título solo dejaría la pantalla vacía: ahí la foto
+                  de la nota destacada va completa bajo el título, enlazada a la nota (lazy, para que
+                  la computadora, que no la muestra, no la descargue) */}
+              {featured && heroPhoto && (
+                <a
+                  className="hero__media bol-hero__photo"
+                  href={`/boletin/${featured.slug}`}
+                  aria-label={`Leer la nota destacada: ${featured.title}`}
+                >
+                  <img
+                    alt=""
+                    {...responsiveAttrs(heroPhoto, "calc(100vw - 48px)")}
+                    loading="lazy"
+                    style={css({ "--ly-pos": "50% 40%" })}
+                  />
+                  <span className="ly-float">
+                    <span className="ly-float__row">
+                      <span className="ly-live">Destacada</span>
+                      <span>{shortDate(featured.date)}</span>
+                    </span>
+                    <span className="ly-float__title">{featured.title}</span>
+                  </span>
+                </a>
+              )}
+              <div className="grid hero__foot">
+                <p className="hero__lead span-6">
                   Resultados de concursos, visitas a empresas, internships y noticias del Club de
                   Algoritmia BUAP: {posts.length} {posts.length === 1 ? "nota" : "notas"}
                   {since ? ` desde ${since}` : ""}.
+                  {featured && (
+                    <span className="muted">
+                      {" "}
+                      Destacada: {featured.title} ({shortDate(featured.date)}).
+                    </span>
+                  )}
                 </p>
-                <div className="btn-row">
+                <div className="btn-row span-6">
                   {featured && (
                     <a className="btn btn--primary" href={`/boletin/${featured.slug}`}>
                       Leer la nota destacada
@@ -85,25 +138,6 @@ export default function BoletinPage() {
                   </a>
                 </div>
               </div>
-              {featured && heroPhoto && (
-                <div className="hero__media span-6 start-7">
-                  <img
-                    alt={featured.title}
-                    style={css({ "--ly-pos": "50% 40%" })}
-                    {...responsiveAttrs(heroPhoto, "(max-width: 1023px) calc(100vw - 48px), 50vw")}
-                    fetchPriority="high"
-                    data-source="client"
-                    data-subject={featured.title}
-                  />
-                  <div className="ly-float">
-                    <div className="ly-float__row">
-                      <span className="ly-live">{featured.tags[0]}</span>
-                      <span>{shortDate(featured.date)}</span>
-                    </div>
-                    <div className="ly-float__title">{featured.title}</div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </section>
