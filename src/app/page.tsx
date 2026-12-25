@@ -177,6 +177,7 @@ export default function HomePage() {
               <div
                 className="app__pane app__pane--open"
                 data-ui-loop=""
+                data-phone-loop=""
                 dangerouslySetInnerHTML={{ __html: WATERMELON_DOC }}
               />
             </div>
@@ -242,9 +243,10 @@ export default function HomePage() {
                           "--fit-max": "380px",
                           "--ax": "32px",
                           "--ay": "calc(100% - 180px)",
-                          "--ay-sm": "calc(100% - 180px)",
+                          "--ay-sm": "24px",
                         })}
                         data-ui-loop=""
+                        data-phone-loop=""
                         dangerouslySetInnerHTML={{ __html: CONTEST_NOTIFY }}
                       />
                     </div>
@@ -266,6 +268,8 @@ export default function HomePage() {
                           "--ay": "40px",
                           "--ay-sm": "24px",
                         })}
+                        data-ui-loop=""
+                        data-phone-loop=""
                         dangerouslySetInnerHTML={{
                           __html: syllabusChecklist(
                             [
@@ -293,7 +297,7 @@ export default function HomePage() {
                   y SPOJ.
                 </p>
                 <div className="panel">
-                  <div className="dg" data-diagram={judgesDiagram} data-dg-still="" />
+                  <div className="dg" data-diagram={judgesDiagram} data-dg-phone="loop" />
                 </div>
               </article>
               <article className="card card--row card--open span-6">
@@ -354,6 +358,7 @@ export default function HomePage() {
                       "--ay-sm": "40px",
                     })}
                     data-ui-loop=""
+                    data-phone-loop=""
                     dangerouslySetInnerHTML={{ __html: WATERMELON_CODE }}
                   />
                 </div>

@@ -67,9 +67,13 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
   .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
 }
 @media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
-  .app > .app__pane--list { display: none; }
-  .app > .app__pane + .app__pane { border-top: 0; }
+  /* en teléfono la ventana mide lo que su contenido: cinco problemas de la lista y el enunciado entero */
+  main > #problemset > .wrap > .app.fill { flex: none; }
+  .app.ui { grid-template-rows: auto auto; }
+  .app > .app__pane--list { max-height: none; }
+  .app .ui-win__body { min-height: 0; }
+  .app .ui-win__row:nth-child(n + 6) { display: none; }
+  .app > .app__pane--open::after { display: none; }
 }
 
 /* ---- tarjetas del club: una altura de panel para las cuatro */
@@ -80,10 +84,22 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
 #club > .wrap > .grid { margin-top: 0; }
 #club .panel { --p-h: 336px; }
 @media (min-width: 1024px) and (max-width: 1279px) { #club .panel { --p-h: 272px; } }
-@media (max-width: 639px) { #club .panel { --p-h: 180px; } }
+/* en teléfono cada panel mide lo que su fragmento, para que se vea completo lo que se mueve */
+@media (max-width: 639px) {
+  #club .panel { --p-h: 220px; }
+  #club .panel:has(.ui-notify) { --p-h: 284px; }
+  #club .panel:has(.ui-checks) { --p-h: 318px; }
+  #club .panel > .stage--fade-b { -webkit-mask: none; mask: none; }
+}
 
 /* ---- envíos: el marco del efecto */
 #envios .frame--fill .stage { --fade-h: 64px; }
+/* en teléfono el marco mide lo que el código con su nota, que es la que cuenta cada línea resaltada */
+@media (max-width: 639px) {
+  #envios .frame--fill { min-height: 468px; }
+  #envios .stage--fade-b { -webkit-mask: none; mask: none; }
+  #envios .stage > .to-edge { bottom: 24px; }
+}
 
 /* ---- el enunciado abierto en la ventana: la hoja sobre el fondo del panel, las notas del club al
    margen derecho de la hoja (nunca sobre el texto) */
@@ -95,7 +111,13 @@ html[data-theme="dark"] .theme-toggle .theme-toggle__moon { display: none; }
   .app > .app__pane--open .ui-doc__page { padding-right: 252px; }
   .app > .app__pane--open .ui-doc__note { right: 28px; }
 }
-@media (max-width: 639px) { .app > .app__pane--open { padding: 20px 16px 0; } }
+/* en teléfono no hay margen: la nota va debajo de la hoja, a todo lo ancho, con alto fijo para que
+   la página no brinque al cambiar de texto */
+@media (max-width: 639px) {
+  .app > .app__pane--open { padding: 20px 16px; }
+  .app > .app__pane--open .ui-doc__page { border-bottom: 1px solid var(--u-border); border-radius: var(--u-r2); }
+  .app > .app__pane--open .ui-doc__note { position: static; width: 100%; min-height: 128px; margin-top: 12px; padding-right: 56px; }
+}
 
 /* Boletín: una foto más angosta que el marco se muestra completa, sin ampliarla,
    sobre un fondo un tono más hondo que la superficie (en los dos temas). */
